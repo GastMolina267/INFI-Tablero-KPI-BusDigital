@@ -1,0 +1,878 @@
+{
+  "timezone": "UTC-3",
+  "analysis_start": "2026-09-28",
+  "analysis_end_inclusive": "2026-10-25",
+  "raw_cutoff": "2026-10-27",
+  "source": "PRD_BUSDIGITAL_2026-10-27.dump",
+  "population": "Portal: usuarios con login registrado y eventos publicitarios; no representa toda la audiencia WiFi.",
+  "filters": "source/platform = portal; anuncios no nulos para publicidad; userId no nulo para alcance; semanas lunes-domingo; sin exclusiones adicionales de test no documentadas.",
+  "login_sources": [
+    {
+      "source": "app",
+      "events": 41,
+      "users": 9,
+      "null_users": 0
+    },
+    {
+      "source": "portal",
+      "events": 55759,
+      "users": 14318,
+      "null_users": 0
+    }
+  ],
+  "login_months": [
+    {
+      "month": "2026-08",
+      "users": 3922,
+      "user_source_days": 5685
+    },
+    {
+      "month": "2026-09",
+      "users": 6983,
+      "user_source_days": 19584
+    },
+    {
+      "month": "2026-10",
+      "users": 6713,
+      "user_source_days": 8048
+    }
+  ],
+  "login_daily": [
+    {
+      "day": "2026-08-26",
+      "users": 3385
+    },
+    {
+      "day": "2026-08-27",
+      "users": 535
+    },
+    {
+      "day": "2026-08-28",
+      "users": 719
+    },
+    {
+      "day": "2026-08-29",
+      "users": 250
+    },
+    {
+      "day": "2026-08-30",
+      "users": 97
+    },
+    {
+      "day": "2026-08-31",
+      "users": 692
+    },
+    {
+      "day": "2026-09-01",
+      "users": 759
+    },
+    {
+      "day": "2026-09-02",
+      "users": 760
+    },
+    {
+      "day": "2026-09-03",
+      "users": 813
+    },
+    {
+      "day": "2026-09-04",
+      "users": 794
+    },
+    {
+      "day": "2026-09-05",
+      "users": 298
+    },
+    {
+      "day": "2026-09-06",
+      "users": 147
+    },
+    {
+      "day": "2026-09-07",
+      "users": 786
+    },
+    {
+      "day": "2026-09-08",
+      "users": 886
+    },
+    {
+      "day": "2026-09-09",
+      "users": 892
+    },
+    {
+      "day": "2026-09-10",
+      "users": 929
+    },
+    {
+      "day": "2026-09-11",
+      "users": 671
+    },
+    {
+      "day": "2026-09-12",
+      "users": 354
+    },
+    {
+      "day": "2026-09-13",
+      "users": 182
+    },
+    {
+      "day": "2026-09-14",
+      "users": 980
+    },
+    {
+      "day": "2026-09-15",
+      "users": 1059
+    },
+    {
+      "day": "2026-09-16",
+      "users": 1061
+    },
+    {
+      "day": "2026-09-17",
+      "users": 1101
+    },
+    {
+      "day": "2026-09-18",
+      "users": 1093
+    },
+    {
+      "day": "2026-09-19",
+      "users": 427
+    },
+    {
+      "day": "2026-09-20",
+      "users": 211
+    },
+    {
+      "day": "2026-09-21",
+      "users": 942
+    },
+    {
+      "day": "2026-09-22",
+      "users": 1117
+    },
+    {
+      "day": "2026-09-23",
+      "users": 1208
+    },
+    {
+      "day": "2026-09-24",
+      "users": 670
+    },
+    {
+      "day": "2026-09-25",
+      "users": 330
+    },
+    {
+      "day": "2026-09-26",
+      "users": 212
+    },
+    {
+      "day": "2026-09-27",
+      "users": 118
+    },
+    {
+      "day": "2026-09-28",
+      "users": 248
+    },
+    {
+      "day": "2026-09-29",
+      "users": 313
+    },
+    {
+      "day": "2026-09-30",
+      "users": 216
+    },
+    {
+      "day": "2026-10-01",
+      "users": 385
+    },
+    {
+      "day": "2026-10-02",
+      "users": 342
+    },
+    {
+      "day": "2026-10-03",
+      "users": 194
+    },
+    {
+      "day": "2026-10-04",
+      "users": 84
+    },
+    {
+      "day": "2026-10-05",
+      "users": 356
+    },
+    {
+      "day": "2026-10-06",
+      "users": 343
+    },
+    {
+      "day": "2026-10-07",
+      "users": 329
+    },
+    {
+      "day": "2026-10-08",
+      "users": 339
+    },
+    {
+      "day": "2026-10-09",
+      "users": 376
+    },
+    {
+      "day": "2026-10-10",
+      "users": 242
+    },
+    {
+      "day": "2026-10-11",
+      "users": 105
+    },
+    {
+      "day": "2026-10-12",
+      "users": 111
+    },
+    {
+      "day": "2026-10-13",
+      "users": 393
+    },
+    {
+      "day": "2026-10-14",
+      "users": 531
+    },
+    {
+      "day": "2026-10-15",
+      "users": 364
+    },
+    {
+      "day": "2026-10-16",
+      "users": 359
+    },
+    {
+      "day": "2026-10-17",
+      "users": 164
+    },
+    {
+      "day": "2026-10-18",
+      "users": 117
+    },
+    {
+      "day": "2026-10-19",
+      "users": 389
+    },
+    {
+      "day": "2026-10-20",
+      "users": 382
+    },
+    {
+      "day": "2026-10-21",
+      "users": 400
+    },
+    {
+      "day": "2026-10-22",
+      "users": 401
+    },
+    {
+      "day": "2026-10-23",
+      "users": 425
+    },
+    {
+      "day": "2026-10-24",
+      "users": 188
+    },
+    {
+      "day": "2026-10-25",
+      "users": 99
+    },
+    {
+      "day": "2026-10-26",
+      "users": 375
+    },
+    {
+      "day": "2026-10-27",
+      "users": 244
+    }
+  ],
+  "indicator_months": [
+    {
+      "month": "2026-05",
+      "actionType": "click",
+      "events": 18
+    },
+    {
+      "month": "2026-05",
+      "actionType": "view",
+      "events": 306
+    },
+    {
+      "month": "2026-05",
+      "actionType": "view-more",
+      "events": 4
+    },
+    {
+      "month": "2026-06",
+      "actionType": "click",
+      "events": 7
+    },
+    {
+      "month": "2026-06",
+      "actionType": "view",
+      "events": 49
+    },
+    {
+      "month": "2026-07",
+      "actionType": "click",
+      "events": 26
+    },
+    {
+      "month": "2026-07",
+      "actionType": "profile",
+      "events": 4
+    },
+    {
+      "month": "2026-07",
+      "actionType": "view",
+      "events": 22
+    },
+    {
+      "month": "2026-08",
+      "actionType": "click",
+      "events": 67
+    },
+    {
+      "month": "2026-08",
+      "actionType": "view",
+      "events": 46
+    },
+    {
+      "month": "2026-09",
+      "actionType": "click",
+      "events": 200
+    },
+    {
+      "month": "2026-09",
+      "actionType": "view",
+      "events": 56933
+    },
+    {
+      "month": "2026-10",
+      "actionType": "click",
+      "events": 750
+    },
+    {
+      "month": "2026-10",
+      "actionType": "profile",
+      "events": 2
+    },
+    {
+      "month": "2026-10",
+      "actionType": "view",
+      "events": 287800
+    }
+  ],
+  "indicator_daily": [
+    {
+      "day": "2026-09-01",
+      "views": 0,
+      "clicks": 6
+    },
+    {
+      "day": "2026-09-03",
+      "views": 0,
+      "clicks": 2
+    },
+    {
+      "day": "2026-09-04",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-07",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-08",
+      "views": 0,
+      "clicks": 2
+    },
+    {
+      "day": "2026-09-09",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-10",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-11",
+      "views": 0,
+      "clicks": 3
+    },
+    {
+      "day": "2026-09-12",
+      "views": 0,
+      "clicks": 2
+    },
+    {
+      "day": "2026-09-13",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-14",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-15",
+      "views": 0,
+      "clicks": 2
+    },
+    {
+      "day": "2026-09-16",
+      "views": 0,
+      "clicks": 3
+    },
+    {
+      "day": "2026-09-18",
+      "views": 0,
+      "clicks": 5
+    },
+    {
+      "day": "2026-09-19",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-20",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-21",
+      "views": 0,
+      "clicks": 2
+    },
+    {
+      "day": "2026-09-22",
+      "views": 0,
+      "clicks": 5
+    },
+    {
+      "day": "2026-09-23",
+      "views": 0,
+      "clicks": 4
+    },
+    {
+      "day": "2026-09-24",
+      "views": 0,
+      "clicks": 1
+    },
+    {
+      "day": "2026-09-25",
+      "views": 12085,
+      "clicks": 19
+    },
+    {
+      "day": "2026-09-26",
+      "views": 9701,
+      "clicks": 34
+    },
+    {
+      "day": "2026-09-27",
+      "views": 4395,
+      "clicks": 6
+    },
+    {
+      "day": "2026-09-28",
+      "views": 10001,
+      "clicks": 46
+    },
+    {
+      "day": "2026-09-29",
+      "views": 12567,
+      "clicks": 27
+    },
+    {
+      "day": "2026-09-30",
+      "views": 8152,
+      "clicks": 20
+    },
+    {
+      "day": "2026-10-01",
+      "views": 13737,
+      "clicks": 38
+    },
+    {
+      "day": "2026-10-02",
+      "views": 11724,
+      "clicks": 31
+    },
+    {
+      "day": "2026-10-03",
+      "views": 7282,
+      "clicks": 24
+    },
+    {
+      "day": "2026-10-04",
+      "views": 3098,
+      "clicks": 9
+    },
+    {
+      "day": "2026-10-05",
+      "views": 13093,
+      "clicks": 25
+    },
+    {
+      "day": "2026-10-06",
+      "views": 12736,
+      "clicks": 34
+    },
+    {
+      "day": "2026-10-07",
+      "views": 11419,
+      "clicks": 17
+    },
+    {
+      "day": "2026-10-08",
+      "views": 11461,
+      "clicks": 26
+    },
+    {
+      "day": "2026-10-09",
+      "views": 13712,
+      "clicks": 32
+    },
+    {
+      "day": "2026-10-10",
+      "views": 8286,
+      "clicks": 13
+    },
+    {
+      "day": "2026-10-11",
+      "views": 3680,
+      "clicks": 9
+    },
+    {
+      "day": "2026-10-12",
+      "views": 3868,
+      "clicks": 15
+    },
+    {
+      "day": "2026-10-13",
+      "views": 14463,
+      "clicks": 40
+    },
+    {
+      "day": "2026-10-14",
+      "views": 17613,
+      "clicks": 40
+    },
+    {
+      "day": "2026-10-15",
+      "views": 13381,
+      "clicks": 37
+    },
+    {
+      "day": "2026-10-16",
+      "views": 13298,
+      "clicks": 38
+    },
+    {
+      "day": "2026-10-17",
+      "views": 6637,
+      "clicks": 17
+    },
+    {
+      "day": "2026-10-18",
+      "views": 4281,
+      "clicks": 7
+    },
+    {
+      "day": "2026-10-19",
+      "views": 12400,
+      "clicks": 24
+    },
+    {
+      "day": "2026-10-20",
+      "views": 13617,
+      "clicks": 51
+    },
+    {
+      "day": "2026-10-21",
+      "views": 14007,
+      "clicks": 39
+    },
+    {
+      "day": "2026-10-22",
+      "views": 15200,
+      "clicks": 37
+    },
+    {
+      "day": "2026-10-23",
+      "views": 15170,
+      "clicks": 52
+    },
+    {
+      "day": "2026-10-24",
+      "views": 7765,
+      "clicks": 18
+    },
+    {
+      "day": "2026-10-25",
+      "views": 3897,
+      "clicks": 6
+    },
+    {
+      "day": "2026-10-26",
+      "views": 12870,
+      "clicks": 37
+    },
+    {
+      "day": "2026-10-27",
+      "views": 8668,
+      "clicks": 30
+    }
+  ],
+  "advertising_identity": [
+    {
+      "actionType": "click",
+      "platform": "app",
+      "events": 30,
+      "anonymous_events": 0,
+      "missing_retention": 0
+    },
+    {
+      "actionType": "click",
+      "platform": "portal",
+      "events": 1038,
+      "anonymous_events": 0,
+      "missing_retention": 1038
+    },
+    {
+      "actionType": "profile",
+      "platform": "app",
+      "events": 6,
+      "anonymous_events": 0,
+      "missing_retention": 6
+    },
+    {
+      "actionType": "view",
+      "platform": "app",
+      "events": 658,
+      "anonymous_events": 0,
+      "missing_retention": 341
+    },
+    {
+      "actionType": "view",
+      "platform": "portal",
+      "events": 344498,
+      "anonymous_events": 108379,
+      "missing_retention": 334826
+    },
+    {
+      "actionType": "view-more",
+      "platform": "portal",
+      "events": 4,
+      "anonymous_events": 0,
+      "missing_retention": 4
+    }
+  ],
+  "event_ids": [
+    {
+      "indicator_duplicate_ids": 0,
+      "login_duplicate_ids": 0
+    }
+  ],
+  "login_repetitions": [
+    {
+      "groups": 2117,
+      "additional_records": 11659,
+      "max_records_per_key": 150
+    }
+  ],
+  "login_repetition_dates": [
+    {
+      "day": "2026-08-26",
+      "groups": 2117,
+      "additional_records": 11659
+    }
+  ],
+  "event_repetitions": [
+    {
+      "groups": 5,
+      "additional_records": 6
+    }
+  ],
+  "orphans": [
+    {
+      "indicator_user": 0,
+      "indicator_ad": 0,
+      "login_user": 0
+    }
+  ],
+  "weeks": [
+    {
+      "start": "2026-09-28",
+      "end_exclusive": "2026-10-05",
+      "previous_start": "2026-09-21",
+      "active": 1684,
+      "previous_active": 3227,
+      "returning": 135,
+      "retention_pct": 4.183452122714596,
+      "ctr_pct": 0.2929643484923604,
+      "identified_view_pct": 69.20569102026712,
+      "views": 66561,
+      "clicks": 195,
+      "known_reach": 1681,
+      "anonymous_views": 20497,
+      "click_users": 102
+    },
+    {
+      "start": "2026-10-05",
+      "end_exclusive": "2026-10-12",
+      "previous_start": "2026-09-28",
+      "active": 1957,
+      "previous_active": 1684,
+      "returning": 125,
+      "retention_pct": 7.422802850356295,
+      "ctr_pct": 0.2097140629411053,
+      "identified_view_pct": 67.73226504631185,
+      "views": 74387,
+      "clicks": 156,
+      "known_reach": 1951,
+      "anonymous_views": 24003,
+      "click_users": 111
+    },
+    {
+      "start": "2026-10-12",
+      "end_exclusive": "2026-10-19",
+      "previous_start": "2026-10-05",
+      "active": 1899,
+      "previous_active": 1957,
+      "returning": 163,
+      "retention_pct": 8.329075114971896,
+      "ctr_pct": 0.263798425368162,
+      "identified_view_pct": 68.38498252675379,
+      "views": 73541,
+      "clicks": 194,
+      "known_reach": 1895,
+      "anonymous_views": 23250,
+      "click_users": 138
+    },
+    {
+      "start": "2026-10-19",
+      "end_exclusive": "2026-10-26",
+      "previous_start": "2026-10-12",
+      "active": 2114,
+      "previous_active": 1899,
+      "returning": 169,
+      "retention_pct": 8.89942074776198,
+      "ctr_pct": 0.27664034318026715,
+      "identified_view_pct": 68.01452666471678,
+      "views": 82056,
+      "clicks": 227,
+      "known_reach": 2101,
+      "anonymous_views": 26246,
+      "click_users": 137
+    }
+  ],
+  "period_indicators": [
+    {
+      "actionType": "click",
+      "platform": "app",
+      "events": 3,
+      "users": 3,
+      "anonymous_events": 0
+    },
+    {
+      "actionType": "click",
+      "platform": "portal",
+      "events": 772,
+      "users": 465,
+      "anonymous_events": 0
+    },
+    {
+      "actionType": "profile",
+      "platform": "app",
+      "events": 2,
+      "users": 2,
+      "anonymous_events": 0
+    },
+    {
+      "actionType": "view",
+      "platform": "app",
+      "events": 424,
+      "users": 28,
+      "anonymous_events": 0
+    },
+    {
+      "actionType": "view",
+      "platform": "portal",
+      "events": 296545,
+      "users": 6856,
+      "anonymous_events": 93996
+    }
+  ],
+  "period_click_linkage": [
+    {
+      "clicks": 772,
+      "without_same_user_ad_view_in_prior_24h": 0
+    }
+  ],
+  "period_repetitions": [
+    {
+      "groups": 3,
+      "additional_records": 3
+    }
+  ],
+  "by_ad": [
+    {
+      "ad_code": "15f898e1",
+      "views": 109895,
+      "clicks": 602,
+      "known_reach": 6774
+    },
+    {
+      "ad_code": "32f931d1",
+      "views": 82633,
+      "clicks": 103,
+      "known_reach": 6654
+    },
+    {
+      "ad_code": "a2219c73",
+      "views": 104017,
+      "clicks": 67,
+      "known_reach": 6842
+    }
+  ],
+  "timezone_reference_check": [
+    {
+      "offset_hours": 0,
+      "compared_days": 29,
+      "exact_matching_days": 0,
+      "absolute_count_difference": 6767
+    },
+    {
+      "offset_hours": -3,
+      "compared_days": 29,
+      "exact_matching_days": 29,
+      "absolute_count_difference": 0
+    }
+  ],
+  "reference_snapshot": {
+    "generado": "2026-11-11 13:00",
+    "ultima": "2026-11-11 12:59",
+    "filas": 523278
+  },
+  "interpretation": [
+    "Las impresiones tienen un salto de registro el 25/09; la maqueta documenta ese cambio. No comparar CTR anteriores.",
+    "El 27/10 está incompleto. Se usan cuatro semanas completas del 28/09 al 25/10.",
+    "El alcance cuenta cuentas identificadas con view; no es una estimación de todas las personas.",
+    "Retención = usuarios con login en dos semanas consecutivas / usuarios con login en la semana anterior. No es retención de todas las sesiones WiFi.",
+    "El CTR usa eventos click/view. Hay una view anterior del mismo usuario y anuncio en las 24 h previas para cada clic del período; esto no demuestra atribución causal ni unicidad por impresión.",
+    "Las cuentas de prueba no tienen una lista de exclusión documentada en los archivos; las bases se consideran preliminares hasta acordarla.",
+    "La referencia contiene otra extracción, de noviembre. Solo se usan sus notas y el cotejo de fechas históricas; sus totales no se incorporan al dump."
+  ]
+}

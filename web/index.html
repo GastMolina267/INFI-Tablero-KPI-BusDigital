@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="Tablero estratégico de audiencia y rendimiento publicitario de BusDigital. KPI calculados sobre datos reales del portal.">
+  <title>BusDigital · Tablero estratégico</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>try{var t=JSON.parse(localStorage.getItem('busdigital:theme'));if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <aside class="sidebar" aria-label="Navegación principal">
+    <a href="#resumen" class="brand" aria-label="BusDigital · Inicio"><img src="/assets/brand-symbol.png" alt="" width="44" height="30"><span>Bus<span class="brand-light">Digital</span><small>INTELIGENCIA DEL PORTAL</small></span></a>
+    <div class="workspace-label">ESPACIO DE TRABAJO</div>
+    <nav class="navigation">
+      <button class="nav-item active" data-view="resumen" aria-current="page"><span data-icon="overview"></span>Resumen<kbd class="nav-key" aria-hidden="true">1</kbd></button>
+      <button class="nav-item" data-view="objetivos"><span data-icon="target"></span>Objetivos y metas<kbd class="nav-key" aria-hidden="true">2</kbd></button>
+      <button class="nav-item" data-view="anuncios"><span data-icon="ads"></span>Publicidad<kbd class="nav-key" aria-hidden="true">3</kbd></button>
+      <button class="nav-item" data-view="abordo"><span data-icon="bus"></span>Audiencia a bordo<kbd class="nav-key" aria-hidden="true">4</kbd></button>
+      <button class="nav-item" data-view="calidad"><span data-icon="shield"></span>Calidad de datos<kbd class="nav-key" aria-hidden="true">5</kbd></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="source-card"><span class="source-icon" data-icon="database"></span><div><strong>Datos del portal</strong><span>Corte al 27 oct 2026</span></div><span class="verified-dot" title="Datos reales del dump"></span></div><div class="sidebar-caption">BusDigital · Informática Industrial<small>Tablero de control estratégico</small></div></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div class="loading-bar" aria-hidden="true"></div><div class="breadcrumb">BusDigital <span>/</span> <strong id="breadcrumb-view">Resumen</strong></div><div class="topbar-actions"><button class="search-trigger" data-open-palette aria-label="Buscar o ir a… (Ctrl+K)"><span data-icon="search"></span><span class="search-text">Buscar o ir a…</span><kbd>Ctrl K</kbd></button><span class="local-badge"><span></span>Entorno local</span><button class="icon-button" id="theme-toggle" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span data-icon="moon"></span></button><button class="icon-button" id="reload-button" aria-label="Actualizar datos" title="Actualizar datos"><span data-icon="refresh"></span></button></div></header>
+    <main id="main" tabindex="-1">
+      <header class="page-heading hero"><div class="hero-orbs" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-copy"><div class="eyebrow">TABLERO ESTRATÉGICO</div><h1 id="page-title">Audiencia y rendimiento</h1><p id="page-subtitle">Una mirada al acceso, la recurrencia y la respuesta del portal.</p></div><div class="heading-actions"><button class="button secondary" id="export-csv"><span data-icon="download"></span>Exportar CSV</button><button class="button primary" id="export-html"><span data-icon="report"></span>Guardar informe</button></div><div id="hero-stats" class="hero-stats" aria-label="Titulares del período"></div></header>
+      <section class="filter-bar" aria-label="Filtros del tablero">
+        <div class="filter-group period-filter"><label for="period-select"><span data-icon="calendar"></span>Período</label><select id="period-select"><option value="2026-10-19|2026-10-25">19–25 oct · última semana completa</option><option value="2026-10-12|2026-10-18">12–18 oct 2026</option><option value="2026-10-05|2026-10-11">05–11 oct 2026</option><option value="2026-09-28|2026-10-04">28 sep–04 oct 2026</option><option value="2026-09-28|2026-10-25">Últimas 4 semanas completas</option><option value="custom">Personalizado</option></select></div>
+        <div class="custom-dates" id="custom-dates" hidden><label>Desde<input type="date" id="date-start" min="2026-09-25" max="2026-10-27" value="2026-10-19"></label><label>Hasta<input type="date" id="date-end" min="2026-09-25" max="2026-10-27" value="2026-10-25"></label><button class="button secondary" id="apply-dates">Aplicar</button></div>
+        <div class="filter-group ad-filter"><label for="ad-select">Anuncio <span class="scope-label">solo publicidad</span></label><select id="ad-select"><option value="">Todos los anuncios</option></select></div>
+        <div class="filter-context"><span data-icon="clock"></span><span>Córdoba · UTC−3<small id="period-context">Semana completa · lunes a domingo</small></span></div>
+      </section>
+      <div class="data-notice"><span data-icon="info"></span><p>Medición comparable desde el <strong>25 sep 2026</strong>. El alcance incluye cuentas identificadas.</p><button data-view="calidad">Ver calidad de datos</button></div>
+      <div id="active-filters" class="active-filters" aria-live="polite" hidden></div>
+      <div id="filter-notes" class="filter-notes" hidden></div>
+      <div id="status-message" role="status" aria-live="polite" class="status-message" hidden></div>
+      <div id="view-root" aria-busy="true"><div class="loading-state"><span class="loading-spinner"></span><h2>Preparando el tablero</h2><p>Consultando los datos reales del portal…</p></div></div>
+      <footer class="page-footer"><span><span class="footer-mark"></span>Fuente: dump BusDigital · 27/10/2026</span><span>Metas propuestas · plazo 02/11–27/12/2026</span><button data-info="sources">Acerca de los datos</button></footer>
+    </main>
+  </div>
+  <dialog id="info-dialog" class="detail-dialog" aria-labelledby="info-title"><div class="dialog-heading"><span class="eyebrow">DEFINICIÓN DEL INDICADOR</span><button class="icon-button" data-close-dialog aria-label="Cerrar detalle"><span data-icon="close"></span></button></div><div id="info-content"></div></dialog>
+  <dialog id="goals-dialog" class="goals-dialog" aria-labelledby="goals-title"><form id="goals-form"><div class="dialog-heading"><span class="eyebrow">CONFIGURACIÓN LOCAL</span><button type="button" class="icon-button" data-close-goals aria-label="Cerrar metas"><span data-icon="close"></span></button></div><h2 id="goals-title">Metas al 27/12/2026</h2><p class="muted">Valores propuestos sobre la base del 19–25 oct, para las 8 semanas del 2 nov al 27 dic. Los cambios se guardan en este navegador.</p><div class="goals-fields"><label>Cuentas con acceso semanal<input type="number" name="active" min="1" step="1" required></label><label>Retención de acceso (%)<input type="number" name="retention" min="0.01" max="100" step="0.01" required></label><label>Alcance identificado semanal<input type="number" name="reach" min="1" step="1" required></label><label>CTR del portal (%)<input type="number" name="ctr" min="0.00001" step="0.00001" required></label><label>Usuarios WiFi semanales<input type="number" name="wifi_users" min="1" step="1" required></label><label>Retención WiFi (%)<input type="number" name="wifi_retention" min="0.01" max="100" step="0.01" required></label><label>Penetración del portal (%)<input type="number" name="penetration" min="0.01" max="100" step="0.01" required></label></div><div class="form-note"><span data-icon="info"></span>Son metas de gestión, no un pronóstico de resultados.</div><div class="dialog-actions"><button type="button" class="button secondary" id="reset-goals">Restablecer propuesta</button><button type="submit" class="button primary">Guardar metas</button></div></form></dialog>
+  <dialog id="palette" class="palette" aria-label="Paleta de comandos"><div class="palette-search"><span data-icon="search"></span><input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Buscar vistas, períodos, anuncios o acciones…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><ul id="palette-list" class="palette-list" role="listbox" aria-label="Comandos"></ul><div class="palette-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>1</kbd>–<kbd>5</kbd> vistas · <kbd>T</kbd> tema</span></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/vendor/chart.umd.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

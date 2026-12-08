@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de ensayo · Defensa TP Final BusDigital</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #17202b; font-size: 9.6pt; line-height: 1.42; margin: 0; }
+h1 { font-size: 21pt; margin: 0 0 2pt; letter-spacing: -0.3pt; }
+h2 { font-size: 13pt; margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #17202b; page-break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 0; }
+p { margin: 0 0 5pt; }
+ul { margin: 0; padding-left: 13pt; }
+li { margin: 1.5pt 0; }
+.sub { color: #4a5868; font-size: 10.5pt; margin: 0 0 10pt; }
+.meta { display: flex; gap: 18pt; font-size: 9pt; color: #4a5868; margin-bottom: 10pt; }
+.meta b { color: #17202b; }
+.idea { border: 1.5px solid #17202b; border-radius: 6pt; padding: 8pt 11pt; margin: 0 0 8pt; }
+.idea p { margin: 0; font-size: 10.5pt; }
+.idea p + p { margin-top: 4pt; font-size: 9.4pt; color: #33404f; }
+.tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 0.5pt 5pt; border-radius: 8pt; color: #fff; vertical-align: 1pt; white-space: nowrap; }
+.G { background: #1f6fb2; } .F { background: #b4532a; } .A { background: #4a5868; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th, td { text-align: left; padding: 3.2pt 5pt; border-bottom: 1px solid #d5dce4; vertical-align: top; }
+th { font-size: 8pt; color: #4a5868; font-weight: 600; border-bottom: 1.5px solid #17202b; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.tot td { font-weight: 700; border-bottom: 0; }
+.bloque { border: 1px solid #d5dce4; border-radius: 5pt; padding: 6pt 9pt 7pt; margin: 0 0 6pt; page-break-inside: avoid; }
+.bh { display: flex; align-items: baseline; gap: 6pt; margin-bottom: 3pt; }
+.bh .t { margin-left: auto; font-size: 8.5pt; color: #4a5868; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cols { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10pt; }
+.lbl { font-size: 7.6pt; font-weight: 700; color: #4a5868; text-transform: uppercase; letter-spacing: 0.4pt; margin-bottom: 1pt; }
+.dec { font-size: 9pt; }
+.pase { font-size: 8.6pt; color: #4a5868; margin-top: 3pt; font-style: italic; }
+kbd { font-family: Consolas, monospace; font-size: 8pt; border: 1px solid #a9b4c0; border-bottom-width: 2px; border-radius: 3pt; padding: 0 3pt; background: #f4f6f8; white-space: nowrap; }
+code { font-family: Consolas, monospace; font-size: 8.4pt; background: #eef2f6; padding: 0 2pt; border-radius: 2pt; }
+.check li { list-style: none; margin-left: -13pt; }
+.check li::before { content: '☐ '; }
+.qa { page-break-inside: avoid; margin: 0 0 5pt; }
+.qa b { display: block; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+.salto { page-break-before: always; }
+.nota { font-size: 8.6pt; color: #4a5868; }
+.guion { font-size: 9.1pt; margin: 2pt 0 5pt; padding: 1pt 0 1pt 7pt; border-left: 2.5px solid #c3ccd6; color: #222c38; }
+.tres { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; gap: 9pt; font-size: 8.4pt; line-height: 1.36; }
+.tres ul { padding-left: 10pt; }
+.hacer { font-size: 8.4pt; margin: 4pt 0 0; padding-top: 3pt; border-top: 1px dashed #d5dce4; }
+.hacer .pase { display: inline; margin-left: 6pt; }
+.glos { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; font-size: 8.7pt; }
+.glos dl { margin: 0; }
+.glos dt { font-weight: 700; margin-top: 4pt; }
+.glos dd { margin: 0; }
+</style>
+</head>
+<body>
+
+<h1>Guía de ensayo de la defensa</h1>
+<p class="sub">TP Final de Informática Industrial: Tablero de Control y KPI · BusDigital · UBP 2026</p>
+<div class="meta">
+  <span><span class="tag G">G</span> <b>Gastón Tomás Molina</b></span>
+  <span><span class="tag F">F</span> <b>Facundo Gómez Geneiro</b></span>
+  <span>Duración de referencia: <b>15 minutos</b>, más preguntas</span>
+</div>
+
+<div class="idea">
+  <p><b>La idea que el tribunal tiene que llevarse:</b> BusDigital tiene una audiencia enorme a bordo (13.215 usuarios WiFi por semana) y vuelve el 69,5 %, pero solo el 16 % llega al portal, que es donde está la publicidad. Nuestro tablero mide ese embudo con 3 objetivos y 7 KPI y dice qué decisión tomar con cada uno.</p>
+  <p><b>Tono:</b> somos consultores que le presentan a la empresa. Cada cifra va con su decisión y su límite. Si algo no se puede medir, lo decimos.</p>
+</div>
+
+<h2>1. Reparto y tiempos</h2>
+<table>
+  <tr><th>Bloque</th><th>Quién</th><th>Qué pasa</th><th class="n">Dura</th><th class="n">Minuto</th></tr>
+  <tr><td>Portada</td><td><span class="tag G">G</span></td><td>Título y pregunta de negocio</td><td class="n">0:20</td><td class="n">0:00</td></tr>
+  <tr><td>Maniobra 1 · Salida</td><td><span class="tag G">G</span></td><td>El colectivo arranca: datos reales</td><td class="n">0:25</td><td class="n">0:20</td></tr>
+  <tr><td>Maniobra 2 · Conexión</td><td><span class="tag F">F</span></td><td>Se prende el WiFi: 13.215 usuarios</td><td class="n">0:35</td><td class="n">0:45</td></tr>
+  <tr><td>Maniobra 3 · Portal</td><td><span class="tag G">G</span></td><td>Pocos llegan al portal: el hallazgo</td><td class="n">0:40</td><td class="n">1:20</td></tr>
+  <tr><td>Maniobra 4 · Anuncio</td><td><span class="tag F">F</span></td><td>Embudo completo hasta 227 clics</td><td class="n">0:30</td><td class="n">2:00</td></tr>
+  <tr><td>P01 Consigna y sector</td><td><span class="tag F">F</span></td><td>Qué pidieron y qué entregamos</td><td class="n">0:35</td><td class="n">2:30</td></tr>
+  <tr><td>P02 La empresa</td><td><span class="tag F">F</span></td><td>BusDigital y la pregunta de negocio</td><td class="n">0:50</td><td class="n">3:05</td></tr>
+  <tr><td>P03 De indicador a KPI</td><td><span class="tag G">G</span></td><td>Clasificar, SMART y niveles del tablero</td><td class="n">0:50</td><td class="n">3:55</td></tr>
+  <tr><td>P04 Mapa estratégico</td><td><span class="tag G">G</span></td><td>3 objetivos, 7 KPI como líneas</td><td class="n">0:35</td><td class="n">4:45</td></tr>
+  <tr><td>P05 Objetivo 1</td><td><span class="tag F">F</span></td><td>Acceso y retención del portal</td><td class="n">0:50</td><td class="n">5:20</td></tr>
+  <tr><td>P06 Objetivo 2</td><td><span class="tag F">F</span></td><td>Alcance y CTR por creativo</td><td class="n">0:50</td><td class="n">6:10</td></tr>
+  <tr><td>P07 Objetivo 3</td><td><span class="tag G">G</span></td><td>Audiencia WiFi y penetración</td><td class="n">0:55</td><td class="n">7:00</td></tr>
+  <tr><td>P08 Ficha de cada KPI</td><td><span class="tag G">G</span></td><td>Punto D de la consigna</td><td class="n">1:10</td><td class="n">7:55</td></tr>
+  <tr><td>P09 La herramienta</td><td><span class="tag F">F</span></td><td>Del dump al tablero, con privacidad</td><td class="n">0:45</td><td class="n">9:05</td></tr>
+  <tr><td>P10 Calidad de datos</td><td><span class="tag F">F</span></td><td>Qué no sabemos y por qué</td><td class="n">0:50</td><td class="n">9:50</td></tr>
+  <tr><td>P11 Demo en vivo</td><td><span class="tag G">G</span></td><td>Recorrido por el dashboard</td><td class="n">2:30</td><td class="n">10:40</td></tr>
+  <tr><td>P12 Recomendaciones</td><td><span class="tag F">F</span></td><td>5 decisiones y hoja de ruta</td><td class="n">1:00</td><td class="n">13:10</td></tr>
+  <tr><td>Destino · cierre</td><td><span class="tag A">G + F</span></td><td>Validador, boleto y «Gracias»</td><td class="n">0:40</td><td class="n">14:10</td></tr>
+  <tr class="tot"><td colspan="3">Total · Gastón 7:25 · Facundo 6:45 · juntos 0:40</td><td class="n">14:50</td><td></td></tr>
+</table>
+<p class="nota" style="margin-top:4pt">Con <kbd>N</kbd> se abren las notas del orador, que dicen si van adelantados o atrasados contra estos minutos, y <kbd>T</kbd> muestra el cronómetro. Si el tiempo es menor, se abre con <code>?min=10</code> al final de la dirección y el ritmo se ajusta solo.</p>
+
+<h2>2. Antes de empezar</h2>
+<div class="dos">
+<ul class="check">
+  <li>La noche anterior: <code>npm test</code> pasa (30 pruebas).</li>
+  <li>Dashboard corriendo con <code>npm run dev</code> en <code>127.0.0.1:8080</code>, en tema claro y con zoom al 100 %.</li>
+  <li>La presentación abierta: <code>docs/presentacion/index.html</code>, en pantalla completa con <kbd>F</kbd>.</li>
+</ul>
+<ul class="check">
+  <li>Sonido: <kbd>A</kbd>, solo si hay parlantes (está apagado por defecto).</li>
+  <li>Si la máquina anda lenta: <kbd>M</kbd> apaga las animaciones, o se abre con <code>?lite=1</code>.</li>
+  <li>Plan B de la demo: <kbd>B</kbd> abre las capturas de respaldo.</li>
+</ul>
+</div>
+
+<h2>3. Guion ampliado, lámina por lámina</h2>
+<p class="nota">El <b>guion sugerido</b> es una versión hablada para practicar en voz alta; no hace falta decirlo textual, pero sí respetar el orden de las ideas. Algunos guiones superan un poco el tiempo del bloque: sirven para estudiar, y en la defensa se recorta a la primera y la última idea. <b>En pantalla</b> son las cifras que el tribunal está viendo. <b>Saber</b> son las definiciones que conviene tener claras. <b>Si preguntan</b> es la respuesta corta a una repregunta probable. <kbd>Enter</kbd> siempre resuelve la interacción si el mouse falla.</p>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>Portada</h3><span class="t">0:20 · desde 0:00</span></div>
+<p class="guion">«Buenas tardes. Somos Gastón Molina y Facundo Gómez Geneiro, y les presentamos <i>El embudo a bordo</i>: el tablero de control estratégico que diseñamos para BusDigital, en el sector Marketing Digital. La pregunta que guía todo el trabajo es una sola: ¿cuánto de la audiencia que viaja conectada llega a ver la publicidad, y cuánto responde? Para contestarla vamos a viajar en colectivo.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Título, materia, sector y nombres.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Embudo:</b> etapas sucesivas donde cada una tiene menos gente que la anterior. El nuestro: conectados al WiFi → entran al portal → ven anuncios → hacen clic.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué un colectivo 3D?</b> Es una metáfora del negocio: el embudo ocurre literalmente a bordo. La defensa formal está en las 12 paradas de la Terminal.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> <kbd>Enter</kbd> arranca el recorrido. <kbd>S</kbd> saltea las maniobras y va directo a la Terminal.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>Maniobra 1 · Salida</h3><span class="t">0:25 · desde 0:20</span></div>
+<p class="guion">«Salimos de la punta de línea de la 40, sobre su recorrido real. Antes de arrancar, una aclaración importante: todo lo que van a ver sale del dump de producción de BusDigital del 27 de octubre de 2026. Son 96 tablas y más de 2,6 millones de filas validadas. No hay ningún dato inventado ni simulado.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Recorrido real de la línea 40 sobre el mapa de Córdoba.</li><li>Flota: 101 vehículos y 102 routers.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Dump:</b> copia completa de una base de datos (acá, PostgreSQL) en un archivo.</li><li><b>Semana base:</b> 19–25/10/2026, la última semana completa antes del corte (27/10 a las 15:36, día parcial).</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué una sola semana de base?</b> Es la más reciente y completa. Las comparaciones históricas solo valen desde el 25/09 por el cambio de registro (lámina P10).</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> mantener presionado el arranque, o <kbd>Enter</kbd>. <span class="pase">Pase: «Facundo, prendé el WiFi.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>Maniobra 2 · Conexión</h3><span class="t">0:35 · desde 0:45</span></div>
+<p class="guion">«Se prende el WiFi y aparece el tope del embudo. En la semana base se conectaron 13.215 usuarios distintos, en 76.463 sesiones, y consumieron 2.228 GB. Pero lo más interesante es la fidelidad: de los que se conectaron la semana anterior, casi 7 de cada 10 volvieron, un 69,5 %. Es una audiencia grande y que vuelve. El momento de mayor uso es el viernes a las 13 h.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>13.215 usuarios · 76.463 sesiones · 2.228 GB.</li><li>Retención WiFi 69,5 % (8.266 de 11.887).</li><li>Pico: viernes 13 h, 1.234 sesiones.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>RADIUS / <code>radacct</code>:</b> el registro que hace el router de cada conexión: usuario, inicio, fin y consumo.</li><li><b>Usuario WiFi:</b> nombre de usuario RADIUS distinto. No es necesariamente una persona.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Cuánto dura una sesión?</b> En promedio 16,3 min y 29,8 MB. Hubo 3.312 usuarios nuevos en la semana.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> clic en el router del techo del colectivo, o <kbd>Enter</kbd>.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>Maniobra 3 · Portal</h3><span class="t">0:40 · desde 1:20</span></div>
+<p class="guion">«Y acá aparece el hallazgo central del trabajo. Para que la publicidad se vea, el pasajero tiene que entrar al portal con su cuenta. En la semana base solo lo hicieron 2.114 cuentas: el 16 % de los usuarios WiFi. Y mientras el 69,5 % vuelve al WiFi, solo el 8,9 % vuelve al portal. La gente vuelve al colectivo, pero no vuelve al portal, que es donde está el negocio publicitario. Una aclaración honesta: estamos comparando dos sistemas de identidad distintos, el WiFi y las cuentas del portal, así que este 16 % no es una conversión persona a persona.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>2.114 cuentas con acceso (KPI 1).</li><li>Penetración 2.114 / 13.215 = 16 % (KPI 7).</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Portal cautivo:</b> la página que aparece al conectarse, antes de navegar; ahí se muestran los anuncios.</li><li><b>Penetración:</b> cociente de dos totales del mismo período; no sigue a cada persona.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué entra tan poca gente?</b> Los datos no dicen la causa, y no la inventamos. El tablero la mide y la recomendación 1 propone probar acciones (bienvenida, verificación, beneficios) y ver si el KPI 7 se mueve.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> arrastrar pasajeros hasta la puerta del portal, o <kbd>Enter</kbd>.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>Maniobra 4 · Anuncio</h3><span class="t">0:30 · desde 2:00</span></div>
+<p class="guion">«Completamos el embudo. De 13.215 conectados, 2.114 cuentas entran al portal, 2.101 ven al menos un anuncio, y se registran 227 clics sobre 82.056 impresiones. Cada tramo de este embudo es un KPI de nuestro tablero. Ahora bajamos en la Terminal, donde está la defensa formal.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>13.215 → 2.114 → 2.101 → 227 clics.</li><li>Casi todas las cuentas que entran ven anuncios (99,4 %).</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Impresión (view):</b> un anuncio mostrado. <b>Clic:</b> una respuesta registrada.</li><li><b>Alcance:</b> cuentas distintas que vieron al menos un anuncio. <b>CTR:</b> clics / impresiones.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿227 son personas?</b> No, son eventos de clic. El alcance (2.101) sí cuenta cuentas distintas.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> tocar un cartel, o <kbd>Enter</kbd>. Después, <kbd>→</kbd> abre la primera parada.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P01 · Consigna y sector</h3><span class="t">0:35 · desde 2:30</span></div>
+<p class="guion">«La consigna pide cinco cosas. A: un tablero de control estratégico con interfaz web; está en las paradas 9 y 11. B: elegir un sector y definir sus objetivos, KPI y medidas. C: al menos dos objetivos con dos o más KPI cada uno; nosotros definimos tres objetivos y siete KPI. D: la ficha de cada KPI, que está en la parada 8. Y E: un grupo de dos o tres personas. Entre los 14 sectores elegimos Marketing Digital, la opción 4, porque el negocio de BusDigital es justamente su audiencia y la publicidad. Entregamos el documento de requerimientos, el anexo de KPI y el sistema funcionando.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Tabla A–E, cada punto con la parada donde se cumple.</li><li>Los 14 sectores, con el 4 resaltado.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Tablero de control (cuadro de mando):</b> herramienta de gestión que reúne en una vista los indicadores clave, para que la dirección siga la estrategia y tome decisiones.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué no Ventas?</b> El dump no tiene ventas ni ingresos. Elegimos el sector que los datos permiten medir bien.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> señalar la tabla A–E mientras se nombra cada punto.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P02 · La empresa y la pregunta de negocio</h3><span class="t">0:50 · desde 3:05</span></div>
+<p class="guion">«BusDigital da WiFi gratis en los colectivos de Córdoba. Para navegar, el pasajero pasa por un portal cautivo, y ahí se exhibe publicidad. El ecosistema tiene cuatro piezas: el router del colectivo, que genera las sesiones WiFi; el portal, donde están las cuentas; los anuncios, con sus impresiones y clics; y el anunciante, que paga la pauta. Cada pieza tiene su tabla en la base y su responsable propuesto. Trabajamos con el dump de producción: 2.625.008 filas en 96 tablas. Y una aclaración de consultores: el dump no tiene ventas, ingresos, ROI, campañas ni canjes, y no los inventamos. Medimos lo que el negocio puede gestionar hoy, que es audiencia y respuesta.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Router (<code>radacct</code>) → KPI 5 y 6.</li><li>Portal (<code>user_login_histories</code>) → KPI 1, 2 y 7.</li><li>Anuncios (<code>indicators</code>) → KPI 3 y 4.</li><li>2.625.008 filas · 96 tablas (64 con datos).</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>ROI:</b> retorno sobre la inversión = (beneficio − inversión) / inversión. Necesita ingresos, que el dump no trae.</li><li><b>Pauta:</b> la compra de espacio publicitario por parte del anunciante.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Quién es el anunciante?</b> En la semana base, los 3 creativos son de un mismo anunciante, «Tienda Coniferal».</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> pasar el mouse por cada pieza del ecosistema. <span class="pase">Pase: «Gastón explica cómo pasamos de los datos a los KPI.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>P03 · De indicador a KPI</h3><span class="t">0:50 · desde 3:55</span></div>
+<p class="guion">«Lo primero que pide la materia es distinguir. Un indicador mide cualquier cosa; un KPI mide un objetivo: responde una pregunta de negocio y tiene meta, plazo y responsable. Por ejemplo, las sesiones por hora son un indicador: sirven para entender, pero nadie gestiona con una meta de sesiones a las tres de la tarde. La penetración del portal, en cambio, es un KPI. Lo verificamos con SMART: es específico, medible con una fórmula, alcanzable (pasar de 16 a 20 %), relevante porque la publicidad está en el portal, y temporal, al 27 de diciembre de 2026. Y un tablero de control tiene tres niveles: estratégico, táctico y operativo. El nuestro es estratégico, como propone el Balanced Scorecard de Kaplan y Norton, y se apoya en vistas tácticas y operativas.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li><b>KPI:</b> penetración del portal, CTR, retención de acceso, usuarios WiFi.</li><li><b>Indicadores:</b> sesiones por hora, duración media, género y edad, paradas con más subidas.</li><li>Sello SMART y tres niveles.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>SMART:</b> <i>Specific, Measurable, Achievable, Relevant, Time-bound</i>.</li><li><b>Estratégico:</b> dirección; objetivos y metas. <b>Táctico:</b> cada área (Publicidad, por creativo). <b>Operativo:</b> el día a día (A bordo, Calidad).</li><li><b>Balanced Scorecard (1992):</b> traduce la estrategia en objetivos, indicadores, metas e iniciativas, en cuatro perspectivas: financiera, clientes, procesos internos y aprendizaje.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Qué perspectivas del BSC cubren?</b> Sobre todo clientes (audiencia y fidelidad) y procesos (llegada al portal y respuesta). La financiera no, porque no hay datos de ingresos.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> arrastrar dos o tres fichas a su bandeja y después <kbd>Enter</kbd> clasifica el resto.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>P04 · Mapa estratégico</h3><span class="t">0:35 · desde 4:45</span></div>
+<p class="guion">«La consigna pedía dos objetivos con dos KPI; definimos tres objetivos y siete KPI, y los dibujamos como líneas de colectivo. Arriba, el objetivo 3, la audiencia a bordo. En el medio, el objetivo 1, la audiencia registrada en el portal. Abajo, el objetivo 2, la respuesta publicitaria. Cada parada es un KPI con su base y su meta. El KPI 7 es el transbordo: la penetración usa el KPI 1 sobre el KPI 5 y conecta la audiencia a bordo con el portal. Las metas son propuestas a validar con el negocio, no pronósticos.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li><b>O3</b> (producto / operaciones): KPI 5, 6 y 7.</li><li><b>O1</b> (marketing / producto): KPI 1 y 2.</li><li><b>O2</b> (marketing comercial): KPI 3 y 4.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Mapa estratégico:</b> diagrama de causa y efecto entre objetivos. Acá: más audiencia a bordo → más llega al portal → más alcance → más clics.</li><li>Regla de metas: volumen +10 %, retención +2 p.p., CTR +15 % relativo, penetración 20 %.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Responsables reales?</b> Son propuestos; el dump no tiene organigrama. Confirmarlos es parte de la semana 0.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> clic en una estación salta a la lámina de su objetivo. <span class="pase">Pase: «Facundo presenta los dos objetivos del portal.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P05 · Objetivo 1: audiencia registrada</h3><span class="t">0:50 · desde 5:20</span></div>
+<p class="guion">«El objetivo 1 es ampliar y fidelizar la audiencia registrada del portal. El KPI 1 cuenta las cuentas distintas con acceso en la semana: 2.114. La meta es 2.326, un 10 % más. El KPI 2 es la retención: de las 1.899 cuentas que accedieron la semana anterior, solo 169 volvieron en la semana base, un 8,9 %. La meta es sumar 2 puntos, llegar a 10,9 %. El diagrama es proporcional al tamaño real de cada grupo: esa intersección chiquita es el problema. Con esto, la decisión es revisar la captación y detectar caídas del flujo de entrada. El límite: una cuenta no es una persona, ni representa a toda la audiencia WiFi.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>A (12–18/10) = 1.899; B (19–25/10) = 2.114; A ∩ B = 169.</li><li>1.730 cuentas de A no volvieron; 1.945 de B son nuevas.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Cohorte:</b> grupo que comparte un período (las cuentas de la semana A).</li><li><b>Retención:</b> 100 × |A ∩ B| / |A|.</li><li><b>Punto porcentual (p.p.):</b> diferencia absoluta entre porcentajes: 8,9 % → 10,9 % es +2 p.p., aunque en relativo sea +22 %.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿De dónde sale 2.326?</b> 2.114 × 1,10 = 2.325,4, redondeado hacia arriba.</li><li><b>¿Y si A está vacío?</b> La retención es «no calculable», nunca 0 %.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> pasar el mouse por los círculos del diagrama.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P06 · Objetivo 2: respuesta publicitaria</h3><span class="t">0:50 · desde 6:10</span></div>
+<p class="guion">«El objetivo 2 es ampliar el alcance y mejorar la respuesta a los anuncios. El KPI 3, alcance, son las cuentas distintas que vieron al menos un anuncio: 2.101, con meta de 2.312. El KPI 4 es el CTR: 227 clics sobre 82.056 impresiones, un 0,277 %; la meta es mejorarlo un 15 % relativo, a 0,318 %. Al abrirlo por creativo aparece la decisión: el 15f898e1 tiene un CTR de 0,58 % y se lleva 177 de los 227 clics, mientras que el a2219c73 tiene 0,06 %, unas 9 veces menos, aunque llega a más cuentas. Una regla importante: los alcances no se suman. Si sumamos las cuatro semanas da 7.628, pero las cuentas distintas reales son 6.856, porque se repiten.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li><code>15f898e1</code>: 30.546 imp. · 177 clics · 0,58 % · alcance 2.047.</li><li><code>32f931d1</code>: 22.799 · 32 · 0,14 % · 2.008.</li><li><code>a2219c73</code>: 28.711 · 18 · 0,06 % · 2.089.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>CTR</b> (<i>click-through rate</i>) = 100 × clics / impresiones.</li><li><b>Creativo:</b> cada pieza o versión de un anuncio.</li><li><b>Test A/B:</b> mostrar dos versiones a grupos comparables y medir cuál responde mejor.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué el alcance total no es la suma de los creativos?</b> Porque es la misma gente: 2.047 + 2.008 + 2.089 = 6.144, pero las cuentas distintas son 2.101.</li><li><b>¿Y las impresiones sin cuenta?</b> Son el 31,7 % en 4 semanas: entran en el CTR, pero no en el alcance.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> los botones CTR / Impresiones / Clics / Alcance reordenan los creativos. <span class="pase">Pase: «Gastón cierra con el objetivo que conecta todo.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>P07 · Objetivo 3: audiencia a bordo</h3><span class="t">0:55 · desde 7:00</span></div>
+<p class="guion">«El objetivo 3 mide el tope del embudo: la audiencia a bordo, que es unas seis veces más grande que la del portal. El KPI 5 son los usuarios WiFi semanales: 13.215, con meta de 14.537. El KPI 6 es su retención: 69,5 %, con meta de 71,5 %. Y el KPI 7, la penetración, nos dice cuánto de esa audiencia llega al portal: 16 %, y la meta es 20 %. Ahí está la oportunidad: la audiencia ya está arriba del colectivo, falta llevarla al portal. Abajo hay indicadores de apoyo, sin meta: el mapa de calor muestra que el uso se concentra al mediodía de los días hábiles, con pico el viernes a las 13, y el ranking de líneas muestra que la 12, la 42 y la 40 son las de más usuarios. Sirven para decidir dónde y cuándo pautar.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>KPI 6: 8.266 / 11.887 = 69,54 %.</li><li>KPI 7: medidor en 16 %, marca en 20 %.</li><li>Líneas: 12 (2.060 usuarios), 42 (1.952), 40 (1.913), 66 (1.419), 60 (1.413).</li><li>4.578 avisos por límite de tiempo.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Indicador de apoyo:</b> explica un KPI pero no tiene meta propia.</li><li><b>Atribución de línea:</b> router → coche → línea vigente según el historial de asignaciones (cubre el 68 % de las sesiones).</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>Si se cumplen justo las metas de los KPI 1 y 5, ¿la penetración llega al 20 %?</b> No: 2.326 / 14.537 sigue en 16 %. Las metas son mínimos; para el 20 % con 14.537 usuarios hacen falta unas 2.908 cuentas. Es la meta más ambiciosa y por eso es la recomendación 1.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> pasar el mouse por el mapa de calor (día, hora y sesiones) y por las líneas.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>P08 · La ficha de cada KPI (punto D)</h3><span class="t">1:10 · desde 7:55</span></div>
+<p class="guion">«Si se quedan con una sola lámina, que sea esta. El punto D pide, para cada KPI, descripción, indicadores, unidad, frecuencia y herramienta. Nuestras fichas tienen eso y además la pregunta de negocio, la base, la meta, la decisión que habilita y su límite. Recorramos la del CTR. Pregunta: ¿qué respuesta generan las impresiones de los anuncios? Descripción: eventos de clic sobre eventos de impresión, con los mismos filtros. Fórmula: 100 por clics sobre impresiones. Unidad: porcentaje. Frecuencia: cierre semanal, y desglose por creativo. Herramienta: una consulta SQL en nuestra API local, que se ve en la vista Publicidad. Base: 0,277 %. Meta: 0,318 %. Decisión: comparar creativos y revisar contenido, rotación y llamadas a la acción. Y su límite: no mide compras. Las otras seis fichas tienen la misma estructura.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Lista de los 7 KPI con unidad y frecuencia.</li><li>La ficha impresa como un boleto.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Unidad:</b> en qué se expresa (cuentas, usuarios, %).</li><li><b>Frecuencia:</b> cada cuánto se calcula y evalúa: consulta diaria, cierre semanal.</li><li><b>Herramienta:</b> cómo se obtiene el número: consulta SQL, API y vista del tablero.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué semanal y no diaria?</b> La retención necesita semanas completas y el día a día tiene mucho ruido (hábiles contra fin de semana). Se consulta a diario, pero la meta se evalúa por semana.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> arranca en la ficha del CTR. <kbd>↑</kbd> <kbd>↓</kbd> o las teclas <kbd>1</kbd>–<kbd>7</kbd> imprimen cada ficha. <span class="pase">Pase: «Facundo muestra de dónde sale cada número.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P09 · La herramienta</h3><span class="t">0:45 · desde 9:05</span></div>
+<p class="guion">«Así se construye cada número. Partimos del dump de PostgreSQL. Un lector propio lo recorre sin ejecutar su SQL, solo lee los datos, y en ese mismo paso convierte usuarios y emails en una clave anónima generada con SHA-256: ese es el candado. Con eso armamos una base SQLite derivada, de solo lectura. Una API local, que corre en la propia computadora, calcula los KPI y le entrega al navegador solamente agregados, nunca datos personales. El tablero es una página web con gráficos, y permite exportar un CSV o un informe que funciona sin servidor. Todo esto está cubierto por 30 pruebas automáticas: si un cambio altera un KPI verificado, la prueba falla.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Dump → lector seguro → SQLite → API → tablero → exportes.</li><li>30 pruebas: 20 en Python y 10 en JavaScript.</li><li>0 identificadores personales en el navegador · zona horaria 29/29.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>SHA-256:</b> función hash de un solo sentido: del email sale una clave, pero de la clave no se puede volver al email.</li><li><b>API:</b> el servicio que responde consultas (<code>/api/dashboard</code>, <code>/api/onboard</code>, <code>/api/export.csv</code>).</li><li><b>Agregado:</b> un total o un promedio, no una fila por persona.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué no ejecutar el dump?</b> Un dump puede traer instrucciones; leer solo los datos es más seguro y no requiere instalar PostgreSQL.</li><li><b>¿Por qué SQLite?</b> Es un único archivo, sin servidor, y rápido para estas consultas.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> pasar el mouse por cada paso del pipeline.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P10 · Calidad de datos y límites</h3><span class="t">0:50 · desde 9:50</span></div>
+<p class="guion">«Esta es la lámina de autocrítica, porque un buen tablero dice qué no sabe. En la línea de tiempo: el portal tiene historial desde el 26 de agosto; el 24 y 25 de septiembre cambia la forma de registrar las sesiones WiFi, que se quintuplican mientras el consumo medio cae de unos 100 a 30 MB, así que solo comparamos desde el 25/09. La semana base es del 19 al 25 de octubre, y el dump se corta el 27 a las 15:36, con ese día incompleto. Además declaramos la cobertura: el 68 % de las impresiones tiene cuenta, el 68 % de las sesiones tiene línea, el 71 % tiene parada, y solo el 13 % de los usuarios tiene perfil de género y edad, así que eso es una muestra, no el total. La zona horaria la verificamos: con el ajuste de 3 horas coinciden 29 de 29 días; sin ajuste, ninguno.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Línea de tiempo: 26/08 · 24–25/09 · 19–25/10 · 27/10 15:36.</li><li>Barras de cobertura: 68 % · 68 % · 71 % · 13 %.</li><li>Pendientes: cuentas de prueba y responsables, antes del 02/11.</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Cobertura:</b> qué parte de los registros tiene el dato necesario para un desglose.</li><li><b>UTC−3:</b> la base guarda la hora universal; Córdoba está 3 horas atrás.</li><li><b>Denominador cero:</b> se muestra «no calculable», nunca 0 %.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Qué son las cuentas de prueba?</b> Cuentas internas o de testeo que inflarían los KPI. Hay que acordar con el negocio cuáles excluir; por eso las cifras son preliminares en ese aspecto.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> pasar el mouse por la línea de tiempo. <span class="pase">Pase: «Gastón lo muestra funcionando.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag G">G</span><h3>P11 · Demo en vivo</h3><span class="t">2:30 · desde 10:40</span></div>
+<p class="guion">«Todo lo que vieron hasta acá está funcionando. Abrimos el tablero sobre los datos reales, en la computadora, sin internet.» El guion detallado está en la sección 4.</p>
+<p class="hacer"><b>Hacer:</b> botón «Abrir el tablero». Se abre en otra pestaña: al terminar, volver a la pestaña de la presentación y <kbd>→</kbd>. <span class="pase">Pase: «Facundo cierra con lo que recomendamos hacer.»</span></p></div>
+
+<div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P12 · Recomendaciones de consultoría</h3><span class="t">1:00 · desde 13:10</span></div>
+<p class="guion">«Como consultores, cerramos con cinco recomendaciones, cada una atada a un KPI. Uno: llevar al portal a la audiencia que ya viaja conectada, para pasar la penetración del 16 al 20 %. Dos: fidelizar el portal, no solo el WiFi, porque vuelve el 69,5 % al colectivo pero solo el 8,9 % al portal. Tres: pasar la pauta al creativo que mejor responde y probar variantes con tests A/B: 0,58 % contra 0,06 %. Cuatro: programar la pauta donde está la audiencia, al mediodía de los días hábiles y en las líneas 12, 42 y 40. Y cinco: gobierno del dato, acordar las cuentas de prueba y los responsables antes del 2 de noviembre. La hoja de ruta tiene una semana 0 de acuerdos y ocho semanas de seguimiento, del 2 de noviembre al 27 de diciembre, cuando se evalúa cada meta. Recién con más historial tendría sentido pronosticar.»</p>
+<div class="tres">
+<div><div class="lbl">En pantalla</div><ul><li>Cinco recomendaciones con su KPI y su evidencia.</li><li>Hoja de ruta: S0 (26/10) y S1–S8 (02/11 al 27/12).</li></ul></div>
+<div><div class="lbl">Saber</div><ul><li><b>Gobierno del dato:</b> reglas y responsables sobre qué datos valen, quién los cuida y cómo se definen.</li><li><b>Seguimiento:</b> cada lunes se lee la semana cerrada contra la meta.</li></ul></div>
+<div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué no pronostican?</b> Hay pocas semanas comparables (desde el 25/09). Un pronóstico con tan poco historial no sería confiable.</li></ul></div>
+</div>
+<p class="hacer"><b>Hacer:</b> clic en una recomendación salta a su evidencia. <kbd>→</kbd> va al destino.</p></div>
+
+<div class="bloque"><div class="bh"><span class="tag A">G + F</span><h3>Destino · cierre</h3><span class="t">0:40 · desde 14:10</span></div>
+<p class="guion"><b>G:</b> «Llegamos al destino. Este es el embudo completo en torres: 13.215 conectados, 2.114 en el portal, 2.101 que ven anuncios y 227 clics.» <b>F:</b> «La audiencia ya está a bordo; el tablero mide cuánto de ella llega a la publicidad y dice qué decisión tomar en cada tramo.» <b>G:</b> «Los invitamos a marcar la nota en el validador y picar el boleto. Muchas gracias. ¿Preguntas?»</p>
+<p class="hacer"><b>Hacer:</b> <kbd>Enter</kbd> o clic adelanta el viaje. Nota con <kbd>1</kbd>–<kbd>9</kbd> (<kbd>0</kbd> = 10) y <kbd>Enter</kbd> pica el boleto. <kbd>R</kbd> vuelve a la Terminal para las preguntas.</p></div>
+
+<h2 class="salto">4. Demo del dashboard <span class="tag G">G</span> · 2:30</h2>
+<table>
+  <tr><th style="width:17%">Vista</th><th style="width:40%">Qué hacer</th><th>Qué decir</th><th class="n">Seg.</th></tr>
+  <tr><td><b>Resumen</b> <kbd>1</kbd></td><td>Mostrar las tarjetas de los 7 KPI con su estado y la tarjeta de metas. Abrir el botón ⓘ de un KPI.</td><td>«Cada KPI con su base, su meta y su variación. La ficha tiene la pregunta, la fórmula, la unidad, la frecuencia y la herramienta: el punto D dentro del sistema.»</td><td class="n">25</td></tr>
+  <tr><td><b>Objetivos y metas</b> <kbd>2</kbd></td><td>«Editar metas», cambiar una (por ejemplo CTR), guardar y ver el cambio. Después «Restablecer propuesta».</td><td>«Las metas son editables y se guardan en el navegador; las fórmulas y los datos históricos no cambian. El plazo es al 27/12/2026.»</td><td class="n">30</td></tr>
+  <tr><td><b>Publicidad</b> <kbd>3</kbd></td><td>Filtrar el anuncio 15f898e1 y ordenar la tabla por CTR.</td><td>«El acceso sigue en 2.114 porque no depende del anuncio. El alcance baja a 2.047 y el CTR sube a 0,58 %. El filtro afecta solo a la publicidad.»</td><td class="n">30</td></tr>
+  <tr><td><b>Audiencia a bordo</b> <kbd>4</kbd></td><td>Mostrar el mapa de paradas, el mapa de calor día × hora y el ranking de líneas.</td><td>«Los indicadores de apoyo del objetivo 3 dicen dónde y cuándo pautar. Cada atribución declara su cobertura.»</td><td class="n">30</td></tr>
+  <tr><td><b>Calidad de datos</b> <kbd>5</kbd></td><td>Recorrer la cobertura y la procedencia del dump.</td><td>«Sabemos qué no sabemos: el cambio de registro del 24–25/09 y las impresiones sin cuenta.»</td><td class="n">15</td></tr>
+  <tr><td><b>Guardar informe</b></td><td>Descargar el informe HTML (y, si sobra tiempo, el CSV).</td><td>«Es un informe autónomo con los filtros actuales: funciona sin servidor.»</td><td class="n">20</td></tr>
+</table>
+<p class="nota" style="margin-top:4pt">Atajos del dashboard: <kbd>1</kbd>–<kbd>5</kbd> cambian de vista, <kbd>Ctrl</kbd>+<kbd>K</kbd> o <kbd>/</kbd> abren el buscador, <kbd>T</kbd> cambia el tema y <kbd>R</kbd> actualiza. Si algo falla, no improvisar: <kbd>B</kbd> en la presentación abre las capturas de respaldo.</p>
+
+<h2>5. Cifras para memorizar</h2>
+<table>
+  <tr><th>Objetivo</th><th>KPI</th><th class="n">Base 19–25/10</th><th class="n">Meta al 27/12/2026</th></tr>
+  <tr><td rowspan="2">1 · Audiencia registrada</td><td>1 · Cuentas con acceso semanal</td><td class="n">2.114</td><td class="n">≥ 2.326 (+10 %)</td></tr>
+  <tr><td>2 · Retención de acceso</td><td class="n">169 / 1.899 = 8,9 %</td><td class="n">≥ 10,9 % (+2 p.p.)</td></tr>
+  <tr><td rowspan="2">2 · Respuesta publicitaria</td><td>3 · Alcance identificado</td><td class="n">2.101 cuentas</td><td class="n">≥ 2.312 (+10 %)</td></tr>
+  <tr><td>4 · CTR del portal</td><td class="n">227 / 82.056 = 0,277 %</td><td class="n">≥ 0,318 % (+15 % rel.)</td></tr>
+  <tr><td rowspan="3">3 · Audiencia a bordo</td><td>5 · Usuarios WiFi semanales</td><td class="n">13.215</td><td class="n">≥ 14.537 (+10 %)</td></tr>
+  <tr><td>6 · Retención WiFi</td><td class="n">8.266 / 11.887 = 69,5 %</td><td class="n">≥ 71,5 % (+2 p.p.)</td></tr>
+  <tr><td>7 · Penetración del portal</td><td class="n">2.114 / 13.215 = 16 %</td><td class="n">≥ 20 %</td></tr>
+</table>
+<p class="nota" style="margin-top:4pt">Fechas clave: dump del 27/10/2026 · semana base del 19 al 25/10 · semana 0 de acuerdos del 26/10 al 01/11 · seguimiento del 02/11 al 27/12/2026 · cambio de registro WiFi el 24–25/09.</p>
+
+<h2>6. Glosario para estudiar</h2>
+<div class="glos">
+<dl>
+<dt>Indicador</dt><dd>Medida de cualquier aspecto del negocio. Describe o explica, y no necesita meta.</dd>
+<dt>KPI</dt><dd>Indicador clave de desempeño: mide el avance hacia un objetivo, responde una pregunta de negocio y tiene meta, plazo y responsable.</dd>
+<dt>Objetivo</dt><dd>Resultado que la organización quiere lograr. Se mide con uno o más KPI.</dd>
+<dt>Base y meta</dt><dd>La base es el valor observado de partida (semana 19–25/10). La meta es el valor a alcanzar al 27/12/2026.</dd>
+<dt>SMART</dt><dd>Específico, medible, alcanzable, relevante y temporal: el control de calidad de un objetivo o KPI.</dd>
+<dt>Tablero de control</dt><dd>Vista que reúne los indicadores clave para gestionar. Tiene nivel estratégico, táctico u operativo según quién lo usa y para qué.</dd>
+<dt>Balanced Scorecard</dt><dd>Kaplan y Norton, 1992. Traduce la estrategia en objetivos, indicadores, metas e iniciativas, en cuatro perspectivas: financiera, clientes, procesos internos y aprendizaje.</dd>
+<dt>Mapa estratégico</dt><dd>Diagrama de las relaciones causa y efecto entre los objetivos.</dd>
+<dt>Embudo</dt><dd>Etapas sucesivas donde cada una tiene menos gente: conectados → portal → ven anuncios → clic.</dd>
+<dt>Portal cautivo</dt><dd>Página que aparece al conectarse al WiFi, antes de navegar. Ahí se muestran los anuncios.</dd>
+<dt>RADIUS</dt><dd>Protocolo con que el router autentica y registra cada sesión WiFi (tabla <code>radacct</code>).</dd>
+</dl>
+<dl>
+<dt>Impresión (view)</dt><dd>Un anuncio mostrado una vez.</dd>
+<dt>Alcance</dt><dd>Cuentas distintas expuestas al menos una vez. No se suma entre días, semanas ni creativos.</dd>
+<dt>CTR</dt><dd><i>Click-through rate</i>: 100 × clics / impresiones.</dd>
+<dt>Creativo</dt><dd>Cada pieza o versión de un anuncio.</dd>
+<dt>Test A/B</dt><dd>Mostrar dos versiones a grupos comparables y medir cuál responde mejor.</dd>
+<dt>Cohorte</dt><dd>Grupo que comparte un período: por ejemplo, las cuentas activas en la semana anterior.</dd>
+<dt>Retención</dt><dd>100 × |A ∩ B| / |A|: qué parte de la cohorte anterior vuelve.</dd>
+<dt>Penetración</dt><dd>Cuentas del portal sobre usuarios WiFi. Compara totales y no es una conversión persona a persona.</dd>
+<dt>Punto porcentual</dt><dd>Diferencia absoluta entre dos porcentajes: 8,9 % → 10,9 % = +2 p.p. La variación relativa en cambio se expresa en % (CTR +15 %).</dd>
+<dt>Cobertura</dt><dd>Porcentaje de registros que tienen el dato que necesita un desglose (línea, parada, perfil, cuenta).</dd>
+<dt>Dump · SQLite · API</dt><dd>Copia de la base original · base derivada en un solo archivo · servicio local que calcula y entrega los agregados.</dd>
+<dt>SHA-256</dt><dd>Función hash de un solo sentido: convierte un email en una clave de la que no se puede volver al email.</dd>
+<dt>ROI</dt><dd>Retorno sobre la inversión: (beneficio − inversión) / inversión. Requiere ingresos, que el dump no trae.</dd>
+</dl>
+</div>
+
+<h2>7. Preguntas probables del tribunal</h2>
+<div class="dos">
+<div>
+<div class="qa"><b>¿Por qué Marketing Digital?</b>Porque el negocio de BusDigital es su audiencia y la publicidad que ve en el portal, y el dump tiene esos datos. No tiene ventas ni costos.</div>
+<div class="qa"><b>¿Cuál es la diferencia entre indicador y KPI?</b>El KPI mide un objetivo, responde una pregunta y tiene meta, plazo y responsable. Las sesiones por hora son un indicador: explican, pero no se gestionan con una meta.</div>
+<div class="qa"><b>¿Cómo definieron las metas?</b>Son propuestas razonables sobre la base real: +10 % en volumen, +2 p.p. en retención y +15 % relativo en CTR. Se validan con el negocio y no son un pronóstico, porque todavía no hay historial comparable suficiente.</div>
+<div class="qa"><b>¿Por qué el plazo es al 27/12?</b>La base es la última semana completa del dump. Se deja una semana para los acuerdos y se miden 8 semanas completas, de lunes a domingo, desde el 02/11.</div>
+<div class="qa"><b>¿La penetración es una conversión?</b>No. Compara totales de dos sistemas de identidad que no comparten un identificador. Lo decimos explícitamente en el tablero.</div>
+<div class="qa"><b>¿Por qué no miden ROI o ventas?</b>El dump no trae ventas ni ingresos. Medimos lo que hoy se puede gestionar: audiencia y respuesta. El ROI necesitaría datos del anunciante.</div>
+</div>
+<div>
+<div class="qa"><b>¿Cómo saben que los números son correctos?</b>Hay 30 pruebas automáticas y criterios de aceptación con las cifras exactas. La zona horaria se cotejó contra la referencia: coinciden 29 de 29 días.</div>
+<div class="qa"><b>¿Y los datos personales?</b>Usuarios y emails se convierten en una clave SHA-256 al leer el dump. El navegador recibe solo agregados, y el servidor responde 404 si alguien pide el dump o la base.</div>
+<div class="qa"><b>¿Por qué no suman el alcance de las semanas?</b>Porque las mismas cuentas se repiten. En 4 semanas son 6.856 cuentas distintas, no 7.628.</div>
+<div class="qa"><b>¿Por qué la retención del portal es tan baja?</b>Es el hallazgo: el 69,5 % vuelve al WiFi, pero solo el 8,9 % vuelve al portal. Por eso las recomendaciones de los KPI 2 y 7.</div>
+<div class="qa"><b>¿Qué pasó el 24–25/09?</b>Cambió el registro de sesiones: se quintuplicaron y el consumo medio cayó de unos 100 a 30 MB. Por eso no comparamos antes del 25/09.</div>
+<div class="qa"><b>¿Es un tablero estratégico?</b>Sí: mide objetivos con KPI, metas y plazo. Tiene vistas tácticas (Publicidad) y operativas (A bordo, Calidad) que explican a los KPI.</div>
+</div>
+</div>
+
+<h2>8. Atajos de la presentación</h2>
+<table>
+  <tr><td><kbd>Enter</kbd> empezar · completar · siguiente</td><td><kbd>→</kbd> <kbd>←</kbd> lámina siguiente · anterior</td><td><kbd>O</kbd> vista general de las 12 paradas</td></tr>
+  <tr><td><kbd>S</kbd> saltar a la Terminal</td><td><kbd>Esc</kbd> volver a la Terminal</td><td><kbd>P</kbd> ir al destino · <kbd>R</kbd> volver para preguntas</td></tr>
+  <tr><td><kbd>N</kbd> notas · <kbd>T</kbd> cronómetro</td><td><kbd>B</kbd> respaldo de la demo</td><td><kbd>A</kbd> sonido · <kbd>M</kbd> animaciones · <kbd>F</kbd> pantalla completa · <kbd>H</kbd> ayuda</td></tr>
+</table>
+
+</body>
+</html>

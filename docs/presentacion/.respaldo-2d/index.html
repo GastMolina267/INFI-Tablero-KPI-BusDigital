@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El embudo a bordo · TP Final INFI 2026 · BusDigital</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="portada">
+
+  <!-- Escena: mapa real de Córdoba con el recorrido de la línea 40 -->
+  <div id="stage" aria-hidden="true">
+    <div id="tilt">
+      <canvas id="map-canvas"></canvas>
+      <svg id="scene" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"></svg>
+    </div>
+    <div id="vignette"></div>
+  </div>
+  <p id="map-attr" class="map-attr"></p>
+  <p id="pax-legend" class="pax-legend" aria-hidden="true"></p>
+
+  <!-- Barra superior: recorrido -->
+  <header id="topbar">
+    <a class="brand" href="#" data-action="portada" aria-label="Volver a la portada">
+      <img src="assets/brand-symbol.png" alt="" width="22" height="22">
+      <span>BusDigital</span>
+    </a>
+    <ol id="steps" aria-label="Recorrido">
+      <li data-step="salida">Salida</li>
+      <li data-step="conexion">Conexión</li>
+      <li data-step="portal">Portal</li>
+      <li data-step="anuncio">Anuncio</li>
+      <li data-step="terminal">Terminal</li>
+      <li data-step="destino">Destino</li>
+    </ol>
+    <div class="tools">
+      <button type="button" id="btn-timer" class="tool timer" title="Cronómetro (T)"><span id="timer-display">15:00</span></button>
+      <button type="button" id="btn-notes" class="tool" title="Notas del orador (N)">Notas</button>
+      <button type="button" id="btn-sound" class="tool" title="Sonido (A)"><span id="sound-label">Sonido</span></button>
+      <button type="button" id="btn-motion" class="tool" title="Animaciones (M)"><span id="motion-label">Animaciones</span></button>
+      <button type="button" id="btn-full" class="tool" title="Pantalla completa (F)">Pantalla</button>
+      <button type="button" id="btn-help" class="tool" title="Ayuda (H)">?</button>
+    </div>
+  </header>
+
+  <!-- Portada -->
+  <section id="portada" class="layer" aria-labelledby="portada-title">
+    <div class="cover">
+      <h1 id="portada-title">El embudo a bordo</h1>
+      <p class="cover-q">Cuánto de la audiencia que viaja conectada llega a ver, y a responder, la publicidad de BusDigital.</p>
+      <button type="button" id="btn-start" class="btn btn-go">Arrancar el recorrido <kbd>Enter</kbd></button>
+      <p class="cover-sign">Facundo Gómez Geneiro · Gastón Tomás Molina<span>UBP 2026 · Informática Industrial · Trabajo Práctico Final</span></p>
+    </div>
+  </section>
+
+  <!-- Maniobras: consola + panel -->
+  <section id="maniobra" class="layer" hidden aria-live="polite">
+    <div id="m-panel" class="m-panel">
+      <h2 id="m-title"></h2>
+      <div id="m-counters" class="m-counters"></div>
+      <p id="m-text" class="m-text"></p>
+      <p id="m-source" class="m-source"></p>
+      <div class="m-actions">
+        <button type="button" id="btn-auto" class="btn btn-go">Completar <kbd>Enter</kbd></button>
+        <button type="button" id="btn-skip" class="btn btn-ghost">Ir a la Terminal <kbd>S</kbd></button>
+      </div>
+    </div>
+    <p id="m-hint" class="m-hint"></p>
+    <button type="button" id="hold" class="hold" hidden aria-label="Arranque: mantener presionado"><span>Arranque</span></button>
+  </section>
+  <div id="drag-ghost" class="drag-ghost" hidden aria-hidden="true"><i></i><i></i><i></i><span>13.215 usuarios WiFi</span></div>
+  <div id="console" class="console" aria-hidden="true"><div id="console-lines"></div></div>
+
+  <!-- Terminal: tablero de partidas -->
+  <section id="terminal" class="layer" hidden aria-labelledby="board-title">
+    <div class="board">
+      <header class="board-head">
+        <h2 id="board-title">Terminal de control</h2>
+        <p class="board-clock"><span id="board-week"></span></p>
+      </header>
+      <div class="board-cols" aria-hidden="true"><span>Andén</span><span>Destino</span><span>Línea</span><span>Estado</span></div>
+      <ol id="board-rows" class="board-rows"></ol>
+      <footer class="board-foot">
+        <button type="button" id="btn-board-next" class="btn btn-go">Próxima partida <kbd>→</kbd></button>
+        <button type="button" id="btn-board-dest" class="btn btn-ghost">Ir al destino <kbd>P</kbd></button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Láminas -->
+  <section id="laminas" class="layer" hidden>
+    <div id="desk" class="desk"></div>
+
+  </section>
+
+  <!-- Destino: validador del colectivo, boleto picado y fin del recorrido -->
+  <section id="destino" class="layer" hidden aria-labelledby="dest-title">
+    <div id="fin" class="fin" hidden>
+      <h2>Fin del recorrido</h2>
+      <p>Gracias.</p>
+      <div class="fin-actions">
+        <button type="button" id="btn-questions" class="btn btn-go">Preguntas: volver a la Terminal <kbd>R</kbd></button>
+        <button type="button" id="btn-regrade" class="btn btn-ghost">Cambiar la nota</button>
+      </div>
+    </div>
+    <div class="dest-wrap">
+      <div class="validador" role="group" aria-labelledby="dest-title">
+        <div class="val-top"><span class="val-brand">BusDigital</span><span class="val-led" aria-hidden="true"></span></div>
+        <h2 id="dest-title" class="val-title">Validar el boleto</h2>
+        <div class="val-screen" aria-live="polite">
+          <span class="val-label">Nota del tribunal</span>
+          <strong id="val-nota">–</strong>
+        </div>
+        <div id="grade-pads" class="grade-pads" role="group" aria-label="Nota del 1 al 10"></div>
+        <button type="button" id="btn-validate" class="val-go" disabled>Picar el boleto <kbd>Enter</kbd></button>
+        <div class="val-slot" aria-hidden="true"></div>
+      </div>
+      <div class="ticket-out">
+        <article id="ticket" class="ticket" hidden aria-label="Boleto del recorrido">
+          <span class="punch" aria-hidden="true"></span>
+          <header class="t-head">
+            <span class="t-brand">BusDigital</span>
+            <span class="t-kind">Boleto · TP Final INFI 2026</span>
+          </header>
+          <p class="t-meta"><span>Línea 40 · Córdoba</span><span id="t-when"></span></p>
+          <ol class="t-route" aria-label="Recorrido">
+            <li>Salida</li><li>Conexión</li><li>Portal</li><li>Anuncio</li><li>Terminal</li><li>Destino</li>
+          </ol>
+          <div class="t-grade"><span>Nota</span><strong id="t-grade"></strong></div>
+          <ol id="t-funnel" class="t-funnel" aria-label="Embudo de la semana base"></ol>
+          <footer class="t-sign">
+            <div><span class="t-line"></span>Facundo Gómez Geneiro</div>
+            <div><span class="t-line"></span>Gastón Tomás Molina</div>
+          </footer>
+          <p class="t-inst">Universidad Blas Pascal · Informática Industrial</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Respaldo de la demo -->
+  <section id="backup" class="overlay" hidden aria-label="Respaldo de la demo">
+    <div class="backup-strip">
+      <figure><img src="../../output/screenshots/dashboard-desktop.jpg" alt="Tablero: resumen de KPI" loading="lazy"><figcaption>Resumen</figcaption></figure>
+      <figure><img src="../../output/screenshots/dashboard-abordo.jpg" alt="Tablero: audiencia a bordo" loading="lazy"><figcaption>Audiencia a bordo</figcaption></figure>
+      <figure><img src="../../output/screenshots/audiencia-abordo-corregida.jpg" alt="Tablero: detalle de audiencia a bordo" loading="lazy"><figcaption>Detalle</figcaption></figure>
+    </div>
+    <button type="button" class="btn btn-ghost" data-close="backup">Cerrar <kbd>B</kbd></button>
+  </section>
+
+  <!-- Notas del orador -->
+  <aside id="notes" class="notes" hidden aria-label="Notas del orador">
+    <p id="notes-ritmo" class="notes-ritmo"></p>
+    <div id="notes-body"></div>
+    <button type="button" class="btn btn-ghost" data-close="notes">Cerrar <kbd>N</kbd></button>
+  </aside>
+
+  <!-- Ayuda -->
+  <section id="help" class="overlay" hidden aria-labelledby="help-title">
+    <div class="help-card">
+      <h2 id="help-title">Controles</h2>
+      <dl class="keys">
+        <div><dt>Mouse</dt><dd>Maniobras: mantener el arranque · clic en el router · arrastrar pasajeros al portal · tocar un cartel</dd></div>
+        <div><dt>Enter</dt><dd>Empezar · completar la maniobra · siguiente</dd></div>
+        <div><dt>S</dt><dd>Saltar las maniobras e ir a la Terminal</dd></div>
+        <div><dt>→ · Espacio · ←</dt><dd>Lámina siguiente · anterior</dd></div>
+        <div><dt>Esc</dt><dd>Volver a la Terminal</dd></div>
+        <div><dt>P</dt><dd>Ir al destino (cierre)</dd></div>
+        <div><dt>R</dt><dd>Volver a la Terminal para preguntas</dd></div>
+        <div><dt>N · T · B</dt><dd>Notas · cronómetro · respaldo de la demo</dd></div>
+        <div><dt>M · A · F · H</dt><dd>Animaciones · sonido · pantalla completa · ayuda</dd></div>
+      </dl>
+      <p class="help-params">Parámetros: <code>?min=15</code> cronómetro · <code>?nota=9</code> nota precargada · <code>?lite=1</code> sin inclinación 3D ni brillos.</p>
+      <button type="button" class="btn btn-ghost" data-close="help">Cerrar <kbd>H</kbd></button>
+    </div>
+  </section>
+
+  <p class="angosta" role="note">Esta presentación está pensada para una pantalla o proyector de 1024 px de ancho o más.</p>
+  <script src="datos.js"></script>
+  <script src="mapa.js"></script>
+  <script src="contenido.js"></script>
+  <script src="escena.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

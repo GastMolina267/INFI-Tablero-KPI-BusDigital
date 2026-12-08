@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { delta, percent, csvCell, escapeHtml, validGoals, goalStatus, DEFAULT_GOALS } from '../web/format.js';
+test('las diferencias de tasas se expresan en puntos porcentuales',()=>assert.ok(Math.abs(delta(8.9,8.3,true)-.6)<1e-10));
+test('el cambio relativo no inventa crecimiento con base cero',()=>assert.equal(delta(100,0),null));
+test('un denominador ausente conserva una tasa no calculable',()=>assert.equal(percent(null),'No calculable'));
+test('los nombres de datos se escapan antes de mostrarse',()=>assert.equal(escapeHtml('<img onerror="x">'),'&lt;img onerror=&quot;x&quot;&gt;'));
+test('CSV protege formulas y comillas',()=>{assert.equal(csvCell('=1+1'),'"\'=1+1"');assert.equal(csvCell('a"b'),'"a""b"');});
+test('las metas requieren valores válidos y cuentas enteras',()=>{assert.ok(validGoals(DEFAULT_GOALS));assert.ok(!validGoals({...DEFAULT_GOALS,retention:101}));assert.ok(!validGoals({...DEFAULT_GOALS,active:1.5}));assert.ok(!validGoals({...DEFAULT_GOALS,ctr:NaN}));});
+test('las metas semanales no se evalúan con períodos extendidos',()=>assert.equal(goalStatus(1000,100,false,'active').progress,null));
+test('una meta de publicidad global no se evalúa con un solo anuncio',()=>{assert.equal(goalStatus(500,200,true,'reach',true).progress,null);assert.equal(goalStatus(500,200,true,'active',true).label,'Meta alcanzada');});
+test('el progreso visual puede superar 100 sin alterar el dato',()=>assert.equal(goalStatus(300,200,true,'active').progress,150));
+test('las metas del objetivo 3 son obligatorias y acotadas',()=>{const {wifi_users,...missing}=DEFAULT_GOALS;assert.ok(!validGoals(missing));assert.ok(!validGoals({...DEFAULT_GOALS,penetration:120}));assert.ok(!validGoals({...DEFAULT_GOALS,wifi_users:10.5}));});

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Requerimientos · Tablero estratégico BusDigital</title><style>
+@page { size: A4; margin: 22mm 20mm 20mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #17202b; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+.portada { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+.portada .inst { font-size: 10pt; color: #4a5868; line-height: 1.5; }
+.portada .inst b { color: #17202b; font-size: 11pt; }
+.portada h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8pt; letter-spacing: -0.5pt; }
+.portada .sub { font-size: 14pt; color: #4a5868; margin: 0; }
+.portada dl { display: grid; grid-template-columns: 34mm 1fr; gap: 5pt 10pt; margin: 0; font-size: 10.5pt; }
+.portada dt { color: #4a5868; }
+.portada dd { margin: 0; font-weight: 600; }
+.indice { page-break-after: always; }
+.indice ol { padding-left: 16pt; }
+.indice li { margin: 3pt 0; }
+h1.parte { font-size: 20pt; margin: 0 0 4pt; page-break-before: always; }
+h1.parte + .nota { color: #4a5868; margin: 0 0 14pt; }
+h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1px solid #c9d2dc; page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin: 2pt 0; }
+li, p { orphans: 3; widows: 3; }
+code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 9pt; background: #eef2f6; padding: 0 2pt; border-radius: 2pt; }
+.pie { margin-top: 18pt; font-size: 9pt; color: #4a5868; }
+</style></head>
+<body>
+<section class="portada">
+  <div class="inst"><b>Universidad Blas Pascal</b><br>Ingeniería Informática · Informática Industrial<br>Docente: Lic. Gustavo A. Funes</div>
+  <div>
+    <h1>Tablero estratégico de KPI BusDigital</h1>
+    <p class="sub">Documento de requerimientos y anexo de objetivos y KPI</p>
+  </div>
+  <dl>
+    <dt>Trabajo</dt><dd>Trabajo Práctico Final: Tablero de Control y KPI</dd>
+    <dt>Sector</dt><dd>Marketing digital</dd>
+    <dt>Integrantes</dt><dd>Facundo Gómez Geneiro · Gastón Tomás Molina</dd>
+    <dt>Datos</dt><dd>Snapshot real de BusDigital del 27/10/2026 · semana base 19–25/10/2026</dd>
+    <dt>Año</dt><dd>2026</dd>
+  </dl>
+</section>
+<section class="indice">
+  <h2>Contenido</h2>
+  <ol><li>Requerimientos<ol><li>Propósito y usuarios</li><li>Marco: indicadores, KPI y tablero de control</li><li>Objetivos</li><li>Requerimientos funcionales</li><li>Reglas de cálculo</li><li>Requerimientos técnicos</li><li>Límites de la primera versión</li><li>Criterios de aceptación</li></ol></li><li>Anexo A · Objetivos y definiciones de KPI<ol><li>Contexto de medición</li><li>Objetivo 1: ampliar y fidelizar la audiencia con acceso registrado</li><li>Objetivo 2: ampliar el alcance y mejorar la respuesta publicitaria</li><li>Objetivo 3: ampliar y fidelizar la audiencia WiFi a bordo, y convertirla en audiencia del portal</li><li>Interpretación de metas y variaciones</li></ol></li></ol>
+</section>
+<h1 class="parte" style="page-break-before:auto">1. Requerimientos</h1>
+<p class="nota">Tablero estratégico BusDigital</p>
+<h2>Propósito y usuarios</h2>
+<p>Brindar a responsables de marketing, producto y gestión comercial del portal una vista del cumplimiento de objetivos de audiencia y respuesta publicitaria. La interfaz debe permitir identificar cambios, revisar sus datos de origen y distinguir resultados observados de metas propuestas.</p>
+<p>Sector elegido: <strong>marketing digital</strong>. El detalle operativo y la calidad respaldan la interpretación de los KPI. La aplicación usa el snapshot real de BusDigital del 27/10/2026; la referencia visual tiene un corte posterior y sus totales no se mezclan.</p>
+<h2>Marco: indicadores, KPI y tablero de control</h2>
+<p>Un indicador mide cualquier aspecto de la operación. Un KPI mide un objetivo estratégico, responde una pregunta de negocio y tiene meta, plazo y responsable. Los KPI se definen con criterio SMART: específicos, medibles, alcanzables, relevantes y con plazo.</p>
+<p>Un tablero de control reúne esos indicadores para la toma de decisiones. Según quién lo usa y con qué horizonte, se distinguen tres niveles:</p>
+<ul>
+<li><strong>Estratégico:</strong> la dirección sigue los objetivos con sus KPI y metas. Es el nivel de este sistema, con las vistas Resumen y Objetivos y metas.</li>
+<li><strong>Táctico:</strong> cada área sigue las palancas que mueven sus KPI. En este sistema es la vista Publicidad, con el detalle por creativo.</li>
+<li><strong>Operativo:</strong> el seguimiento diario, con indicadores de apoyo sin meta propia. En este sistema son las vistas Audiencia a bordo y Calidad de datos.</li>
+</ul>
+<p>El enfoque sigue la idea del Balanced Scorecard (Kaplan y Norton, 1992): traducir la estrategia en objetivos, indicadores, metas e iniciativas, y revisarlos con una frecuencia fija.</p>
+<h2>Objetivos</h2>
+<ol>
+<li>Ampliar y fidelizar la audiencia con acceso registrado: aumentar 10% el acceso semanal y 2 puntos porcentuales la retención en ocho semanas, del 02/11 al 27/12/2026, sujeto a validar factibilidad y acordar responsables y exclusiones.</li>
+<li>Ampliar el alcance y mejorar la respuesta publicitaria: aumentar 10% el alcance identificado y 15% relativo el CTR en el mismo horizonte, manteniendo la definición de eventos.</li>
+<li>Ampliar y fidelizar la audiencia WiFi a bordo, y convertirla en audiencia del portal: aumentar 10% los usuarios WiFi semanales, 2 puntos porcentuales la retención WiFi y llevar la penetración del portal del 16% al 20% en el mismo horizonte.</li>
+</ol>
+<p>El objetivo 3 surge del análisis de un tablero operativo previo del autor (maqueta de referencia): sus visualizaciones de audiencia WiFi se recalculan sobre el dump real, sin mezclar los totales de esa otra extracción.</p>
+<p>La base histórica es el 19–25/10/2026. El plazo de las metas es de ocho semanas completas, del lunes 02/11 al domingo 27/12/2026; la semana del 26/10 al 01/11 se reserva para acordar responsables y exclusiones. Los siete umbrales iniciales son editables en el navegador; al modificarlos, el texto cuantitativo de los objetivos refleja la configuración vigente. La base histórica y las fórmulas no cambian.</p>
+<h2>Requerimientos funcionales</h2>
+<ul>
+<li>RF01. Mostrar los siete KPI vinculados a sus tres objetivos, con unidad, meta, estado y variación respecto de un intervalo anterior equivalente.</li>
+<li>RF02. Filtrar por semana predefinida, cuatro semanas completas o fechas personalizadas dentro del tramo disponible.</li>
+<li>RF03. Filtrar publicidad por anuncio sin alterar el universo de acceso y retención; explicitar ese alcance.</li>
+<li>RF04. Mostrar tendencias diarias de audiencia, impresiones o CTR y un ranking de respuesta por creativo.</li>
+<li>RF05. Presentar una tabla ordenable con impresiones, clics, alcance identificado y CTR por anuncio.</li>
+<li>RF06. Exponer la pregunta de negocio, descripción, fórmula, fuente, unidad, frecuencia, herramienta, utilidad y limitaciones de cada KPI.</li>
+<li>RF07. Permitir editar y restablecer las metas propuestas; persistirlas localmente sin modificar los registros históricos.</li>
+<li>RF08. Mostrar calidad, cobertura, integridad, fecha de corte y procedencia del dump.</li>
+<li>RF09. Exportar un CSV de agregados y un informe HTML autónomo con los filtros actuales y gráficos interactivos.</li>
+<li>RF10. Validar fechas y anuncios; ofrecer recuperación ante error. Impedir exportar cifras de una selección anterior mientras se carga una nueva o la consulta falla.</li>
+<li>RF11. Soportar navegación por teclado, temas claro/oscuro y visualización adaptable a móvil y escritorio.</li>
+<li>RF12. Mostrar los tres KPI del objetivo 3 con meta, estado y variación, y una vista "Audiencia a bordo" con sesiones por día y hora, paradas de subida en un mapa sin conexión, usuarios por línea, nuevos y recurrentes, frecuencia de uso, duración y consumo por sesión, límites del servicio y perfil de las cuentas vinculadas.</li>
+<li>RF13. Declarar la cobertura de cada atribución (línea, parada, perfil demográfico) junto al dato y en la vista de calidad.</li>
+</ul>
+<h2>Reglas de cálculo</h2>
+<ul>
+<li>Zona de negocio: Córdoba, UTC−3. Los timestamps sin zona de <code>indicators</code> se interpretan como UTC y se convierten a Córdoba; el cotejo reproduce exactamente 29 días compartidos con la referencia.</li>
+<li>Fechas seleccionadas inclusivas. Semanas de lunes a domingo. El corte del 27/10 es parcial.</li>
+<li>Retención: intersección de cuentas con acceso en ambos intervalos, dividida por las cuentas del anterior. Para períodos personalizados se usa igual duración, con etiqueta de retorno entre períodos.</li>
+<li>Las cuentas únicas del período se consultan sobre el conjunto completo. No se suman cuentas únicas diarias ni alcances de distintos anuncios.</li>
+<li>CTR: relación entre eventos click y view con igual filtro de plataforma, fecha y anuncio. Incluye impresiones anónimas.</li>
+<li>Denominador cero: tasa no calculable. Nunca se convierte en 0%.</li>
+<li>Comparaciones que atraviesan el cambio de registro del 25/09 se marcan como no comparables según la fuente y la cohorte correspondiente.</li>
+<li>Sesiones WiFi: <code>radacct</code> en UTC convertido a Córdoba. Usuarios únicos por <code>username</code>; no se suman usuarios diarios. La retención WiFi y las comparaciones requieren que el período anterior no atraviese el cambio de registro del 24–25/09.</li>
+<li>Atribución a línea: router de la sesión → coche → línea vigente según <code>vehicle_line_history</code> al inicio de la sesión. Sin coincidencia, la sesión cuenta en los totales y no en el ranking.</li>
+<li>Penetración del portal: cuentas con acceso al portal / usuarios WiFi del mismo período. Compara totales de dos sistemas de identidad; no vincula personas.</li>
+<li>Metas: evaluar en una semana completa; metas publicitarias globales solo con todos los anuncios. No interpretar un intervalo mayor como una semana.</li>
+</ul>
+<h2>Requerimientos técnicos</h2>
+<p>Interfaz HTML/CSS/JavaScript modular con Chart.js. API local Python y SQLite derivada del dump. Solo se publican agregados en la API. Los usuarios WiFi y los emails de cuentas se convierten en una clave unidireccional (SHA-256 truncado) al leer el dump, y nunca se envían al navegador. Dependencias visuales locales para no requerir servicios externos durante el uso. Preparación reproducible desde el archivo fuente y comprobaciones de regresión contra cifras verificadas.</p>
+<h2>Límites de la primera versión</h2>
+<p>Snapshot histórico, sin actualización en vivo ni gestión transaccional de anuncios. Sin autenticación multiusuario o publicación remota. No estima ventas, ingresos, ROI ni resultados futuros. La lista de exclusión de cuentas de prueba y el acuerdo formal de metas/responsables son decisiones pendientes del negocio. Las tablas de campañas, planes, notificaciones y canjes están vacías.</p>
+<h2>Criterios de aceptación</h2>
+<ul>
+<li>La semana del 19–25/10 reproduce 2.114 cuentas con acceso, 8,89942% de retención, 2.101 cuentas alcanzadas y 0,27664% de CTR.</li>
+<li>Seleccionar el anuncio 15f898e1 conserva acceso y retención; muestra 2.047 cuentas alcanzadas y CTR de 177/30.546 × 100.</li>
+<li>En las cuatro semanas, impresiones=296.545, clics=772, alcance identificado=6.856; el alcance no resulta de sumar las semanas.</li>
+<li>Un período inválido muestra un error, no conserva cifras exportables y permite restablecer filtros.</li>
+<li>El informe descargado contiene los datos y Chart.js y puede abrirse sin el servidor.</li>
+<li>La semana del 19–25/10 reproduce 13.215 usuarios WiFi, retención WiFi de 8.266 / 11.887 = 69,54%, 3.312 usuarios nuevos, 76.463 sesiones y penetración del portal de 2.114 / 13.215 = 16,00%.</li>
+<li>Seleccionar un anuncio no modifica los KPI del objetivo 3.</li>
+</ul>
+<h1 class="parte">Anexo A · Objetivos y definiciones de KPI</h1>
+<p class="nota">Tres objetivos y siete KPI, con su pregunta, descripción, indicadores, unidad, frecuencia, herramienta, base, meta, decisión y límite.</p>
+<h2>Contexto de medición</h2>
+<p>Sector: marketing digital del portal BusDigital y de su audiencia WiFi a bordo. Tres objetivos, siete KPI. Base histórica: 19–25/10/2026, Córdoba (UTC−3). Plazo: ocho semanas completas, del lunes 02/11 al domingo 27/12/2026. Consulta diaria y evaluación semanal. Herramienta: consultas SQL de la API local, base analítica derivada del dump y dashboard web.</p>
+<p>Las metas siguientes son propuestas que requieren validar su factibilidad. La lista de cuentas de prueba a excluir todavía debe acordarse; las cifras de partida son preliminares en ese aspecto. La aplicación permite editar las metas localmente, conservando las fórmulas.</p>
+<h2>Objetivo 1: ampliar y fidelizar la audiencia con acceso registrado</h2>
+<p>Aumentar 10% el acceso semanal y mejorar 2 puntos porcentuales la retención respecto de la base, al 27/12/2026. Responsable propuesto: marketing / producto, sujeto a confirmación organizacional.</p>
+<h3>KPI 1: cuentas con acceso semanal</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿cuántas cuentas distintas están accediendo al portal?</li>
+<li><strong>Descripción:</strong> cuentas con al menos un inicio de sesión registrado en el intervalo.</li>
+<li><strong>Indicadores y fórmula:</strong> <code>COUNT(DISTINCT userId)</code> sobre <code>user_login_histories</code>, con <code>source = 'portal'</code> y <code>loginAt</code> en el período.</li>
+<li><strong>Unidad:</strong> cuentas.</li>
+<li><strong>Frecuencia:</strong> cierre semanal; consulta diaria.</li>
+<li><strong>Herramienta:</strong> consulta SQL de la API local sobre la tabla derivada <code>logins</code>; vistas Resumen y Objetivos y metas del tablero.</li>
+<li><strong>Base:</strong> 2.114 cuentas.</li>
+<li><strong>Meta inicial:</strong> al menos 2.326 cuentas, aproximadamente +10%.</li>
+<li><strong>Decisión:</strong> revisar acciones de captación y detectar caídas de acceso o del flujo de entrada.</li>
+<li><strong>Límite:</strong> no es el número de sesiones, navegación efectiva ni toda la audiencia WiFi. Una cuenta no equivale necesariamente a una persona.</li>
+<li><strong>Filtros:</strong> fecha; no cambia al seleccionar un anuncio.</li>
+</ul>
+<h3>KPI 2: retención semanal de acceso</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿qué proporción de las cuentas de la semana anterior vuelve a registrar acceso?</li>
+<li><strong>Indicadores:</strong> conjunto A de cuentas con acceso en la semana anterior y conjunto B en la actual.</li>
+<li><strong>Fórmula:</strong> <code>100 × |A ∩ B| / |A|</code>.</li>
+<li><strong>Unidad:</strong> porcentaje.</li>
+<li><strong>Frecuencia:</strong> semanal, con ambas semanas completas.</li>
+<li><strong>Herramienta:</strong> consulta SQL de cohortes (intersección de conjuntos) en la API local; vista Objetivos y metas del tablero.</li>
+<li><strong>Base:</strong> 169 cuentas que regresan / 1.899 cuentas previas = 8,89942%.</li>
+<li><strong>Meta inicial:</strong> al menos 10,90%; incremento de 2 puntos porcentuales.</li>
+<li><strong>Decisión:</strong> investigar recurrencia y evaluar cambios en el acceso al portal.</li>
+<li><strong>Límite:</strong> no representa retención de todas las conexiones WiFi. Si A está vacío no es calculable. Las cohortes que atraviesan cambios de instrumentación deben interpretarse con cautela.</li>
+<li><strong>Filtros:</strong> fecha; no cambia al seleccionar un anuncio. En intervalos personalizados mide retorno entre períodos de igual duración, no una retención semanal estándar.</li>
+</ul>
+<h2>Objetivo 2: ampliar el alcance y mejorar la respuesta publicitaria</h2>
+<p>Aumentar 10% el alcance identificado y mejorar 15% relativo el CTR al 27/12/2026, manteniendo definiciones y población. Responsable propuesto: marketing comercial, sujeto a confirmación organizacional.</p>
+<h3>KPI 3: alcance publicitario identificado</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿a cuántas cuentas distintas llegan los anuncios?</li>
+<li><strong>Descripción:</strong> cuentas con al menos una visualización publicitaria del portal.</li>
+<li><strong>Indicadores y fórmula:</strong> <code>COUNT(DISTINCT userId)</code> sobre <code>indicators</code>, con <code>actionType='view'</code>, <code>platform='portal'</code>, anuncio válido y fecha en el intervalo.</li>
+<li><strong>Unidad:</strong> cuentas identificadas.</li>
+<li><strong>Frecuencia:</strong> cierre semanal; consulta diaria.</li>
+<li><strong>Herramienta:</strong> consulta SQL de la API local sobre la tabla derivada <code>events</code> (view); vista Publicidad del tablero.</li>
+<li><strong>Base:</strong> 2.101 cuentas.</li>
+<li><strong>Meta inicial:</strong> al menos 2.312 cuentas, aproximadamente +10%.</li>
+<li><strong>Decisión:</strong> distinguir crecimiento de la audiencia expuesta de una mayor repetición sobre las mismas cuentas.</li>
+<li><strong>Límite:</strong> excluye userId nulo. En las cuatro semanas comparables, el 31,70% de las impresiones del portal carece de cuenta asociada. No sumar alcance diario ni alcance de diferentes anuncios.</li>
+<li><strong>Filtros:</strong> fecha y anuncio; la meta global se evalúa con todos los anuncios.</li>
+</ul>
+<h3>KPI 4: CTR del portal</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿qué respuesta registrada generan las impresiones de los anuncios?</li>
+<li><strong>Indicadores:</strong> número de eventos click y número de eventos view con iguales filtros.</li>
+<li><strong>Fórmula:</strong> <code>100 × COUNT(click) / COUNT(view)</code>.</li>
+<li><strong>Unidad:</strong> porcentaje.</li>
+<li><strong>Frecuencia:</strong> cierre semanal y desglose por creativo.</li>
+<li><strong>Herramienta:</strong> consulta SQL de clics e impresiones en la API local; vista Publicidad, con ranking y tabla por creativo.</li>
+<li><strong>Base:</strong> 227 clics / 82.056 impresiones × 100 = 0,27664%.</li>
+<li><strong>Meta inicial:</strong> al menos 0,31814%; mejora relativa de 15%.</li>
+<li><strong>Decisión:</strong> comparar creativos y revisar contenido, rotación y llamadas a la acción.</li>
+<li><strong>Límite:</strong> con cero impresiones no es calculable. No mide compras ni ingresos. Una view anterior del mismo usuario/anuncio no prueba causalidad ni una relación uno a uno entre cada impresión y clic. No comparar con el historial anterior al cambio del 25/09.</li>
+<li><strong>Filtros:</strong> fecha y anuncio; incluye impresiones anónimas. La meta global se evalúa con todos los anuncios.</li>
+</ul>
+<h2>Objetivo 3: ampliar y fidelizar la audiencia WiFi a bordo, y convertirla en audiencia del portal</h2>
+<p>Los objetivos 1 y 2 miden el portal. El WiFi de los coches alcanza a una audiencia unas seis veces mayor: en la semana base, 13.215 usuarios se conectaron a bordo y 2.114 cuentas accedieron al portal. Este objetivo mide esa audiencia y cuánto de ella llega al portal, donde están los anuncios.</p>
+<p>Aumentar 10% los usuarios WiFi semanales, mejorar 2 puntos porcentuales la retención WiFi y llevar la penetración del portal del 16% al 20% al 27/12/2026. Responsable propuesto: producto / operaciones, sujeto a confirmación organizacional.</p>
+<p>Fuente común: <code>radacct</code> (sesiones RADIUS de los routers a bordo). Las marcas de tiempo están en UTC y se convierten a Córdoba. El registro de sesiones cambia el 24–25/09/2026 (las sesiones diarias se quintuplican y el consumo medio cae de unos 100 a 30 MB), por lo que las comparaciones comienzan en el tramo estable desde el 25/09. Herramienta: consultas SQL de la API local sobre la tabla derivada <code>wifi_sessions</code> y vista "Audiencia a bordo" del dashboard.</p>
+<h3>KPI 5: usuarios WiFi semanales</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿cuántos pasajeros distintos usan el WiFi a bordo?</li>
+<li><strong>Descripción:</strong> usuarios RADIUS distintos con al menos una sesión iniciada en el período.</li>
+<li><strong>Indicadores y fórmula:</strong> <code>COUNT(DISTINCT username)</code> sobre <code>radacct</code>, con <code>acctstarttime</code> en el período.</li>
+<li><strong>Unidad:</strong> usuarios.</li>
+<li><strong>Frecuencia:</strong> cierre semanal; consulta diaria.</li>
+<li><strong>Herramienta:</strong> consulta SQL de la API local sobre la tabla derivada <code>wifi_sessions</code>; vista Audiencia a bordo del tablero.</li>
+<li><strong>Base:</strong> 13.215 usuarios (76.463 sesiones, 2.228 GB).</li>
+<li><strong>Meta inicial:</strong> al menos 14.537 usuarios, aproximadamente +10%.</li>
+<li><strong>Decisión:</strong> dimensionar la audiencia real a bordo; priorizar líneas, horarios y paradas para la pauta y para la captación hacia el portal.</li>
+<li><strong>Límite:</strong> un usuario WiFi no equivale necesariamente a una persona ni a una cuenta del portal. Depende de la flota con router operativo.</li>
+<li><strong>Filtros:</strong> fecha; no cambia al seleccionar un anuncio.</li>
+</ul>
+<h3>KPI 6: retención WiFi semanal</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿qué proporción de los pasajeros conectados la semana anterior vuelve a conectarse?</li>
+<li><strong>Indicadores:</strong> conjunto A de usuarios WiFi en la semana anterior y conjunto B en la actual.</li>
+<li><strong>Fórmula:</strong> <code>100 × |A ∩ B| / |A|</code>.</li>
+<li><strong>Unidad:</strong> porcentaje.</li>
+<li><strong>Frecuencia:</strong> semanal, con ambas semanas completas.</li>
+<li><strong>Herramienta:</strong> consulta SQL de cohortes sobre <code>wifi_sessions</code> en la API local; vista Audiencia a bordo del tablero.</li>
+<li><strong>Base:</strong> 8.266 usuarios que vuelven / 11.887 usuarios previos = 69,54%.</li>
+<li><strong>Meta inicial:</strong> al menos 71,54%; incremento de 2 puntos porcentuales.</li>
+<li><strong>Decisión:</strong> distinguir crecimiento por nuevos usuarios de crecimiento por hábito; detectar líneas o franjas con abandono.</li>
+<li><strong>Límite:</strong> combina hábito de viaje y de conexión; una caída puede deberse a cambios de recorrido o de flota. No es calculable si el período anterior atraviesa el cambio de registro del 24–25/09.</li>
+<li><strong>Filtros:</strong> fecha; no cambia al seleccionar un anuncio.</li>
+</ul>
+<h3>KPI 7: penetración del portal</h3>
+<ul>
+<li><strong>Pregunta:</strong> ¿cuánto de la audiencia a bordo se convierte en audiencia del portal?</li>
+<li><strong>Indicadores:</strong> cuentas con acceso al portal (KPI 1) y usuarios WiFi (KPI 5) del mismo período.</li>
+<li><strong>Fórmula:</strong> <code>100 × cuentas con acceso al portal / usuarios WiFi</code>.</li>
+<li><strong>Unidad:</strong> porcentaje.</li>
+<li><strong>Frecuencia:</strong> cierre semanal.</li>
+<li><strong>Herramienta:</strong> cociente de los KPI 1 y 5 calculado por la API local; vistas Objetivos y metas y Audiencia a bordo del tablero.</li>
+<li><strong>Base:</strong> 2.114 / 13.215 = 16,00%.</li>
+<li><strong>Meta inicial:</strong> al menos 20,00%.</li>
+<li><strong>Decisión:</strong> evaluar acciones que lleven a los pasajeros conectados al portal (pantalla de bienvenida, verificación, beneficios), que es donde se exhibe la publicidad.</li>
+<li><strong>Límite:</strong> compara totales de dos sistemas de identidad distintos (RADIUS y cuentas del portal) que no comparten un identificador completo. No es una conversión persona a persona.</li>
+<li><strong>Filtros:</strong> fecha; no cambia al seleccionar un anuncio.</li>
+</ul>
+<h3>Indicadores de apoyo (no KPI)</h3>
+<p>La vista "Audiencia a bordo" agrega indicadores descriptivos que explican los KPI 5 a 7, sin metas propias:</p>
+<ul>
+<li>Sesiones por día de la semana y hora (planificación de pauta y capacidad).</li>
+<li>Paradas de subida y bajada (<code>radacct_locations</code>; alrededor del 71% de las sesiones tiene parada).</li>
+<li>Usuarios por línea, atribuidos por router → coche → línea vigente según <code>vehicle_line_history</code> (alrededor del 68% de las sesiones).</li>
+<li>Usuarios nuevos y recurrentes, y frecuencia de uso (días con conexión por usuario).</li>
+<li>Duración y consumo por sesión, causas de cierre y avisos por límite de tiempo o consumo.</li>
+<li>Usuarios con verificación pendiente (estado al corte del dump).</li>
+<li>Género y edad de las cuentas vinculadas por email. Es una muestra (13% de los usuarios WiFi de la semana base), no el total.</li>
+</ul>
+<h2>Interpretación de metas y variaciones</h2>
+<p>Los cambios de volumen se expresan como porcentajes relativos. Los cambios de retención y CTR se expresan en puntos porcentuales. Los estados de meta se evalúan solo sobre una semana completa. Un intervalo extendido o parcial conserva sus datos observados y se marca sin evaluación de meta semanal.</p>
+<p>La aplicación no presenta una predicción: compara resultados observados y metas propuestas. Para incorporar pronósticos, primero debe ampliarse el historial comparable y evaluarse un método de referencia contra semanas posteriores.</p>
+</body></html>

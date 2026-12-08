@@ -1,0 +1,105 @@
+{
+  "timezone_reference_check": [
+    {
+      "offset_hours": 0,
+      "compared_days": 29,
+      "exact_matching_days": 0,
+      "absolute_count_difference": 6767
+    },
+    {
+      "offset_hours": -3,
+      "compared_days": 29,
+      "exact_matching_days": 29,
+      "absolute_count_difference": 0
+    }
+  ],
+  "advertising_identity": [
+    {
+      "actionType": "click",
+      "platform": "app",
+      "events": 30,
+      "anonymous_events": 0,
+      "missing_retention": 0
+    },
+    {
+      "actionType": "click",
+      "platform": "portal",
+      "events": 1038,
+      "anonymous_events": 0,
+      "missing_retention": 1038
+    },
+    {
+      "actionType": "profile",
+      "platform": "app",
+      "events": 6,
+      "anonymous_events": 0,
+      "missing_retention": 6
+    },
+    {
+      "actionType": "view",
+      "platform": "app",
+      "events": 658,
+      "anonymous_events": 0,
+      "missing_retention": 341
+    },
+    {
+      "actionType": "view",
+      "platform": "portal",
+      "events": 344498,
+      "anonymous_events": 108379,
+      "missing_retention": 334826
+    },
+    {
+      "actionType": "view-more",
+      "platform": "portal",
+      "events": 4,
+      "anonymous_events": 0,
+      "missing_retention": 4
+    }
+  ],
+  "event_ids": [
+    {
+      "indicator_duplicate_ids": 0,
+      "login_duplicate_ids": 0
+    }
+  ],
+  "login_repetitions": [
+    {
+      "groups": 2117,
+      "additional_records": 11659,
+      "max_records_per_key": 150
+    }
+  ],
+  "login_repetition_dates": [
+    {
+      "day": "2026-08-26",
+      "groups": 2117,
+      "additional_records": 11659
+    }
+  ],
+  "event_repetitions": [
+    {
+      "groups": 5,
+      "additional_records": 6
+    }
+  ],
+  "orphans": [
+    {
+      "indicator_user": 0,
+      "indicator_ad": 0,
+      "login_user": 0
+    }
+  ],
+  "period_click_linkage": [
+    {
+      "clicks": 772,
+      "without_same_user_ad_view_in_prior_24h": 0
+    }
+  ],
+  "period_repetitions": [
+    {
+      "groups": 3,
+      "additional_records": 3
+    }
+  ]
+}

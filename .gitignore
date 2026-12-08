@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.data/
+__pycache__/
+*.pyc
+*.dump
+*.sqlite*
+.env
+output/screenshots/
+
+# Datos con información personal o material de terceros: no se publican
+maqueta/
+.agents/
+.impeccable/
+skills-lock.json
+TP-FInal-KPI.pdf
