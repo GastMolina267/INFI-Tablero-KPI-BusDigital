@@ -5,7 +5,7 @@
 ## Construcción y pruebas
 
 - `npm run build`: correcto. Prepara `dist/` con fuente y Chart.js locales y sus licencias.
-- `npm test`: 40 pruebas, todas correctas. Son 20 de JavaScript (formato de cifras, roles del Resumen, embudo, alertas, semanas comparables y plan) y 20 de Python, incluidas regresiones contra el dump real: cuentas únicas entre días, cohortes de retención, denominadores cero, alcance de filtros, períodos parciales y bases verificadas de los siete KPI.
+- `npm test`: 43 pruebas, todas correctas. Son 23 de JavaScript (formato de cifras, roles del Resumen, embudo, alertas, semanas comparables, plan y guion de la presentación) y 20 de Python, incluidas regresiones contra el dump real: cuentas únicas entre días, cohortes de retención, denominadores cero, alcance de filtros, períodos parciales y bases verificadas de los siete KPI.
 
 ## Cifras de la API (08/12/2026)
 
@@ -35,6 +35,7 @@ Semana base 19–25/10, Córdoba (UTC−3), todos los anuncios:
 
 ## Navegador
 
+- **14/12/2026, presentación (guion por momentos y navegación):** probada en Chrome abriendo `docs/presentacion/index.html` con doble clic (`file://`), sin errores de consola. «Habla» muestra a Gastón o a Facundo según el momento y cambia con los eventos: al completar cada maniobra, al clasificar las fichas de la parada 03, al imprimir otra ficha en la parada 08, al llegar al destino y al picar el boleto. → y ← recorren portada, maniobras, Terminal, paradas y destino en los dos sentidos; la barra superior salta a cada etapa. La vista del orador (V) abre en otra ventana, muestra el mismo guion y sus teclas manejan la presentación. La barra superior entra sin desbordar a 1.024, 1.280 y 1.440 píxeles.
 - **14/12/2026, embudo, alertas, evolución y plan:** probados en Chrome en la versión local y en la estática de GitHub Pages (generada con `npm run build:pages`), sin errores de consola. Semana base: embudo 13.215 → 2.114 → 2.101 → 227; seis alertas (dos de atención: retención de acceso y penetración). Evolución semanal: cuentas con acceso 1.684, 1.957, 1.899 y 2.114; penetración 16,46 %, 16,54 %, 15,98 % y 16,00 %; retenciones de la semana del 28/09 sin valor. Plan: agregar, editar, cambiar estado, quitar, validar campos vacíos, conservar al recargar y restablecer. El informe HTML incluye alertas, embudo y plan, sin recursos externos. Sin desborde horizontal a 390, 320 y 1.100 píxeles (se corrigió un desborde de los textos para lectores de pantalla dentro de tablas con desplazamiento, que también afectaba al mapa de calor).
 - **14/12/2026:** selector "Ver como" del Resumen en Chrome, sin errores de consola. Los cuatro roles conservan los siete KPI con los mismos valores; se revisaron temas claro y oscuro, anchos de 1.440, 1.100, 390 y 320 píxeles sin desborde horizontal, filtro por anuncio, período extendido (metas sin evaluar y retención no calculable), enlace directo con `?rol=` y foco de teclado.
 - **08/12/2026:** la ficha de cada KPI (botón de información) muestra la pregunta de negocio, la descripción, la fórmula, la unidad, la fuente, la frecuencia, la herramienta, el alcance del filtro, la decisión y el límite. Se revisaron CTR y penetración, sin errores de consola.

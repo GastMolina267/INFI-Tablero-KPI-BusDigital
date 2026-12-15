@@ -297,7 +297,6 @@
         [`Zona horaria: ${S.zona} (${S.tz_coinciden}/${S.tz_dias} días coinciden con la referencia)`, 'c-ok'],
         [`Semana base: ${semana}`, 'c-key']
       ],
-      notas: 'Salimos de la punta de línea de la 40. Todo lo que van a ver sale del dump real de producción del 27/10, validado tabla por tabla.',
       vista: () => VIEWS.bus(1800),
       async auto(tok) {
         sfx.engine();
@@ -315,7 +314,6 @@
         [`${int(K.wifi_users)} usuarios · ${int(W.sesiones)} sesiones · ${int(W.gb)} GB`],
         [`pico: ${D.pico.dia.toLowerCase()} ${D.pico.hora} h · ${int(D.pico.sesiones)} sesiones`, 'c-key']
       ],
-      notas: 'Este es el tope del embudo: 13.215 usuarios conectados en la semana. Y casi 7 de cada 10 vuelven la semana siguiente.',
       vista: () => VIEWS.bus(1500),
       async auto(tok) {
         X.wifi(true);
@@ -342,7 +340,6 @@
         [`penetración ${pct(K.penetration, 2)} · meta ${pct(D.metas.penetration, 0)}`, 'c-warn'],
         [`retención WiFi ${pct(K.wifi_retention, 2)} · retención portal ${pct(K.retention, 2)}`, 'c-key']
       ],
-      notas: 'Este es el hallazgo. Vuelven al colectivo, pero no vuelven al portal. Ojo: comparamos dos sistemas de identidad; no es conversión persona a persona.',
       vista: () => VIEWS.portal(),
       async auto(tok) {
         await X.driveBus(this.hasta, 1400, tok);
@@ -363,7 +360,6 @@
         [`${int(K.clicks)} clics · CTR ${pct(K.ctr, 5)}`, 'c-key'],
         ['llegando a la Terminal de control…', 'c-dim']
       ],
-      notas: 'Este es el embudo completo: de 13.215 conectados a 227 clics. Ahora entramos a la Terminal, donde está la defensa formal.',
       vista: () => VIEWS.carteles(),
       async auto(tok) {
         rafagaPops(1700, 12);
@@ -374,11 +370,6 @@
       }
     }
   ];
-  const NOTAS = {
-    portada: 'Portada (G, 0:20). Presentar el título y la pregunta de negocio. Enter arranca; S salta a la Terminal.',
-    terminal: 'Terminal de control: cada andén es una lámina. → abre la próxima partida; P va al destino.',
-    destino: 'Cierre (F y G, 0:40). El colectivo llega al destino. Invitar al tribunal a marcar la nota en el validador (teclas 1–9, 0 = 10) y picar el boleto (Enter): sale con la nota, el embudo y nuestras firmas. R vuelve a la Terminal para las preguntas.'
-  };
 
   let maniobra = -1;
   let mDone = false;
@@ -553,7 +544,7 @@
     $('#m-source').textContent = '';
     $('#m-hint').textContent = m.hint;
     $('#btn-auto').innerHTML = 'Completar <kbd>Enter</kbd>';
-    setNotes(m.notas, `Maniobra ${i + 1} · ${m.titulo} · ${m.orador}`, 'm' + i);
+    setNotes('m' + i);
     tweenCam(m.vista(), 1300, tok);
     armarInteraccion(i);
     $('#btn-auto').focus({ preventScroll: true });
@@ -566,6 +557,7 @@
     const tok = ++runToken;
     const m = MANIOBRAS[maniobra];
     $('#m-hint').textContent = '';
+    marcarMomento('completar');
     await Promise.all([m.auto(tok), contar(m.contadores, 2400, tok), logs(m.consola, tok, 650)]);
     if (!alive(tok)) return;
     etapa = maniobra === 0 ? 1 : maniobra + 1;
@@ -650,7 +642,7 @@
     consoleEl.classList.remove('show');
     $('#board-week').textContent = `Semana base ${semana} · Córdoba UTC−3`;
     body.classList.remove('pax-on');
-    setNotes(NOTAS.terminal, 'Terminal', null);
+    setNotes(null);
     const mostrar = () => {
       body.classList.remove('arriving');
       renderBoard();
@@ -720,7 +712,9 @@
     },
     /* Teclas propias de la lámina (Enter, ↑, ↓…). Devolver true consume la tecla. */
     teclas(fn) { slideKeys = fn; },
-    sfx: (n) => { if (sfx[n]) sfx[n](); }
+    sfx: (n) => { if (sfx[n]) sfx[n](); },
+    /* Avisa al guion que pasó algo en la lámina (activa el momento que lo espera). */
+    momento: (evento) => marcarMomento(evento)
   };
   let slideKeys = null;
   const chevron = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -790,7 +784,7 @@
     api.bindGoto(sh);
     activarTips(sh);
     activarDeslizar(sh);
-    setNotes(l.notas, `${l.codigo} · ${l.tema} · ${l.orador}`, 'p' + i);
+    setNotes('p' + i);
   }
 
   function closeSlides() {
@@ -909,7 +903,7 @@
     body.classList.remove('pax-on', 'arriving');
     escenaEn(5, 1);
     prepararDestino();
-    setNotes(NOTAS.destino, 'Destino', 'destino');
+    setNotes('destino');
     if (motionOn()) {
       /* Cierre: sale de la Terminal, amanece sobre Córdoba, la cámara sube y se
          levantan las torres del embudo en su lugar del mapa. */
@@ -932,6 +926,7 @@
       await X.torresEmbudo(tok);
       setCam(VIEWS.cierre());
     }
+    marcarMomento('llegada');
     const first = $('button.on', pads) || $('button', pads);
     first.focus({ preventScroll: true });
   }
@@ -945,6 +940,7 @@
     await X.torresEmbudo(tok, true);
     setCam(VIEWS.cierre());
     body.classList.remove('viajando');
+    marcarMomento('llegada');
     ($('button.on', pads) || $('button', pads)).focus({ preventScroll: true });
   }
   $('#gl').addEventListener('click', () => { if (state === 'destino') adelantarCierre(); });
@@ -975,6 +971,7 @@
     sfx.chime();
     body.classList.add('gracias');
     $('#fin').hidden = false;
+    marcarMomento('boleto');
     $('#btn-questions').focus({ preventScroll: true });
     sfx.gracias();
     await X.gracias(tok); // los 264 pasajeros se elevan y forman «GRACIAS»
@@ -1002,28 +999,22 @@
     body.classList.remove('pax-on', 'arriving');
     escenaEn(0, 0);
     tweenCam(VIEWS.portada(), 900, runToken);
-    setNotes(NOTAS.portada, 'Portada', 'portada');
+    setNotes('portada');
     $('#btn-start').focus({ preventScroll: true });
   }
 
   /* ------------------------------------------------------------------------
      Notas, ayuda, respaldo, cronómetro, sonido, movimiento, pantalla completa
      ------------------------------------------------------------------------ */
-  /* Ritmo de ensayo: minuto objetivo de cada bloque según el guion (§7), escalado a ?min=. */
-  let bloqueActual = 'portada';
-  function setNotes(text, k, clave) {
-    $('#notes-body').innerHTML = `<p class="notes-k">${k || ''}</p><p>${text}</p>`;
-    if (clave !== undefined) bloqueActual = clave;
-    pintarRitmo();
-  }
-  const PLAN = [['portada', 20], ['m0', 25], ['m1', 35], ['m2', 40], ['m3', 30]]
-    .concat(LAMINAS.map((l, i) => ['p' + i, l.dur]), [['destino', 40]]);
+  /* Ritmo de ensayo: minuto objetivo de cada bloque, con las duraciones del guion, escalado a ?min=. */
+  const PLAN = ['portada', 'm0', 'm1', 'm2', 'm3'].concat(LAMINAS.map((_, i) => 'p' + i), ['destino'])
+    .map((k) => [k, window.INFI_GUION.GUION[k].momentos.reduce((s, m) => s + m.seg, 0)]);
   const BLOQUES = {};
   PLAN.reduce((acc, [k, d]) => { BLOQUES[k] = { desde: acc, dur: d }; return acc + d; }, 0);
   const mmss = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.round(s % 60)).padStart(2, '0');
   function pintarRitmo() {
     const out = $('#notes-ritmo');
-    const b = BLOQUES[bloqueActual];
+    const b = BLOQUES[bloque];
     if (!out) return;
     if (!b) { out.textContent = 'Terminal: elegí la próxima partida.'; return; }
     const k = (minutos * 60) / 900; // el guion de referencia dura 15:00
@@ -1064,6 +1055,201 @@
   pintarTimer();
   timerBtn.addEventListener('click', toggleTimer);
 
+  /* ------------------------------------------------------------------------
+     Guion por momentos (guion.js): quién habla, qué dice y qué toca.
+     Un momento se activa por tiempo o por un evento de la presentación
+     (completar una maniobra, clasificar las fichas, imprimir otra ficha,
+     llegar al destino, picar el boleto). El tiempo no salta un momento que
+     espera su evento. Se ve en las notas (N), en la barra superior y en la
+     vista del orador (V), que es otra ventana para la pantalla propia.
+     ------------------------------------------------------------------------ */
+  const { GUION, ORADORES } = window.INFI_GUION;
+  const ORDEN = ['portada', 'm0', 'm1', 'm2', 'm3'].concat(LAMINAS.map((_, i) => 'p' + i), ['destino']);
+  const escala = () => (minutos * 60) / 900;
+  let bloque = 'portada';
+  let mBase = 0;
+  let mT0 = performance.now();
+  let ultimo = '';
+  const momentos = () => (bloque && GUION[bloque] ? GUION[bloque].momentos : []);
+
+  function momentoActivo() {
+    const lista = momentos();
+    if (!lista.length) return -1;
+    let i = mBase;
+    let t = (performance.now() - mT0) / 1000;
+    while (i + 1 < lista.length && !lista[i + 1].evento && t >= lista[i].seg * escala()) { t -= lista[i].seg * escala(); i++; }
+    return i;
+  }
+  function marcarMomento(evento) {
+    const act = momentoActivo();
+    const j = momentos().findIndex((m, i) => i > act && m.evento === evento);
+    if (j < 0) return;
+    mBase = j;
+    mT0 = performance.now();
+    pintarGuion(true);
+  }
+  function setNotes(clave) {
+    bloque = clave;
+    mBase = 0;
+    mT0 = performance.now();
+    pintarRitmo();
+    pintarGuion(true);
+  }
+
+  function nombreBloque(clave) {
+    if (!clave) return 'Terminal de control';
+    if (clave === 'portada') return 'Portada';
+    if (clave === 'destino') return 'Destino · cierre';
+    const i = Number(clave.slice(1));
+    if (clave[0] === 'm') return `Maniobra ${i + 1} · ${MANIOBRAS[i].titulo}`;
+    return `Parada ${String(i + 1).padStart(2, '0')} · ${LAMINAS[i].titulo}`;
+  }
+  function siguienteBloque() {
+    if (!bloque) { const n = firstUnseen(); return n < 0 ? 'destino' : 'p' + n; }
+    return ORDEN[ORDEN.indexOf(bloque) + 1] || null;
+  }
+  const primerOrador = (clave) => (clave && GUION[clave] ? GUION[clave].momentos[0].quien : null);
+  const chipOrador = (q) => `<span class="who who-${q}">${ORADORES[q]}</span>`;
+  /* Quién habla ahora; en la Terminal, quién presenta la próxima parada. */
+  function voz(act) {
+    if (act >= 0) return { q: momentos()[act].quien, lbl: 'Habla' };
+    return { q: primerOrador(siguienteBloque()), lbl: 'Sigue' };
+  }
+
+  function htmlGuion(act) {
+    const g = bloque ? GUION[bloque] : null;
+    const sig = siguienteBloque();
+    const sigQ = primerOrador(sig);
+    let h = `<p class="notes-k">${nombreBloque(bloque)}</p>`;
+    if (!g) {
+      return h + `<p class="mo-term">La Terminal es una transición: no hace falta decir nada. <kbd>→</kbd> abre la ${nombreBloque(sig)}${sigQ ? `, que presenta ${chipOrador(sigQ)}` : ''}.</p>`;
+    }
+    h += '<ol class="momentos">' + g.momentos.map((m, i) => `
+      <li class="mo${i === act ? ' on' : i < act ? ' hecho' : ''}">
+        <p class="mo-h">${chipOrador(m.quien)}<span class="mo-c">${m.cuando}</span><span class="mo-t">~${Math.round(m.seg * escala())} s</span></p>
+        <p class="mo-d">«${m.decir}»</p>
+        ${m.hacer ? `<p class="mo-x"><b>Hacer:</b> ${m.hacer}</p>` : ''}
+      </li>`).join('') + '</ol>';
+    if (g.preguntas.length) h += `<details class="mo-q"><summary>Si preguntan (${g.preguntas.length})</summary>${g.preguntas.map(([q, a]) => `<p><b>${q}</b> ${a}</p>`).join('')}</details>`;
+    if (sig) {
+      const q = momentos()[momentos().length - 1].quien;
+      const pase = sigQ && sigQ !== q && q !== 'GF' ? ` <span class="mo-pase">pasa de ${ORADORES[q]} a ${ORADORES[sigQ]}</span>` : '';
+      h += `<p class="mo-sig">A continuación: <b>${nombreBloque(sig)}</b>${sigQ ? ' · ' + chipOrador(sigQ) : ''}${pase}</p>`;
+    }
+    return h;
+  }
+  /* Reemplaza el guion sin cerrar «Si preguntan» y deja visible el momento activo. */
+  function volcar(root, h) {
+    if (!root) return;
+    const abierto = !!(root.querySelector('.mo-q') || {}).open;
+    root.innerHTML = h;
+    if (abierto && root.querySelector('.mo-q')) root.querySelector('.mo-q').open = true;
+    const on = root.querySelector('.mo.on');
+    if (on && root.offsetParent !== null) on.scrollIntoView({ block: 'nearest' });
+  }
+
+  function pintarGuion(forzar) {
+    const act = momentoActivo();
+    const firma = `${bloque}|${act}|${bloque ? '' : firstUnseen()}`;
+    if (!forzar && firma === ultimo) return;
+    ultimo = firma;
+    const h = htmlGuion(act);
+    volcar($('#notes-body'), h);
+    const { q, lbl } = voz(act);
+    const chip = $('#voz');
+    if ((q || '') !== chip.dataset.q) {
+      chip.classList.remove('cambio');
+      void chip.offsetWidth;
+      if (chip.dataset.q) chip.classList.add('cambio');
+    }
+    chip.dataset.q = q || '';
+    chip.hidden = !q;
+    $('.voz-l', chip).textContent = lbl;
+    $('.voz-n', chip).textContent = q ? ORADORES[q] : '';
+    if (oradorAbierto()) {
+      const d = orador.document;
+      d.getElementById('o-bloque').textContent = nombreBloque(bloque);
+      d.getElementById('o-voz').innerHTML = q ? `${lbl} ${chipOrador(q)}` : '';
+      volcar(d.getElementById('o-guion'), h);
+    }
+  }
+
+  /* Vista del orador: una ventana aparte (about:blank del mismo origen, así
+     funciona también abriendo el archivo con doble clic). Las teclas de esa
+     ventana manejan la presentación. */
+  let orador = null;
+  const oradorAbierto = () => !!(orador && !orador.closed && orador.document.getElementById('o-guion'));
+  const CSS_ORADOR = `
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 16px 22px 70px; background: #0c1422; color: #ebf1f8; font: 17px/1.55 Inter, "Segoe UI", system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 18px; margin: -16px -22px 14px; padding: 14px 22px 12px; background: #0c1422; border-bottom: 1px solid #243449; }
+    header > div { flex: 1; min-width: 0; }
+    #o-bloque { margin: 0; font-size: 20px; font-weight: 700; }
+    #o-ritmo { margin: 2px 0 0; font-size: 14px; color: #aab9ca; font-variant-numeric: tabular-nums; }
+    #o-ritmo .justo { color: #7bd8b0; } #o-ritmo .tarde { color: #f69e98; } #o-ritmo .antes { color: #48acf5; }
+    #o-voz { margin: 0; font-size: 15px; color: #aab9ca; white-space: nowrap; }
+    #o-voz .who { font-size: 18px; padding: 3px 14px; }
+    #o-reloj { margin: 0; min-width: 92px; text-align: right; font: 600 30px/1 ui-monospace, Consolas, monospace; color: #aab9ca; }
+    #o-reloj.running { color: #7bd8b0; } #o-reloj.warn { color: #edc574; } #o-reloj.over { color: #f69e98; }
+    .guion-o .mo-d { font-size: 19px; }
+    #o-guion > .notes-k { display: none; }
+    footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 22px; background: #131e2f; border-top: 1px solid #243449; font-size: 13px; color: #aab9ca; }
+    kbd { font: 600 0.85em ui-monospace, Consolas, monospace; padding: 0 5px; border: 1px solid #3d5068; border-radius: 4px; }`;
+  function abrirOrador() {
+    if (oradorAbierto()) { orador.focus(); return; }
+    orador = window.open('', 'infi-orador', 'popup,width=1000,height=780');
+    if (!orador) { alert('El navegador bloqueó la vista del orador. Permití las ventanas emergentes para esta página y volvé a tocar V.'); return; }
+    const d = orador.document;
+    d.open();
+    d.write(`<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><title>Vista del orador · El embudo a bordo</title><style>${CSS_ORADOR}</style></head><body>
+      <header><div><p id="o-bloque"></p><p id="o-ritmo"></p></div><p id="o-voz"></p><p id="o-reloj"></p></header>
+      <main id="o-guion" class="guion-o"></main>
+      <footer>Esta ventana maneja la presentación: <kbd>Enter</kbd> <kbd>→</kbd> <kbd>←</kbd> <kbd>Esc</kbd> <kbd>P</kbd> <kbd>O</kbd>, y <kbd>T</kbd> arranca el cronómetro. Llevá la presentación al proyector y dejá esta ventana en tu pantalla.</footer>
+    </body></html>`);
+    d.close();
+    const estilos = d.createElement('style');
+    estilos.textContent = $('#css-guion').textContent;
+    d.head.appendChild(estilos);
+    d.addEventListener('keydown', alTeclado);
+    pintarGuion(true);
+    pintarRelojOrador();
+  }
+  function pintarRelojOrador() {
+    if (!oradorAbierto()) return;
+    const d = orador.document;
+    const r = d.getElementById('o-reloj');
+    r.textContent = $('#timer-display').textContent;
+    r.className = ['running', 'warn', 'over'].filter((c) => timerBtn.classList.contains(c)).join(' ');
+    d.getElementById('o-ritmo').innerHTML = $('#notes-ritmo').innerHTML;
+  }
+  window.addEventListener('pagehide', () => { if (orador && !orador.closed) orador.close(); });
+  $('#btn-orador').addEventListener('click', abrirOrador);
+  setInterval(() => { pintarGuion(false); pintarRelojOrador(); }, 500);
+  if (params.get('voz') === '0') html.classList.add('sin-voz');
+
+  /* Navegación lineal: → y ← (o Av Pág / Re Pág de un control remoto) recorren
+     portada → maniobras → Terminal → paradas → destino, en los dos sentidos. */
+  function volverManiobra() {
+    consoleLines.innerHTML = '';
+    if (maniobra > 0) enterManiobra(maniobra - 1); else showPortada();
+  }
+  function irA(paso) {
+    vista.hidden = true;
+    const m = STEP_KEYS.indexOf(paso);
+    if (m >= 0 && m < MANIOBRAS.length) { closeSlides(); consoleLines.innerHTML = ''; enterManiobra(m); }
+    else if (paso === 'terminal') showTerminal(false);
+    else if (paso === 'destino') showDestino();
+  }
+  function volverDesdeDestino() {
+    showTerminal(false);
+    openSlide(LAMINAS.length - 1, 'left');
+  }
+  function siguientePartida() {
+    const n = firstUnseen();
+    if (n < 0) showDestino(); else entrarAnden(n);
+  }
+  $$('#steps button').forEach((b) => b.addEventListener('click', () => irA(b.closest('li').dataset.step)));
+
   const pintarSonido = () => {
     $('#btn-sound').classList.toggle('is-off', !sfx.on);
     $('#sound-label').textContent = sfx.on ? 'Sonido' : 'Silencio';
@@ -1098,12 +1284,12 @@
   $('#btn-start').addEventListener('click', avanzar);
   $('#btn-auto').addEventListener('click', avanzar);
   $('#btn-skip').addEventListener('click', () => showTerminal(false));
-  $('#btn-board-next').addEventListener('click', () => entrarAnden(firstUnseen()));
+  $('#btn-board-next').addEventListener('click', siguientePartida);
   $('#btn-board-dest').addEventListener('click', showDestino);
   $('#btn-questions').addEventListener('click', () => showTerminal(false));
   $('[data-action="portada"]').addEventListener('click', (e) => { e.preventDefault(); showPortada(); });
 
-  document.addEventListener('keydown', (e) => {
+  function alTeclado(e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
@@ -1115,6 +1301,7 @@
     if (k === 'o' && (state === 'lamina' || state === 'terminal')) { toggleVista(); return; }
     if (k === 'h' || k === '?') { toggleHelp(); return; }
     if (k === 'n') { toggleNotes(); return; }
+    if (k === 'v') { abrirOrador(); return; }
     if (k === 't') { toggleTimer(); return; }
     if (k === 'm') { toggleMotion(); return; }
     if (k === 'a') { toggleSound(); return; }
@@ -1125,12 +1312,15 @@
       if (k === 'Enter') {
         if (e.target.closest && e.target.closest('button') && !['btn-start', 'btn-auto', 'hold'].includes(e.target.id)) return;
         e.preventDefault(); avanzar();
-      } else if (k === 's') showTerminal(false);
+      } else if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); avanzar(); }
+      else if ((k === 'ArrowLeft' || k === 'PageUp') && state === 'maniobra') { e.preventDefault(); volverManiobra(); }
+      else if (k === 's') showTerminal(false);
       else if (k === 'p') showDestino();
       return;
     }
     if (state === 'terminal') {
-      if (k === 'ArrowRight' || k === ' ') { e.preventDefault(); entrarAnden(firstUnseen()); }
+      if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); siguientePartida(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); irA('anuncio'); }
       else if (k === 'ArrowDown' || k === 'ArrowUp') {
         e.preventDefault();
         const rows = $$('.b-row');
@@ -1147,12 +1337,13 @@
       if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') {
         e.preventDefault();
         if (current >= LAMINAS.length - 1) showDestino(); else api.goTo(current + 1);
-      } else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); api.goTo(current - 1); }
+      } else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (current <= 0) showTerminal(false); else api.goTo(current - 1); }
       else if (k === 'Escape') showTerminal(false);
       else if (k === 'p') showDestino();
       return;
     }
     if (state === 'destino') {
+      if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); volverDesdeDestino(); return; }
       if (body.classList.contains('viajando')) { if (k === 'Enter' || k === ' ') { e.preventDefault(); adelantarCierre(); } else if (k === 'r' || k === 'Escape') showTerminal(false); return; }
       if (k >= '1' && k <= '9') elegirNota(Number(k));
       else if (k === '0') elegirNota(10);
@@ -1164,9 +1355,10 @@
       }
       else if (k === 'r' || k === 'Escape') showTerminal(false);
     }
-  });
+  }
+  document.addEventListener('keydown', alTeclado);
 
-  setNotes(NOTAS.portada, 'Portada', 'portada');
+  setNotes('portada');
   setStep('salida');
   $$('#steps li').forEach((li) => li.classList.remove('on', 'done'));
 })();

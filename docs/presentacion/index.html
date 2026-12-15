@@ -6,6 +6,30 @@
   <title>El embudo a bordo · TP Final INFI 2026 · BusDigital</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <!-- Guion por momentos: estilos compartidos por las notas (N) y la vista del orador (V), que los copia. -->
+  <style id="css-guion">
+    .guion-o .notes-k { margin: 0 0 10px; font-weight: 700; color: #edc574; }
+    .guion-o .momentos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .guion-o .mo { padding: 10px 12px; border: 1px solid #243449; border-radius: 10px; background: #101a2a; opacity: 0.6; transition: opacity 0.3s, border-color 0.3s, background-color 0.3s; }
+    .guion-o .mo.on { opacity: 1; border-color: #edc574; background: #172338; }
+    .guion-o .mo.hecho { opacity: 0.42; }
+    .guion-o .mo p { margin: 0; }
+    .guion-o .mo-h { display: flex; align-items: center; gap: 8px; margin-bottom: 5px !important; font-size: 13px; color: #aab9ca; }
+    .guion-o .mo-c { flex: 1; min-width: 0; }
+    .guion-o .mo-t { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .guion-o .mo-d { color: #ebf1f8; }
+    .guion-o .mo-x { margin-top: 6px !important; font-size: 13px; color: #edc574; }
+    .guion-o .mo-term { margin: 0; }
+    .guion-o .mo-q { margin-top: 10px; font-size: 14px; color: #aab9ca; }
+    .guion-o .mo-q summary { cursor: pointer; color: #ebf1f8; font-weight: 600; }
+    .guion-o .mo-q p { margin: 6px 0 0; }
+    .guion-o .mo-q b { color: #ebf1f8; }
+    .guion-o .mo-sig { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #243449; font-size: 14px; color: #aab9ca; }
+    .guion-o .mo-pase { display: block; margin-top: 4px; color: #edc574; }
+    .who { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; color: #fff; white-space: nowrap; background: #4a5868; }
+    .who-G { background: #1f6fb2; }
+    .who-F { background: #b4532a; }
+  </style>
 </head>
 <body data-state="portada">
 
@@ -26,16 +50,21 @@
       <span>BusDigital</span>
     </a>
     <ol id="steps" aria-label="Recorrido">
-      <li data-step="salida">Salida</li>
-      <li data-step="conexion">Conexión</li>
-      <li data-step="portal">Portal</li>
-      <li data-step="anuncio">Anuncio</li>
-      <li data-step="terminal">Terminal</li>
-      <li data-step="destino">Destino</li>
+      <li data-step="salida"><button type="button">Salida</button></li>
+      <li data-step="conexion"><button type="button">Conexión</button></li>
+      <li data-step="portal"><button type="button">Portal</button></li>
+      <li data-step="anuncio"><button type="button">Anuncio</button></li>
+      <li data-step="terminal"><button type="button">Terminal</button></li>
+      <li data-step="destino"><button type="button">Destino</button></li>
     </ol>
+    <p id="voz" class="voz" aria-live="polite" title="Quién habla según el guion (?voz=0 lo oculta)">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <span class="voz-l">Habla</span> <b class="voz-n"></b>
+    </p>
     <div class="tools">
       <button type="button" id="btn-timer" class="tool timer" title="Cronómetro (T)"><span id="timer-display">15:00</span></button>
       <button type="button" id="btn-notes" class="tool" title="Notas del orador (N)">Notas</button>
+      <button type="button" id="btn-orador" class="tool" title="Vista del orador en otra ventana (V)">Orador</button>
       <button type="button" id="btn-sound" class="tool" title="Sonido (A)"><span id="sound-label">Sonido</span></button>
       <button type="button" id="btn-motion" class="tool" title="Animaciones (M)"><span id="motion-label">Animaciones</span></button>
       <button type="button" id="btn-full" class="tool" title="Pantalla completa (F)">Pantalla</button>
@@ -155,7 +184,7 @@
   <!-- Notas del orador -->
   <aside id="notes" class="notes" hidden aria-label="Notas del orador">
     <p id="notes-ritmo" class="notes-ritmo"></p>
-    <div id="notes-body"></div>
+    <div id="notes-body" class="guion-o"></div>
     <button type="button" class="btn btn-ghost" data-close="notes">Cerrar <kbd>N</kbd></button>
   </aside>
 
@@ -168,16 +197,19 @@
         <div><dt>Paradas</dt><dd>Pasar el mouse por una columna de luz muestra la parada real y sus sesiones</dd></div>
         <div><dt>Cierre</dt><dd>Enter o clic adelanta la llegada al destino y el amanecer</dd></div>
         <div><dt>Enter</dt><dd>Empezar · completar la maniobra · siguiente</dd></div>
+        <div><dt>→ · ←</dt><dd>Siguiente · anterior en todo el recorrido, de la portada al destino (también Av Pág · Re Pág de un control remoto)</dd></div>
+        <div><dt>Barra superior</dt><dd>Clic en Salida, Conexión, Portal, Anuncio, Terminal o Destino salta a esa etapa</dd></div>
         <div><dt>S</dt><dd>Saltar las maniobras e ir a la Terminal</dd></div>
-        <div><dt>→ · Espacio · ←</dt><dd>Lámina siguiente · anterior (también deslizando)</dd></div>
+        <div><dt>Espacio</dt><dd>Lámina siguiente (también deslizando)</dd></div>
         <div><dt>O · Inicio · Fin</dt><dd>Vista general de las 12 paradas · primera · última</dd></div>
         <div><dt>Esc</dt><dd>Volver a la Terminal</dd></div>
         <div><dt>P</dt><dd>Ir al destino (cierre)</dd></div>
         <div><dt>R</dt><dd>Volver a la Terminal para preguntas</dd></div>
-        <div><dt>N · T · B</dt><dd>Notas · cronómetro · respaldo de la demo</dd></div>
+        <div><dt>N · V</dt><dd>Notas con el guion de cada momento · vista del orador en otra ventana (con cronómetro y teclas)</dd></div>
+        <div><dt>T · B</dt><dd>Cronómetro · respaldo de la demo</dd></div>
         <div><dt>M · A · F · H</dt><dd>Animaciones · sonido · pantalla completa · ayuda</dd></div>
       </dl>
-      <p class="help-params">Parámetros: <code>?min=15</code> cronómetro · <code>?nota=9</code> nota precargada · <code>?lite=1</code> sin inclinación 3D ni brillos.</p>
+      <p class="help-params">Parámetros: <code>?min=15</code> cronómetro · <code>?nota=9</code> nota precargada · <code>?lite=1</code> sin inclinación 3D ni brillos · <code>?voz=0</code> oculta quién habla.</p>
       <button type="button" class="btn btn-ghost" data-close="help">Cerrar <kbd>H</kbd></button>
     </div>
   </section>
@@ -186,6 +218,7 @@
   <script src="datos.js"></script>
   <script src="mapa.js"></script>
   <script src="contenido.js"></script>
+  <script src="guion.js"></script>
   <script src="assets/three.min.js"></script>
   <script src="escena.js"></script>
   <script src="app.js"></script>

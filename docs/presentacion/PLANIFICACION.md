@@ -194,7 +194,7 @@ En todas las maniobras: el tribunal (o el orador) interactúa con el mouse, **En
 ### Parada 09: La herramienta, de dónde sale cada número (F · 0:45)
 - **Contenido:** el pipeline `dump PostgreSQL (custom 1.16, zlib)` → lector sin ejecutar SQL (`scripts/prepare_dashboard.py`) → SQLite derivada (`.data/`) → API local Python (`server.py`, 127.0.0.1) → tablero web (HTML/CSS/JS + Chart.js local) → exportes (CSV e informe HTML autónomo).
 - **Privacidad:** usuarios y emails pasan a una clave SHA-256 truncada al leer el dump. Al navegador solo llegan agregados. El servidor responde 404 al dump, a la base y a los scripts.
-- **Calidad de software:** **40 pruebas automatizadas** (20 Python + 20 JavaScript), con regresión contra las cifras verificadas. Confirmado con `npm test` el 14/12/2026: 40 de 40 en verde. Repetir la noche anterior.
+- **Calidad de software:** **43 pruebas automatizadas** (20 Python + 23 JavaScript), con regresión contra las cifras verificadas. Confirmado con `npm test` el 14/12/2026: 43 de 43 en verde. Repetir la noche anterior.
 - **Visual:** paquetes que viajan por el pipeline y un candado que se cierra en el paso del hash.
 - **Evidencia:** `README.md` · `docs/REQUERIMIENTOS.md` (Requerimientos técnicos) · `tests/`.
 
@@ -278,11 +278,14 @@ Si el tiempo apremia, se pueden recortar P03 y P09 a 0:30 cada una.
 | Mouse | Maniobras: arrancar, encender el router, arrastrar pasajeros al portal, tocar anuncios |
 | Enter | Empezar / completar la maniobra en automático / siguiente |
 | S | Saltar las maniobras e ir a la Terminal |
-| → / Espacio · ← | Lámina siguiente / anterior |
+| → · ← | Siguiente / anterior en todo el recorrido, de la portada al destino (también Av Pág · Re Pág de un control remoto) |
+| Espacio | Lámina siguiente |
+| Clic en la barra superior | Saltar a Salida, Conexión, Portal, Anuncio, Terminal o Destino |
 | Esc | Volver a la Terminal |
 | P | Ir al destino (cierre) |
 | R | Volver a la Terminal para preguntas |
-| N | Notas del orador |
+| N | Notas del orador: el guion de cada momento, quién habla y el ritmo |
+| V | Vista del orador en otra ventana (para la pantalla propia), con guion, cronómetro y teclas |
 | T | Cronómetro (15:00 por defecto, `?min=`) |
 | B | Respaldo con capturas (en la Parada 11) |
 | M · A · F · H | Forzar animaciones · sonido · pantalla completa · ayuda |
@@ -308,6 +311,7 @@ docs/presentacion/
 ├── styles.css            ← tokens del tablero + escena + láminas + reduced-motion
 ├── app.js                ← motor: estados, cámara, maniobras, terminal, láminas, cierre, atajos, cronómetro, notas, sonido
 ├── contenido.js          ← window.INFI_CONTENIDO = { LAMINAS[12], ICONOS }
+├── guion.js              ← window.INFI_GUION: lo que se dice en cada momento, quién lo dice y cuánto dura
 ├── datos.js              ← GENERADO: window.INFI_DATOS (cifras, creativos, día×hora, líneas, paradas top)
 ├── mapa.js               ← GENERADO: window.INFI_MAPA (basemap simplificado + recorrido + paradas)
 └── assets/               ← copias locales: inter-latin.woff2, brand-symbol.png, chart.umd.js (+ licencias)
@@ -315,7 +319,8 @@ scripts/generar_presentacion.py   ← lee .data/dashboard.sqlite + analysis/ + b
 ```
 
 - **Por qué JS global y no JSON:** abriendo con `file://`, un `fetch` de JSON falla. PEF resolvió esto con `datos.js` y acá se hace igual.
-- **Lámina** (mismo contrato que PEF): `{ codigo, linea, tema, titulo, sub, evidencia, html(), init(root, api), notas }`, con `api = { ms, later, raf, goTo, bindGoto }`.
+- **Lámina** (mismo contrato que PEF): `{ codigo, linea, tema, titulo, sub, evidencia, html(), init(root, api) }`, con `api = { ms, later, raf, goTo, bindGoto, teclas, sfx, momento }`.
+- **Guion por momentos** (`guion.js`): cada bloque (portada, 4 maniobras, 12 paradas, destino) tiene momentos con orador, texto textual, acción y duración. Un momento se activa por tiempo o por un evento (`completar`, `clasificado`, `ficha`, `llegada`, `boleto`), y el tiempo no saltea uno que espera su evento. Se muestra en las notas (N), en «Habla» de la barra superior y en la vista del orador (V), una ventana `about:blank` del mismo origen, así funciona también con `file://`. `tests/guion.test.mjs` controla que las duraciones sumen el plan, que el orador coincida con cada parada, que cada evento exista y que el texto se pueda decir a unas 140 palabras por minuto.
 - **Motor portado de PEF Final** (`PEF-Optimizador-de-Inventario/docs/presentation-final/app.js`): `tween()` con promesas + `requestAnimationFrame` · `runToken` para cancelar · `ms()` en cero cuando se pide menos movimiento · cámara por `viewBox` · `sfx` con Web Audio · limpieza de timers al cambiar de lámina · cronómetro, notas y atajos.
 - **Datos:** `generar_presentacion.py` solo lee, agrega y escribe totales. **Ningún identificador de persona** entra a `datos.js`, la misma regla que el tablero. Verifica las cifras atadas contra `metadata.target_base` y `metadata.wifi_base`, y falla si no coinciden.
 - **Mapa:** `basemap.json` (1,2 MB) se recorta al área del recorrido y se simplifica (Douglas–Peucker; sin calles menores). `mapa.js` pesa 141 KB, en metros locales (x este, y sur). La ruta es el trazado real de la **línea 40** (ida, `maqueta/rutas.json`), que sale de PUNTA DE LINEA, pasa por Av. Colón y General Paz 263 y es una de las 3 líneas con más usuarios (1.913). Incluye 405 paradas reales sobre el recorrido con sus sesiones de la semana base. La Terminal es metafórica: se ubica al final del trazado.

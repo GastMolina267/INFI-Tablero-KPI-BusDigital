@@ -2,8 +2,9 @@
    Contenido de las 12 paradas (láminas) de «El embudo a bordo».
    Cada cifra sale de window.INFI_DATOS (scripts/generar_presentacion.py).
    Contrato: { codigo, linea, tema, titulo, sub, evidencia, orador, dur, icono,
-               html(), init(root, api)?, notas }
-   api = { ms, later, raf, goTo, bindGoto, teclas(fn), sfx(nombre) }
+               html(), init(root, api)? }
+   api = { ms, later, raf, goTo, bindGoto, teclas(fn), sfx(nombre), momento(evento) }
+   Lo que se dice en cada parada, y quién lo dice, está en guion.js.
    Todas las medidas internas van en em: la lámina escala con la pantalla.
    ========================================================================== */
 (function () {
@@ -285,8 +286,7 @@
       init(root, api) {
         $$('.ruta-ae li', root).forEach((li, i) => api.later(() => { li.classList.add('ok'); api.sfx('beep'); }, api.ms(350 + i * 260)));
         api.later(() => $('.elegido', root).classList.add('pulse'), api.ms(1700));
-      },
-      notas: 'La consigna pide un tablero de control estratégico web, elegir un sector, definir al menos 2 objetivos con 2 o más KPI, y fichar cada KPI. Elegimos Marketing Digital: BusDigital vive de la audiencia que se conecta a bordo y de la publicidad que ve en su portal. Entregamos requerimientos, el anexo de KPI y el sistema funcionando en local.'
+      }
     },
     /* ----------------------------------------------------------- 02 */
     {
@@ -322,8 +322,7 @@
           api.later(tick, 300);
         }
         contar(root, api, 900);
-      },
-      notas: 'BusDigital da WiFi en los colectivos de Córdoba; para navegar, el pasajero pasa por un portal cautivo donde se exhibe publicidad. Trabajamos con el dump real de producción. Una aclaración de consultor: el dump no trae ventas ni ingresos, por eso no medimos ROI. Medimos lo que el negocio puede gestionar hoy, que es audiencia y respuesta.'
+      }
     },
     /* ----------------------------------------------------------- 03 */
     {
@@ -362,7 +361,7 @@
           if (chip.classList.contains('placed')) return;
           chip.classList.add('placed');
           $(`.bandeja[data-tipo="${chip.dataset.tipo}"] .drop`, root).appendChild(chip);
-          if (--pendientes === 0) { $('.pool-hint', root).hidden = true; $('.niveles', root).hidden = false; sellar(); }
+          if (--pendientes === 0) { $('.pool-hint', root).hidden = true; $('.niveles', root).hidden = false; sellar(); api.momento('clasificado'); }
         };
         const todos = () => $$('.chip:not(.placed)', root).forEach((c, i) => api.later(() => ubicar(c), api.ms(i * 140)));
         api.teclas((k) => { if (k === 'Enter') { todos(); return true; } return false; });
@@ -390,8 +389,7 @@
             else if (destino) { chip.classList.remove('nope'); void chip.offsetWidth; chip.classList.add('nope'); }
           });
         });
-      },
-      notas: 'Lo que pide la consigna es distinguir. El tablero muestra muchos indicadores, pero solo 7 son KPI: los que responden una pregunta de negocio y tienen meta, plazo y responsable. Los demás explican a los KPI. Enter clasifica todas las fichas y sella SMART sobre el KPI 7. Al vaciarse el centro aparecen los tres niveles de un tablero de control: el nuestro es estratégico, porque mide objetivos con KPI y metas, como propone el Balanced Scorecard de Kaplan y Norton. Publicidad funciona como vista táctica y Audiencia a bordo y Calidad como apoyo operativo.'
+      }
     },
     /* ----------------------------------------------------------- 04 */
     {
@@ -399,8 +397,7 @@
       titulo: 'Mapa estratégico: 3 objetivos y 7 KPI',
       sub: 'La consigna pedía 2 objetivos con 2 KPI; definimos 3 objetivos y 7 KPI conectados por un embudo.',
       evidencia: 'docs/KPI.md · docs/REQUERIMIENTOS.md (Objetivos)',
-      html: () => `${plano()}<p class="pie-plano rv" style="--i:11">Cada estación: base de la semana 19–25/10 → meta propuesta al <b>27/12/2026</b> (8 semanas desde el 02/11). Las metas son propuestas, no pronósticos.</p>`,
-      notas: 'Ordenamos los 7 KPI como líneas de colectivo: cada objetivo es una línea y cada KPI una parada. El KPI 7 es el transbordo entre la audiencia a bordo y la audiencia registrada: usa el KPI 1 sobre el KPI 5.'
+      html: () => `${plano()}<p class="pie-plano rv" style="--i:11">Cada estación: base de la semana 19–25/10 → meta propuesta al <b>27/12/2026</b> (8 semanas desde el 02/11). Las metas son propuestas, no pronósticos.</p>`
     },
     /* ----------------------------------------------------------- 05 */
     {
@@ -430,8 +427,7 @@
             <p class="limite"><b>Límite:</b> una cuenta no es una persona ni toda la audiencia WiFi.</p>
           </div>
         </div>`,
-      init(root, api) { contar(root, api, 300); },
-      notas: 'KPI 1: 2.114 cuentas accedieron al portal en la semana base; la meta propuesta es 2.326. KPI 2: de las 1.899 cuentas de la semana anterior, volvieron 169, un 8,9 %. El diagrama es proporcional: la intersección chica es el problema. La meta es sumar 2 puntos.'
+      init(root, api) { contar(root, api, 300); }
     },
     /* ----------------------------------------------------------- 06 */
     {
@@ -497,8 +493,7 @@
           });
           api.sfx('tick');
         }));
-      },
-      notas: `El mejor creativo, 15f898e1, tiene un CTR de ${pct(CR[0].ctr, 2)}; el peor, ${pct(CR[2].ctr, 2)}: unas 9 veces menos. Si filtramos por 15f898e1, el acceso no cambia y el alcance baja a ${int(FL.reach)}. Regla: los alcances no se suman porque las cuentas se repiten entre semanas.`
+      }
     },
     /* ----------------------------------------------------------- 07 */
     {
@@ -532,8 +527,7 @@
         api.later(() => root.querySelector('.gauge').classList.add('go'), api.ms(500));
         api.later(() => root.querySelector('.heat').classList.add('go'), api.ms(700));
         api.later(() => $$('.ln-row', root).forEach((r) => r.classList.add('go')), api.ms(900));
-      },
-      notas: 'Este objetivo mide el tope del embudo: 13.215 usuarios WiFi, de los cuales el 69,5 % vuelve la semana siguiente. Pero solo el 16 % llega al portal: ahí está la oportunidad. El mapa de calor y las líneas son indicadores de apoyo: explican, no tienen meta.'
+      }
     },
     /* ----------------------------------------------------------- 08 */
     {
@@ -563,16 +557,17 @@
           tk.classList.remove('print'); void tk.offsetWidth; tk.classList.add('print');
           api.sfx('impresora');
         };
-        rows.forEach((r) => r.addEventListener('click', () => imprimir(Number(r.dataset.i))));
+        /* Elegida a mano (no la primera, automática): el guion pasa al momento siguiente. */
+        const elegir = (i) => { const antes = sel; imprimir(i); if (antes !== -1 && sel !== antes) api.momento('ficha'); };
+        rows.forEach((r) => r.addEventListener('click', () => elegir(Number(r.dataset.i))));
         api.teclas((k) => {
-          if (k === 'ArrowDown') { imprimir(Math.min(FICHAS.length - 1, sel + 1)); return true; }
-          if (k === 'ArrowUp') { imprimir(Math.max(0, sel - 1)); return true; }
-          if (k >= '1' && k <= '7') { imprimir(Number(k) - 1); return true; }
+          if (k === 'ArrowDown') { elegir(Math.min(FICHAS.length - 1, sel + 1)); return true; }
+          if (k === 'ArrowUp') { elegir(Math.max(0, sel - 1)); return true; }
+          if (k >= '1' && k <= '7') { elegir(Number(k) - 1); return true; }
           return false;
         });
         api.later(() => imprimir(3), api.ms(500));
-      },
-      notas: 'Si el tribunal se queda con una lámina, que sea esta. Arranca mostrando la ficha del CTR; con ↑ ↓ o las teclas 1 a 7 se imprime la ficha de cada KPI. Cada una tiene lo que pide el punto D: descripción, indicadores, unidad, frecuencia y herramienta.'
+      }
     },
     /* ----------------------------------------------------------- 09 */
     {
@@ -596,8 +591,8 @@
             </ul>
           </div>
           <div class="tests" ${rv(7)}>
-            <p class="dato-big">${cifra(40)} <small>pruebas automatizadas</small></p>
-            <p>20 en Python y 20 en JavaScript, con regresión contra las cifras verificadas. <b>En verde</b> (<code>npm test</code>, 14/12/2026).</p>
+            <p class="dato-big">${cifra(43)} <small>pruebas automatizadas</small></p>
+            <p>20 en Python y 23 en JavaScript, con regresión contra las cifras verificadas. <b>En verde</b> (<code>npm test</code>, 14/12/2026).</p>
           </div>
         </div>
         <div class="cifras" ${rv(8)}>
@@ -609,8 +604,7 @@
       init(root, api) {
         contar(root, api, 400);
         api.later(() => root.querySelector('.pipe').classList.add('go'), api.ms(200));
-      },
-      notas: 'El dump se lee sin ejecutar su SQL; las identidades se anonimizan en la lectura (el candado). El navegador solo recibe agregados. Las 40 pruebas fijan las cifras verificadas: si un cambio altera un KPI, la prueba falla. Correr npm test la noche anterior.'
+      }
     },
     /* ----------------------------------------------------------- 10 */
     {
@@ -642,8 +636,7 @@
       init(root, api) {
         api.later(() => root.querySelector('.timeline').classList.add('go'), api.ms(150));
         api.later(() => $$('.cb', root).forEach((c) => c.classList.add('go')), api.ms(600));
-      },
-      notas: 'Esta es la lámina de autocrítica. Cada límite está medido y declarado en el tablero. Lo más importante: el registro WiFi cambió el 24–25/09, por eso todas las comparaciones arrancan el 25/09.'
+      }
     },
     /* ----------------------------------------------------------- 11 */
     {
@@ -654,16 +647,15 @@
       html: () => `
         <div class="p11">
           <ol class="guion">
-            ${[['Resumen', 'los KPI con su estado frente a la meta'], ['Objetivos y metas', 'editar una meta en vivo y restablecerla'], ['Publicidad', `filtrar 15f898e1: el acceso no cambia, el alcance baja a ${int(FL.reach)}`], ['Audiencia a bordo', 'mapa de paradas, mapa de calor y líneas'], ['Calidad de datos', 'cobertura y procedencia'], ['Guardar informe', 'HTML autónomo que funciona sin servidor']]
+            ${[['Resumen', 'los 7 KPI, las alertas del período y el embudo a bordo'], ['Ver como', 'de Dirección a Comercial: cambia el énfasis, no el cálculo'], ['Objetivos y metas', 'evolución semanal y plan de acción'], ['Publicidad', `filtrar 15f898e1: el acceso no cambia, el alcance baja a ${int(FL.reach)}`], ['Audiencia a bordo', 'mapa de paradas, mapa de calor y líneas'], ['Calidad de datos', 'cobertura y procedencia'], ['Guardar informe', 'HTML autónomo que funciona sin servidor']]
               .map(([t, d], i) => `<li ${rv(i)}><b>${t}</b><span>${d}</span></li>`).join('')}
           </ol>
-          <div class="demo-actions" ${rv(6)}>
+          <div class="demo-actions" ${rv(7)}>
             <a class="btn-demo" href="http://127.0.0.1:8080" target="_blank" rel="noopener">Abrir el tablero</a>
             <button type="button" class="btn-sec" data-backup>Ver respaldo <kbd>B</kbd></button>
             <p class="lam-note">Antes de empezar: <code>npm run dev</code> corriendo, tema claro y zoom al 100 %.</p>
           </div>
-        </div>`,
-      notas: 'Resumen → Objetivos y metas → Publicidad (filtro 15f898e1) → Audiencia a bordo → Calidad de datos → Guardar informe. Si falla el servidor, B abre las capturas.'
+        </div>`
     },
     /* ----------------------------------------------------------- 12 */
     {
@@ -685,8 +677,7 @@
         </div>`,
       init(root, api) {
         $$('.rm', root).forEach((r, i) => api.later(() => r.classList.add('go'), api.ms(900 + i * 110)));
-      },
-      notas: 'Cinco recomendaciones, cada una atada a un KPI. Semana 0, del 26/10 al 01/11: acuerdo de responsables y de cuentas de prueba. Semanas 1 a 8, del 02/11 al 27/12/2026: seguimiento semanal en el tablero, y el 27/12 se evalúa cada meta. Pronosticar recién cuando haya más historial comparable.'
+      }
     }
   ];
 
