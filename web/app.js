@@ -2,6 +2,7 @@ import { integer, percent, escapeHtml as e, shortDate, rangeLabel, delta, DEFAUL
 import { icon, hydrateIcons } from './icons.js';
 import { destroyCharts, trendChart, creativeChart, onboardDailyChart, barChart } from './charts.js';
 import { stopsMap } from './map.js';
+import { ROLES, DEFAULT_ROLE, validRole, otherKpis, roleReading } from './roles.js';
 
 const $ = selector => document.querySelector(selector);
 const titles = { resumen:['Audiencia y rendimiento','Una mirada al acceso, la recurrencia y la respuesta del portal.','Resumen'], objetivos:['Objetivos que se pueden medir','Tres prioridades del negocio. Siete indicadores para tomar decisiones.','Objetivos y metas'], anuncios:['Rendimiento publicitario','Impresiones, alcance y respuesta de cada creativo del portal.','Publicidad'], abordo:['Audiencia a bordo','Cuándo, dónde y cómo se conectan los pasajeros al WiFi de los coches.','Audiencia a bordo'], calidad:['La confianza empieza en los datos','Cobertura, integridad y límites de las mediciones que usamos.','Calidad de datos'] };
@@ -15,7 +16,7 @@ function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));}c
 // Goals saved before Objective 3 existed keep their values; new keys take the proposal.
 const savedGoals={...DEFAULT_GOALS,...(readStored('busdigital:goals:v1',{})||{})};
 const query=new URLSearchParams(location.search);
-const state={meta:null,data:null,start:query.get('start')||'2026-10-19',end:query.get('end')||'2026-10-25',ad:query.get('ad')||'',view:Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'resumen',chart:'audience',sort:{key:'ctr',direction:'desc'},goals:validGoals(savedGoals)?savedGoals:{...DEFAULT_GOALS},theme:readStored('busdigital:theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),controller:null,sequence:0};
+const state={meta:null,data:null,start:query.get('start')||'2026-10-19',end:query.get('end')||'2026-10-25',ad:query.get('ad')||'',view:Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'resumen',role:validRole(query.get('rol')),chart:ROLES[validRole(query.get('rol'))].chart,sort:{key:'ctr',direction:'desc'},goals:validGoals(savedGoals)?savedGoals:{...DEFAULT_GOALS},theme:readStored('busdigital:theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),controller:null,sequence:0};
 if(!['light','dark'].includes(state.theme))state.theme='light';
 
 function metricValue(key,value){return key==='ctr'?percent(value,3):RATES.has(key)?percent(value):integer(value);}
@@ -56,7 +57,8 @@ function statusPill(s,compact=false){
   if(progressTone(s)==='behind')return `<span class="mini-status behind" title="Avance por debajo del 85% de la meta propuesta">${icon('info')}${compact?'Atención':'Requiere atención'}</span>`;
   return `<span class="mini-status ${s.tone}">${s.tone==='positive'?icon('check'):''}${s.label}</span>`;
 }
-function progressTone(s){if(s.progress==null)return 'neutral';return s.progress>=100?'positive':s.progress>=85?'near':'behind';}
+const ATTENTION=85;
+function progressTone(s){if(s.progress==null)return 'neutral';return s.progress>=100?'positive':s.progress>=ATTENTION?'near':'behind';}
 function metricCard(key,index=0){
   const s=goal(key),value=state.data.current[key];
   const label=state.data.period.full_week?({active:'Acceso semanal',retention:'Retención semanal',wifi_users:'Usuarios WiFi semanales',wifi_retention:'Retención WiFi semanal'}[key]||metricNames[key]):metricNames[key];
@@ -86,10 +88,35 @@ function creativeTable(){
   return `<section class="panel table-panel"><div class="panel-header"><div><h2>Rendimiento por creativo</h2><p>Tres piezas, una misma marca. Compará su respuesta observada.</p></div><span class="scope-badge">${rows.length} ${rows.length===1?'anuncio':'anuncios'}</span></div><div class="table-wrapper"><table><caption class="sr-only">Resultados publicitarios del ${e(state.start)} al ${e(state.end)}</caption><thead><tr>${columns.map(([key,label],i)=>`<th scope="col" class="${i?'numeric':''}" ${state.sort.key===key?`aria-sort="${state.sort.direction==='asc'?'ascending':'descending'}"`:''}><button data-sort="${key}" aria-label="Ordenar por ${label}">${label}<span aria-hidden="true">${state.sort.key===key?(state.sort.direction==='asc'?'▴':'▾'):'↕'}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(a=>`<tr><td><button class="creative-name" data-ad="${e(a.id)}" aria-label="Filtrar anuncio ${e(a.id.slice(0,8))}"><span class="creative-badge ad-${adIndex(a.id)}">${String(adIndex(a.id)).padStart(2,'0')}</span><span><strong>${e(a.name)}${a.id===best?`<span class="best-badge">${icon('award')}Mejor CTR</span>`:''}</strong><small>${a.duration?`${a.duration} s por rotación`:'Duración no informada'} · ID ${e(a.id.slice(0,8))}</small></span></button></td><td class="numeric">${integer(a.views)}</td><td class="numeric">${integer(a.clicks)}</td><td class="numeric">${integer(a.reach)}</td><td class="numeric ctr-cell"><span class="ctr-value"><span class="ctr-bar" aria-hidden="true"><i style="width:${a.ctr==null||!top?0:Math.max(4,a.ctr/top*100)}%"></i></span>${percent(a.ctr,3)}</span></td></tr>`).join('')}</tbody></table></div><p class="table-caption">Alcance: cuentas con userId. Una misma cuenta puede ver varios anuncios; no sumes la columna para calcular el alcance total.</p></section>`;
 }
 function identityNote(){const d=state.data.current;return `<div class="identity-note">${icon('info')}<p>${d.views?`El <strong>${percent(100*d.anonymous/d.views)}</strong> de las impresiones del período no tiene una cuenta asociada. El alcance identificado es parcial.`:'No hay impresiones registradas para esta selección. El CTR no es calculable.'} <button class="text-button" data-view="calidad">Ver cobertura</button></p></div>`;}
-function overview(){return cards()+`<div class="main-grid">${chartPanel()}${goalsSummary()}</div>`+creativeTable()+identityNote();}
+function creativePanel(){return `<section class="panel"><div class="panel-header"><div><h2>Respuesta por creativo</h2><p>CTR observado · mismo período</p></div></div>${state.data.ads.some(a=>a.views)?'<div class="chart-container compact"><canvas id="creative-chart" role="img" aria-label="CTR por anuncio. Los valores se detallan en la tabla de creativos."></canvas></div>':empty('No hay impresiones','Probá con otro período o anuncio.')}<div class="panel-footer"><span>Fuente: eventos del portal</span></div></section>`;}
+// Stakeholder lens: changes emphasis in the overview only. Filters, formulas and exports stay the same.
+const kpiSummary=key=>{const s=goal(key);return `<li class="tone-${key}"><span>${metricNames[key]}</span><strong>${metricValue(key,state.data.current[key])}</strong>${statusPill(s,true)}</li>`;};
+function roleBar(){
+  const role=ROLES[state.role];
+  const reading=roleReading(state.role,{current:state.data.current,ads:state.data.ads,names:metricNames,attention:ATTENTION,adLabel:id=>`Creativo ${String(adIndex(id)).padStart(2,'0')}`,
+    progress:Object.fromEntries(Object.keys(metricNames).map(key=>[key,goal(key).progress])),onboard:state.onboard?.key===onboardKey()?state.onboard.data:null});
+  return `<section class="panel role-lens" aria-label="Resumen según interesado"><div class="role-head"><span class="role-label" id="role-label">Ver como</span><div class="segmented role-tabs" role="group" aria-labelledby="role-label">${Object.entries(ROLES).map(([key,r])=>`<button data-role="${key}" aria-pressed="${key===state.role}">${icon(r.icon)}${r.name}</button>`).join('')}</div><span class="role-note">Roles propuestos. Cambia el énfasis, no los cálculos.</span></div><div class="role-brief"><div><h2>${role.question}</h2><p>${e(reading)}</p></div><div class="role-decision"><h3>Decisión que habilita</h3><p>${role.decision}</p><button class="text-button" data-view="${role.view}">${role.link} ${icon('chevron')}</button></div></div></section>`;
+}
+function roleCards(){const keys=ROLES[state.role].kpis;return `<section class="role-kpis ${keys.length===3?'kpi-trio':'kpi-pair'}" aria-label="KPI destacados">${keys.map((key,i)=>metricCard(key,i)).join('')}</section>`;}
+function otherMetrics(){return `<section class="panel other-kpis"><div class="panel-header"><div><h2>El resto de los KPI</h2><p>Para no perder de vista la estrategia completa.</p></div><button class="text-button" data-role="${DEFAULT_ROLE}">Ver como Dirección ${icon('chevron')}</button></div><ul>${otherKpis(state.role).map(kpiSummary).join('')}</ul></section>`;}
+function roleEvidence(){
+  if(state.role==='comercial')return `<div class="main-grid wide-side">${chartPanel()}${creativePanel()}</div>${creativeTable()}${identityNote()}`;
+  if(state.role==='marketing')return chartPanel();
+  const o=state.onboard;
+  if(!o||o.key!==onboardKey())return skeleton();
+  if(o.error)return empty('No pudimos cargar la audiencia a bordo',o.error);
+  return `${heatPanel(o.data)}<div class="insight-row two-panels">${onboardDailyPanel(o.data)}${linesPanel(o.data)}</div>`;
+}
+function setRole(role){
+  state.role=validRole(role);state.chart=ROLES[state.role].chart;state.view='resumen';render(true);updateUrl();
+  $(`.role-tabs [data-role="${state.role}"]`)?.focus({preventScroll:true});
+}
+const usesOnboard=()=>state.view==='abordo'||(state.view==='resumen'&&state.role==='operaciones');
+function overview(){return roleBar()+(state.role===DEFAULT_ROLE?strategicOverview():roleCards()+roleEvidence()+otherMetrics());}
+function strategicOverview(){return cards()+`<div class="main-grid">${chartPanel()}${goalsSummary()}</div>`+creativeTable()+identityNote();}
 function advertising(){
   const c=state.data.current;
-  return `<section class="objectives-row"><div class="objective-block"><div class="objective-heading"><span class="objective-number obj-2">OBJETIVO 2</span><h2>Alcance y respuesta publicitaria</h2></div><div class="kpi-pair">${metricCard('reach')}${metricCard('ctr')}</div></div><div class="reading"><div class="eyebrow">CONTEXTO DEL PERÍODO</div><h3>${integer(c.views)} impresiones · ${integer(c.clicks)} clics</h3><p>El CTR evalúa la respuesta registrada. No equivale a compras, ingresos ni conversiones comerciales.</p></div></section><div class="main-grid">${chartPanel(true)}<section class="panel"><div class="panel-header"><div><h2>Respuesta por creativo</h2><p>CTR observado · mismo período</p></div></div>${state.data.ads.some(a=>a.views)?'<div class="chart-container compact"><canvas id="creative-chart" role="img" aria-label="CTR por anuncio. Los valores se detallan en la tabla de creativos."></canvas></div>':empty('No hay impresiones','Probá con otro período o anuncio.')}<div class="panel-footer"><span>Fuente: eventos del portal</span></div></section></div>${creativeTable()}${identityNote()}`;
+  return `<section class="objectives-row"><div class="objective-block"><div class="objective-heading"><span class="objective-number obj-2">OBJETIVO 2</span><h2>Alcance y respuesta publicitaria</h2></div><div class="kpi-pair">${metricCard('reach')}${metricCard('ctr')}</div></div><div class="reading"><div class="eyebrow">CONTEXTO DEL PERÍODO</div><h3>${integer(c.views)} impresiones · ${integer(c.clicks)} clics</h3><p>El CTR evalúa la respuesta registrada. No equivale a compras, ingresos ni conversiones comerciales.</p></div></section><div class="main-grid">${chartPanel(true)}${creativePanel()}</div>${creativeTable()}${identityNote()}`;
 }
 function goalDetail(key){
   const s=goal(key);const c=state.data.current[key];
@@ -110,7 +137,7 @@ async function loadOnboard(){
     if(key!==onboardKey())return;state.onboard={key,data,error:null};
   }catch(error){if(key===onboardKey())state.onboard={key,data:null,error:error.message};}
   finally{if(state.onboardLoading===key)state.onboardLoading=null;}
-  if(state.view==='abordo')render(true);
+  if(usesOnboard())render(true);
 }
 function heatmap(matrix){
   const max=Math.max(1,...matrix.flat());
@@ -121,13 +148,15 @@ function distribution(id,title,subtitle,labels,keys,source,tone,unit){
   const total=keys.reduce((sum,k)=>sum+(source[k]||0),0);
   return `<section class="panel"><div class="panel-header"><div><h2>${title}</h2><p>${subtitle}</p></div></div><div class="chart-container compact"><canvas id="${id}" role="img" aria-label="${title}: ${keys.map((k,i)=>`${labels[i]} ${percent(share(source[k]||0,total),0)}`).join(', ')}"></canvas></div><div class="panel-footer"><span>${unit}</span></div></section>`;
 }
+function onboardDailyPanel(d){const t=d.totals;return `<section class="panel"><div class="panel-header"><div><h2>Pasajeros conectados por día</h2><p>Medición diaria · ${rangeLabel(state.start,state.end)}</p></div><span class="scope-badge">${integer(t.sessions)} sesiones · ${integer(Math.round(t.gb))} GB</span></div><div class="chart-toolbar"><span></span><div class="chart-legend"><span><i class="legend-dot tone-wifi_users"></i>Usuarios WiFi</span><span><i class="legend-dot tone-penetration"></i>Sesiones</span></div></div><div class="chart-container"><canvas id="onboard-chart" role="img" aria-label="Usuarios WiFi y sesiones por día. Datos diarios disponibles en la exportación CSV."></canvas></div><p class="chart-annotation">Usuarios distintos en cada día; no se suman para obtener los usuarios del período.</p><div class="panel-footer"><span>Fuente: sesiones RADIUS de los routers · UTC−3</span><button class="text-button" data-info="wifi_users">Cómo leerlo</button></div></section>`;}
+function heatPanel(d){return `<section class="panel heat-panel"><div class="panel-header"><div><h2>¿Cuándo se conectan?</h2><p>Sesiones iniciadas por día de la semana y hora · Córdoba (UTC−3)</p></div><span class="scope-badge">Planificación de pauta y capacidad</span></div>${heatmap(d.heatmap)}</section>`;}
+function linesPanel(d){const t=d.totals,topLines=d.lines.slice(0,15);return `<section class="panel"><div class="panel-header"><div><h2>Ranking de líneas</h2><p>Usuarios WiFi distintos por línea · top ${topLines.length}</p></div><span class="scope-badge">${percent(t.line_coverage,0)} de sesiones atribuidas</span></div><div class="chart-container tall"><canvas id="lines-chart" role="img" aria-label="Usuarios WiFi por línea: ${topLines.slice(0,5).map(l=>`línea ${e(l.line)} ${integer(l.users)}`).join(', ')}"></canvas></div><div class="panel-footer"><span>Sesión → router → coche → línea vigente a esa hora</span></div></section>`;}
 function onboardView(){
   const c=state.data.current;const o=state.onboard;
   const head=objectiveThree(0,false);
   if(!o||o.key!==onboardKey())return head+skeleton();
   if(o.error)return head+empty('No pudimos cargar la audiencia a bordo',o.error);
   const d=o.data,t=d.totals;
-  const topLines=d.lines.slice(0,15);
   const freqKeys=['1','2','3-4','5-7','8+'];
   const insights=[
     ['funnel','Conversión al portal',c.penetration==null?'Sin datos':`${percent(c.penetration,1)} de los usuarios WiFi`,`${integer(c.active)} cuentas accedieron al portal y ${integer(c.wifi_users)} usuarios se conectaron al WiFi. La audiencia potencial del portal es ${(c.wifi_users/Math.max(1,c.active)).toLocaleString('es-AR',{maximumFractionDigits:1})} veces la actual.`],
@@ -135,11 +164,11 @@ function onboardView(){
     ['shield','Verificación pendiente',`${percent(t.pending_share,0)} de los usuarios`,`${integer(t.pending)} usuarios del período siguen en el grupo con verificación pendiente al corte del dump: navegan con límites y son candidatos a completar su registro.`],
   ];
   return head+`<section class="insight-cards">${insights.map(([ic,label,value,text],i)=>`<article class="insight-card" style="--i:${i}"><span class="insight-icon">${icon(ic)}</span><div><span class="eyebrow">${label}</span><h3>${value}</h3><p>${text}</p></div></article>`).join('')}</section>
-  <div class="main-grid wide-side"><section class="panel"><div class="panel-header"><div><h2>Pasajeros conectados por día</h2><p>Medición diaria · ${rangeLabel(state.start,state.end)}</p></div><span class="scope-badge">${integer(t.sessions)} sesiones · ${integer(Math.round(t.gb))} GB</span></div><div class="chart-toolbar"><span></span><div class="chart-legend"><span><i class="legend-dot tone-wifi_users"></i>Usuarios WiFi</span><span><i class="legend-dot tone-penetration"></i>Sesiones</span></div></div><div class="chart-container"><canvas id="onboard-chart" role="img" aria-label="Usuarios WiFi y sesiones por día. Datos diarios disponibles en la exportación CSV."></canvas></div><p class="chart-annotation">Usuarios distintos en cada día; no se suman para obtener los usuarios del período.</p><div class="panel-footer"><span>Fuente: sesiones RADIUS de los routers · UTC−3</span><button class="text-button" data-info="wifi_users">Cómo leerlo</button></div></section>
+  <div class="main-grid wide-side">${onboardDailyPanel(d)}
   ${distribution('frequency-chart','Frecuencia de uso','Días con conexión por usuario en el período',['1 día','2 días','3–4','5–7','8+'],freqKeys,d.frequency,'c-wret','Usuarios según días distintos con al menos una sesión')}</div>
-  <section class="panel heat-panel"><div class="panel-header"><div><h2>¿Cuándo se conectan?</h2><p>Sesiones iniciadas por día de la semana y hora · Córdoba (UTC−3)</p></div><span class="scope-badge">Planificación de pauta y capacidad</span></div>${heatmap(d.heatmap)}</section>
+  ${heatPanel(d)}
   <section class="panel map-panel"><div class="panel-header"><div><h2>¿Dónde suben los pasajeros conectados?</h2><p>Paradas donde inician las sesiones · ${percent(t.stop_coverage,0)} de las sesiones tiene parada asociada</p></div><span class="scope-badge">Top ${d.boarding.length} paradas</span></div><div class="map-layout"><div class="map-canvas" data-map><canvas role="img" aria-label="Mapa de paradas de subida; el detalle está en el ranking."></canvas><div class="map-tip" hidden></div><span class="map-attr"></span></div><ol class="stop-list">${d.boarding.slice(0,10).map((s,i)=>`<li><span class="stop-rank">${i+1}</span><span class="stop-name">${e(s.address||'Parada sin dirección')}</span><strong>${integer(s.sessions)}</strong></li>`).join('')}</ol></div></section>
-  <div class="insight-row two-panels"><section class="panel"><div class="panel-header"><div><h2>Ranking de líneas</h2><p>Usuarios WiFi distintos por línea · top ${topLines.length}</p></div><span class="scope-badge">${percent(t.line_coverage,0)} de sesiones atribuidas</span></div><div class="chart-container tall"><canvas id="lines-chart" role="img" aria-label="Usuarios WiFi por línea: ${topLines.slice(0,5).map(l=>`línea ${e(l.line)} ${integer(l.users)}`).join(', ')}"></canvas></div><div class="panel-footer"><span>Sesión → router → coche → línea vigente a esa hora</span></div></section>
+  <div class="insight-row two-panels">${linesPanel(d)}
   <section class="panel"><div class="panel-header"><div><h2>Perfil de la audiencia</h2><p>Cuentas vinculadas · ${percent(t.profile_coverage,0)} de los usuarios del período</p></div><span class="scope-badge">Muestra, no total</span></div><div class="profile-grid"><div><h3 class="mini-title">Género</h3><div class="chart-container mini"><canvas id="gender-chart" role="img" aria-label="Distribución por género de las cuentas vinculadas"></canvas></div></div><div><h3 class="mini-title">Edad</h3><div class="chart-container mini"><canvas id="age-chart" role="img" aria-label="Distribución por edad de las cuentas vinculadas"></canvas></div></div></div><div class="panel-footer"><span>Solo usuarios WiFi cuyo usuario coincide con una cuenta registrada</span></div></section></div>
   <div class="insight-row three-panels">${distribution('duration-chart','Duración de sesión','Sesiones según minutos conectados',['<1','1–5','5–15','15–30','30–60','60+'],['<1','1-5','5-15','15-30','30-60','60+'],d.duration,'c-wifi','Minutos por sesión')}
   ${distribution('data-chart','Consumo por sesión','Sesiones según MB transferidos',['<1','1–10','10–50','50–200','200+'],['<1','1-10','10-50','50-200','200+'],d.data,'c-pen','MB por sesión (subida + bajada)')}
@@ -218,13 +247,16 @@ function activeFilters(){
 }
 function render(animate=false){
   if(!state.data)return;
+  // The role tabs are re-rendered, also when the onboard data arrives: keep the keyboard position.
+  const focusedRole=document.activeElement?.closest?.('.role-tabs [data-role]')?.dataset.role;
   destroyCharts();
   const [title,subtitle,breadcrumb]=titles[state.view];$('#page-title').textContent=title;$('#page-subtitle').textContent=subtitle;$('#breadcrumb-view').textContent=breadcrumb;
   document.querySelectorAll('.nav-item').forEach(button=>{button.classList.toggle('active',button.dataset.view===state.view);if(button.dataset.view===state.view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
   $('#view-root').innerHTML=state.view==='objetivos'?objectives():state.view==='anuncios'?advertising():state.view==='calidad'?quality():state.view==='abordo'?onboardView():overview();
   if(state.view==='resumen'||state.view==='anuncios')trendChart(state.data,state.chart);
-  if(state.view==='anuncios')creativeChart(state.data);
-  if(state.view==='abordo'){onboardCharts();loadOnboard();}
+  if(state.view==='anuncios'||state.view==='resumen')creativeChart(state.data);
+  if(usesOnboard()){onboardCharts();loadOnboard();}
+  if(focusedRole)$(`.role-tabs [data-role="${focusedRole}"]`)?.focus({preventScroll:true});
   activeFilters();
   const hero=heroStats();if(hero!==render.hero){render.hero=hero;$('#hero-stats').innerHTML=hero;}
   if(animate)enter($('#view-root'));
@@ -234,7 +266,7 @@ function render(animate=false){
   if(!('wifi_users' in state.data.current))notes.unshift('El servidor en ejecución es de una versión anterior y no envía los datos de WiFi a bordo. Detenelo (Ctrl+C) y volvé a iniciarlo con npm start o npm run dev.');
   $('#filter-notes').hidden=!notes.length;$('#filter-notes').innerHTML=notes.map(note=>`<p>${e(note)}</p>`).join('');
 }
-function updateUrl(){const url=new URL(location.href);url.searchParams.set('start',state.start);url.searchParams.set('end',state.end);if(state.ad)url.searchParams.set('ad',state.ad);else url.searchParams.delete('ad');url.hash=state.view;history.replaceState(null,'',url);}
+function updateUrl(){const url=new URL(location.href);url.searchParams.set('start',state.start);url.searchParams.set('end',state.end);if(state.ad)url.searchParams.set('ad',state.ad);else url.searchParams.delete('ad');if(state.role!==DEFAULT_ROLE)url.searchParams.set('rol',state.role);else url.searchParams.delete('rol');url.hash=state.view;history.replaceState(null,'',url);}
 function syncFilters(){const value=`${state.start}|${state.end}`;const preset=[...$('#period-select').options].some(o=>o.value===value);$('#period-select').value=preset?value:'custom';$('#custom-dates').hidden=preset;$('#date-start').value=state.start;$('#date-end').value=state.end;$('#ad-select').value=state.ad;}
 function toast(message,kind='ok'){const el=$('#toast');el.innerHTML=`<span class="toast-icon ${kind}">${icon(kind==='ok'?'check':'info')}</span><span>${e(message)}</span>`;el.hidden=false;el.classList.remove('leaving');clearTimeout(toast.timer);clearTimeout(toast.hide);toast.timer=setTimeout(()=>{el.classList.add('leaving');toast.hide=setTimeout(()=>{el.hidden=true;el.classList.remove('leaving');},220);},3800);}
 function skeleton(){const card='<div class="skeleton-card"><i class="sk sk-line w40"></i><i class="sk sk-line w60 tall"></i><i class="sk sk-line w80"></i><i class="sk sk-line w100"></i></div>';return `<div class="skeleton" aria-hidden="true"><div class="skeleton-kpis">${card.repeat(4)}</div><div class="skeleton-grid"><div class="skeleton-panel"><i class="sk sk-line w30"></i><i class="sk sk-block"></i></div><div class="skeleton-panel"><i class="sk sk-line w60"></i><i class="sk sk-line w100"></i><i class="sk sk-line w80"></i><i class="sk sk-line w100"></i><i class="sk sk-line w60"></i></div></div></div><span class="sr-only">Consultando los datos reales del portal…</span>`;}
@@ -296,6 +328,7 @@ async function exportReport(){
 document.addEventListener('click',event=>{
   const button=event.target.closest('button');if(!button)return;
   if(button.dataset.view)go(button.dataset.view);
+  if(button.dataset.role)setRole(button.dataset.role);
   if(button.dataset.info)showInfo(button.dataset.info);
   if(button.hasAttribute('data-close-dialog'))$('#info-dialog').close();
   if(button.hasAttribute('data-close-goals'))$('#goals-dialog').close();
@@ -323,6 +356,7 @@ const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 const palette={items:[],filtered:[],index:0};
 function paletteCommands(){
   const views=Object.entries(titles).map(([key,[,subtitle,name]],i)=>({group:'Ir a',label:name,hint:subtitle,icon:{resumen:'overview',objetivos:'target',anuncios:'ads',abordo:'bus',calidad:'shield'}[key],key:String(i+1),active:state.view===key,run:()=>go(key)}));
+  const roles=Object.entries(ROLES).map(([key,r])=>({group:'Ver como',label:r.name,hint:r.question,icon:r.icon,active:state.view==='resumen'&&state.role===key,run:()=>{if(state.data)setRole(key);}}));
   const periods=[...$('#period-select').options].filter(o=>o.value!=='custom').map(o=>({group:'Período',label:o.textContent,icon:'calendar',active:o.value===`${state.start}|${state.end}`,run:()=>{[state.start,state.end]=o.value.split('|');syncFilters();loadData();}}));
   periods.push({group:'Período',label:'Intervalo personalizado…',icon:'calendar',run:()=>{$('#period-select').value='custom';$('#custom-dates').hidden=false;$('#date-start').focus();}});
   const ads=[{group:'Anuncio',label:'Todos los anuncios',icon:'ads',active:!state.ad,run:()=>{state.ad='';syncFilters();loadData();}},...(state.meta?.ads||[]).map(ad=>({group:'Anuncio',label:`${String(adIndex(ad.id)).padStart(2,'0')} · ${ad.name}`,hint:`ID ${ad.id.slice(0,8)}`,icon:'ads',active:state.ad===ad.id,run:()=>{state.ad=ad.id;syncFilters();loadData();}}))];
@@ -334,7 +368,7 @@ function paletteCommands(){
     {group:'Acciones',label:'Actualizar datos',icon:'refresh',key:'R',run:()=>loadData()},
     ...Object.keys(metricNames).map(key=>({group:'Definiciones',label:`Cómo se calcula: ${metricNames[key]}`,icon:metricIcons[key],run:()=>showInfo(key)})),
   ];
-  return [...views,...periods,...ads,...actions];
+  return [...views,...roles,...periods,...ads,...actions];
 }
 function renderPalette(){
   const list=$('#palette-list');let group='';

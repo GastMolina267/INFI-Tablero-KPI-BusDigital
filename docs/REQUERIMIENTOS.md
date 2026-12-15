@@ -6,6 +6,17 @@ Brindar a responsables de marketing, producto y gestión comercial del portal un
 
 Sector elegido: **marketing digital**. El detalle operativo y la calidad respaldan la interpretación de los KPI. La aplicación usa el snapshot real de BusDigital del 27/10/2026; la referencia visual tiene un corte posterior y sus totales no se mezclan.
 
+## Interesados y sus decisiones
+
+Los mismos siete KPI sirven a decisiones distintas. El Resumen incluye un selector "Ver como" que ordena la información según el interesado:
+
+- **Dirección:** ¿vamos hacia las metas? Ve los siete KPI. Decide en qué objetivo poner el esfuerzo. Es la vista inicial.
+- **Marketing y producto:** ¿la audiencia entra al portal y vuelve? Destaca acceso, retención de acceso y penetración. Decide entre captar cuentas nuevas y fidelizar las existentes.
+- **Comercial:** ¿a cuántas cuentas llegan los anuncios y cuál responde mejor? Destaca alcance y CTR. Decide qué creativo recibe más pauta y cuál conviene rediseñar.
+- **Operaciones:** ¿dónde y cuándo se usa el WiFi a bordo? Destaca usuarios WiFi y retención WiFi. Decide en qué líneas y franjas priorizar el control del servicio y la capacidad.
+
+Los roles son propuestos: el dump no incluye un organigrama y deben confirmarse con la organización. El anunciante también es un interesado, pero externo: no tiene un rol en el tablero, porque este muestra metas y datos internos.
+
 ## Marco: indicadores, KPI y tablero de control
 
 Un indicador mide cualquier aspecto de la operación. Un KPI mide un objetivo estratégico, responde una pregunta de negocio y tiene meta, plazo y responsable. Los KPI se definen con criterio SMART: específicos, medibles, alcanzables, relevantes y con plazo.
@@ -43,6 +54,7 @@ La base histórica es el 19–25/10/2026. El plazo de las metas es de ocho seman
 - RF11. Soportar navegación por teclado, temas claro/oscuro y visualización adaptable a móvil y escritorio.
 - RF12. Mostrar los tres KPI del objetivo 3 con meta, estado y variación, y una vista "Audiencia a bordo" con sesiones por día y hora, paradas de subida en un mapa sin conexión, usuarios por línea, nuevos y recurrentes, frecuencia de uso, duración y consumo por sesión, límites del servicio y perfil de las cuentas vinculadas.
 - RF13. Declarar la cobertura de cada atribución (línea, parada, perfil demográfico) junto al dato y en la vista de calidad.
+- RF14. Ofrecer en el Resumen una vista según el interesado (Dirección, Marketing y producto, Comercial, Operaciones) con su pregunta, KPI destacados, lectura del período, decisión y acceso al detalle. El rol cambia el orden y el énfasis; no modifica filtros, fórmulas, metas ni exportaciones, y el resto de los KPI permanece visible.
 
 ## Reglas de cálculo
 
@@ -75,5 +87,6 @@ Snapshot histórico, sin actualización en vivo ni gestión transaccional de anu
 - El informe descargado contiene los datos y Chart.js y puede abrirse sin el servidor.
 - La semana del 19–25/10 reproduce 13.215 usuarios WiFi, retención WiFi de 8.266 / 11.887 = 69,54%, 3.312 usuarios nuevos, 76.463 sesiones y penetración del portal de 2.114 / 13.215 = 16,00%.
 - Seleccionar un anuncio no modifica los KPI del objetivo 3.
+- Cambiar el rol no modifica el valor de ningún KPI, y los siete siguen visibles en cada rol.
 
 El anexo de definiciones se encuentra en `docs/KPI.md`.

@@ -28,6 +28,7 @@ npm run dev -- --port 8081
 
 ## Qué se puede hacer
 
+- Ver el Resumen según el interesado (**Ver como**: Dirección, Marketing y producto, Comercial u Operaciones), con su pregunta, sus KPI destacados, la lectura del período y la decisión que habilita. Los roles son propuestos y no cambian los cálculos.
 - Consultar acceso semanal, retención de acceso, alcance identificado y CTR.
 - Medir la audiencia WiFi a bordo: usuarios semanales, retención WiFi y penetración del portal; cuándo se conectan (día × hora), dónde suben (mapa de paradas), por qué líneas, con qué frecuencia y con qué límites de servicio.
 - Elegir una semana completa, cuatro semanas o un intervalo personalizado.
@@ -82,6 +83,7 @@ No se incorporaron datos de noviembre de la maqueta al dump de octubre. Tampoco 
 ## Estructura
 
 - `web/`: interfaz y módulos JavaScript (`map.js` dibuja el mapa de paradas sobre `assets/basemap.json`, geometría © colaboradores de OpenStreetMap tomada de la maqueta).
+- `web/roles.js`: roles del selector "Ver como" y textos de lectura derivados de la selección.
 - `dashboard_service.py`: consultas de KPI y agregados.
 - `server.py`: servidor HTTP local y exportación CSV.
 - `scripts/prepare_dashboard.py`: preparación de la base derivada.
