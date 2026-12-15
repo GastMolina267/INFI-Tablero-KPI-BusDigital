@@ -106,7 +106,7 @@ def main() -> None:
     <p class="sub">Documento de requerimientos y anexo de objetivos y KPI</p>
   </div>
   <dl>
-    <dt>Trabajo</dt><dd>Trabajo Práctico Final: Tablero de Control y KPI</dd>
+    <dt>Consigna</dt><dd>Trabajo Práctico Final: Tablero de Control y KPI</dd>
     <dt>Sector</dt><dd>Marketing digital</dd>
     <dt>Integrantes</dt><dd>Facundo Gómez Geneiro · Gastón Tomás Molina</dd>
     <dt>Datos</dt><dd>Snapshot real de BusDigital del 27/10/2026 · semana base 19–25/10/2026</dd>
