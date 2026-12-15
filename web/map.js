@@ -6,7 +6,7 @@ let basemap = null;
 let loading = null;
 function loadBasemap() {
   if (basemap) return Promise.resolve(basemap);
-  loading ??= fetch('/assets/basemap.json').then(r => { if (!r.ok) throw new Error('No se pudo cargar el mapa base.'); return r.json(); }).then(d => {
+  loading ??= fetch('./assets/basemap.json').then(r => { if (!r.ok) throw new Error('No se pudo cargar el mapa base.'); return r.json(); }).then(d => {
     const byClass = {};
     for (const w of d.w) {
       const n = (w.length - 2) / 2, xs = new Float64Array(n), ys = new Float64Array(n);

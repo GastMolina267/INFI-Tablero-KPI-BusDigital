@@ -8,6 +8,7 @@
     "dev": "node scripts/start.mjs --dev",
     "start": "node scripts/start.mjs",
     "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build.mjs --pages && node scripts/start.mjs --export-pages",
     "data:import": "node scripts/start.mjs --import-only",
     "test": "node --test tests/format.test.mjs tests/roles.test.mjs && node scripts/start.mjs --test"
   },

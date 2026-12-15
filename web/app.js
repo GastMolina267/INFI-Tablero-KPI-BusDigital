@@ -2,6 +2,7 @@ import { integer, percent, escapeHtml as e, shortDate, rangeLabel, delta, DEFAUL
 import { icon, hydrateIcons } from './icons.js';
 import { destroyCharts, trendChart, creativeChart, onboardDailyChart, barChart } from './charts.js';
 import { stopsMap } from './map.js';
+import { dataUrl, isPages } from './data-source.js';
 import { ROLES, DEFAULT_ROLE, validRole, otherKpis, roleReading } from './roles.js';
 
 const $ = selector => document.querySelector(selector);
@@ -131,8 +132,8 @@ async function loadOnboard(){
   const key=onboardKey();if(state.onboard?.key===key||state.onboardLoading===key)return;
   state.onboardLoading=key;
   try{
-    const response=await fetch(`/api/onboard?${new URLSearchParams({start:state.start,end:state.end})}`);const data=await response.json();
-    if(response.status===404)throw new Error('El servidor en ejecución es de una versión anterior. Detenelo (Ctrl+C) y volvé a iniciarlo con npm start o npm run dev.');
+    const response=await fetch(dataUrl('onboard', {start:state.start,end:state.end}));const data=await response.json();
+    if(response.status===404 && !isPages)throw new Error('El servidor en ejecución es de una versión anterior. Detenelo (Ctrl+C) y volvé a iniciarlo con npm start o npm run dev.');
     if(!response.ok)throw new Error(data.error||'No fue posible consultar la audiencia a bordo.');
     if(key!==onboardKey())return;state.onboard={key,data,error:null};
   }catch(error){if(key===onboardKey())state.onboard={key,data:null,error:error.message};}
@@ -276,7 +277,7 @@ async function loadData(){
   $('#export-csv').disabled=true;$('#export-html').disabled=true;
   try{
     const qs=new URLSearchParams({start:state.start,end:state.end});if(state.ad)qs.set('ad',state.ad);
-    const response=await fetch(`/api/dashboard?${qs}`,{signal:controller.signal});const data=await response.json();if(!response.ok)throw new Error(data.error||'No fue posible consultar los datos.');
+    const response=await fetch(dataUrl('dashboard', qs),{signal:controller.signal});const data=await response.json();if(!response.ok)throw new Error(data.error||'No fue posible consultar los datos.');
     if(sequence!==state.sequence)return;state.data=data;if(state.onboard?.key!==onboardKey())state.onboard=null;render(true);updateUrl();
   }catch(error){if(error.name==='AbortError'||sequence!==state.sequence)return;state.data=null;destroyCharts();$('#view-root').innerHTML=empty('No pudimos cargar esta selección',error.message)+'<button class="button secondary" data-reset-filters>Restablecer filtros</button>';$('#status-message').textContent=error.message;$('#status-message').hidden=false;}
   finally{if(sequence===state.sequence){$('#view-root').setAttribute('aria-busy','false');document.body.classList.remove('is-loading');$('#reload-button').disabled=false;$('#export-csv').disabled=!state.data;$('#export-html').disabled=!state.data;}}
@@ -311,11 +312,11 @@ function showInfo(key){
 function fillGoals(){for(const key of Object.keys(DEFAULT_GOALS))$('#goals-form').elements[key].value=state.goals[key];}
 function editGoals(){fillGoals();$('#goals-dialog').showModal();}
 function download(blob,name){const url=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
-function exportCsv(){if(!state.data)return;const qs=new URLSearchParams({start:state.start,end:state.end});if(state.ad)qs.set('ad',state.ad);const anchor=document.createElement('a');anchor.href=`/api/export.csv?${qs}`;anchor.download=`busdigital-${state.start}-${state.end}.csv`;anchor.click();toast('Exportación CSV preparada con la selección actual.');}
+function exportCsv(){if(!state.data)return;const qs=new URLSearchParams({start:state.start,end:state.end});if(state.ad)qs.set('ad',state.ad);const anchor=document.createElement('a');anchor.href=dataUrl('export.csv', qs);anchor.download=`busdigital-${state.start}-${state.end}.csv`;anchor.click();toast('Exportación CSV preparada con la selección actual.');}
 async function exportReport(){
   if(!state.data)return;const button=$('#export-html');button.disabled=true;
   try{
-    const response=await fetch('/vendor/chart.umd.js');if(!response.ok)throw new Error('No se pudo incluir la biblioteca de gráficos.');
+    const response=await fetch('./vendor/chart.umd.js');if(!response.ok)throw new Error('No se pudo incluir la biblioteca de gráficos.');
     const chartCode=(await response.text()).replaceAll('</script','<\\/script');
     const payload=JSON.stringify(state.data).replaceAll('<','\\u003c');
     const metricHtml=['active','retention','reach','ctr',...WIFI].filter(key=>state.data.current[key]!=null).map(key=>`<article class="${key}"><small>${metricNames[key]}</small><strong>${metricValue(key,state.data.current[key])}</strong><span>Meta propuesta: ${metricValue(key,state.goals[key])}</span></article>`).join('');
@@ -358,7 +359,7 @@ function paletteCommands(){
   const views=Object.entries(titles).map(([key,[,subtitle,name]],i)=>({group:'Ir a',label:name,hint:subtitle,icon:{resumen:'overview',objetivos:'target',anuncios:'ads',abordo:'bus',calidad:'shield'}[key],key:String(i+1),active:state.view===key,run:()=>go(key)}));
   const roles=Object.entries(ROLES).map(([key,r])=>({group:'Ver como',label:r.name,hint:r.question,icon:r.icon,active:state.view==='resumen'&&state.role===key,run:()=>{if(state.data)setRole(key);}}));
   const periods=[...$('#period-select').options].filter(o=>o.value!=='custom').map(o=>({group:'Período',label:o.textContent,icon:'calendar',active:o.value===`${state.start}|${state.end}`,run:()=>{[state.start,state.end]=o.value.split('|');syncFilters();loadData();}}));
-  periods.push({group:'Período',label:'Intervalo personalizado…',icon:'calendar',run:()=>{$('#period-select').value='custom';$('#custom-dates').hidden=false;$('#date-start').focus();}});
+  if(!isPages)periods.push({group:'Período',label:'Intervalo personalizado…',icon:'calendar',run:()=>{$('#period-select').value='custom';$('#custom-dates').hidden=false;$('#date-start').focus();}});
   const ads=[{group:'Anuncio',label:'Todos los anuncios',icon:'ads',active:!state.ad,run:()=>{state.ad='';syncFilters();loadData();}},...(state.meta?.ads||[]).map(ad=>({group:'Anuncio',label:`${String(adIndex(ad.id)).padStart(2,'0')} · ${ad.name}`,hint:`ID ${ad.id.slice(0,8)}`,icon:'ads',active:state.ad===ad.id,run:()=>{state.ad=ad.id;syncFilters();loadData();}}))];
   const actions=[
     {group:'Acciones',label:state.theme==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro',icon:state.theme==='dark'?'sun':'moon',key:'T',run:()=>switchTheme($('#theme-toggle'))},
@@ -403,7 +404,17 @@ document.addEventListener('keydown',event=>{
 const onScroll=()=>document.body.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
 hydrateIcons();setTheme(state.theme);$('#view-root').innerHTML=skeleton();
 try{
-  const response=await fetch('/api/meta');if(!response.ok)throw new Error('No se pudo consultar la información del dump.');state.meta=await response.json();
+  const response=await fetch(dataUrl('meta'));if(!response.ok)throw new Error('No se pudo consultar la información del dump.');state.meta=await response.json();
   for(const ad of state.meta.ads){const option=document.createElement('option');option.value=ad.id;option.textContent=`${String(adIndex(ad.id)).padStart(2,'0')} · ${ad.name} · ${ad.id.slice(0,8)}`;$('#ad-select').append(option);}
+  if (isPages) {
+    $('.local-badge').lastChild.textContent = 'Versión pública';
+    $('#period-select option[value=custom]').remove();
+    const preset = [...$('#period-select').options].some(option => option.value === onboardKey());
+    if (!preset) {
+      state.start = state.meta.default_start;
+      state.end = state.meta.default_end;
+    }
+    if (!state.meta.ads.some(ad => ad.id === state.ad)) state.ad = '';
+  }
   syncFilters();await loadData();
-}catch(error){$('#view-root').setAttribute('aria-busy','false');$('#view-root').innerHTML=empty('La base local no está disponible',error.message)+'<button class="button secondary" data-reset-filters>Reintentar</button>';}
+}catch(error){$('#view-root').setAttribute('aria-busy','false');$('#view-root').innerHTML=empty(isPages ? 'Los datos publicados no están disponibles' : 'La base local no está disponible',error.message)+'<button class="button secondary" data-reset-filters>Reintentar</button>';}

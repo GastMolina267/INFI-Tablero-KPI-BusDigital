@@ -31,8 +31,10 @@ if (!python) {
 const [command, args] = python;
 const parameters = process.argv.slice(2);
 const isTest = parameters.includes('--test');
+const isPagesExport = parameters.includes('--export-pages');
 const processArgs = isTest
   ? [...args, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py', '-v']
+  : isPagesExport ? [...args, '-u', '-m', 'scripts.export_pages']
   : [...args, '-u', 'server.py', ...parameters];
 const child = spawn(command, processArgs, { cwd: root, stdio: 'inherit', windowsHide: true,
   env: { ...process.env, PYTHONUTF8: '1', PYTHONIOENCODING: 'utf-8' } });

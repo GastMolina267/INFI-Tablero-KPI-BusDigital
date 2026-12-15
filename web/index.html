@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f5f7fa">
   <meta name="description" content="Tablero estratégico de audiencia y rendimiento publicitario de BusDigital. KPI calculados sobre datos reales del portal.">
   <title>BusDigital · Tablero estratégico</title>
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
   <script>try{var t=JSON.parse(localStorage.getItem('busdigital:theme'));if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
@@ -47,7 +47,7 @@
   <dialog id="goals-dialog" class="goals-dialog" aria-labelledby="goals-title"><form id="goals-form"><div class="dialog-heading"><span class="eyebrow">CONFIGURACIÓN LOCAL</span><button type="button" class="icon-button" data-close-goals aria-label="Cerrar metas"><span data-icon="close"></span></button></div><h2 id="goals-title">Metas al 27/12/2026</h2><p class="muted">Valores propuestos sobre la base del 19–25 oct, para las 8 semanas del 2 nov al 27 dic. Los cambios se guardan en este navegador.</p><div class="goals-fields"><label>Cuentas con acceso semanal<input type="number" name="active" min="1" step="1" required></label><label>Retención de acceso (%)<input type="number" name="retention" min="0.01" max="100" step="0.01" required></label><label>Alcance identificado semanal<input type="number" name="reach" min="1" step="1" required></label><label>CTR del portal (%)<input type="number" name="ctr" min="0.00001" step="0.00001" required></label><label>Usuarios WiFi semanales<input type="number" name="wifi_users" min="1" step="1" required></label><label>Retención WiFi (%)<input type="number" name="wifi_retention" min="0.01" max="100" step="0.01" required></label><label>Penetración del portal (%)<input type="number" name="penetration" min="0.01" max="100" step="0.01" required></label></div><div class="form-note"><span data-icon="info"></span>Son metas de gestión, no un pronóstico de resultados.</div><div class="dialog-actions"><button type="button" class="button secondary" id="reset-goals">Restablecer propuesta</button><button type="submit" class="button primary">Guardar metas</button></div></form></dialog>
   <dialog id="palette" class="palette" aria-label="Paleta de comandos"><div class="palette-search"><span data-icon="search"></span><input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="Buscar vistas, períodos, anuncios o acciones…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><ul id="palette-list" class="palette-list" role="listbox" aria-label="Comandos"></ul><div class="palette-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>1</kbd>–<kbd>5</kbd> vistas · <kbd>T</kbd> tema</span></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="/vendor/chart.umd.js"></script>
-  <script type="module" src="/app.js"></script>
+  <script src="./vendor/chart.umd.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

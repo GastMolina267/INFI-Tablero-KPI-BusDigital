@@ -4,6 +4,8 @@ Dashboard administrativo del portal BusDigital, desarrollado a partir del dump r
 
 ## Ejecutar
 
+El [tablero público en GitHub Pages](https://gastmolina267.github.io/INFI-Tablero-KPI-BusDigital/) se abre directamente en el navegador. Usa agregados del corte histórico para las cuatro semanas completas y el período que las reúne. Conserva las vistas, el filtro por anuncio y las exportaciones. Para elegir otros intervalos, usá la versión local.
+
 Requisitos: Node.js 20 o superior y Python 3.11 o superior. No requiere un servidor PostgreSQL ni paquetes de Python adicionales.
 
 ```powershell
@@ -81,6 +83,8 @@ Las cuentas con login registrado no equivalen a toda la audiencia WiFi: por eso 
 No se incorporaron datos de noviembre de la maqueta al dump de octubre. Tampoco se inventaron ventas, ingresos, ROI, campañas o canjes: sus fuentes no ofrecen registros suficientes.
 
 ## Estructura
+
+La versión pública se genera localmente con `npm run build:pages`. Usa la misma base analítica que el servidor local y escribe `dist-pages/`. GitHub Pages sirve esos archivos desde la raíz de la rama `gh-pages`. Para actualizar el sitio, reemplazá los archivos de esa rama con el contenido generado y subí el commit. El dump y la base SQLite quedan en el entorno local.
 
 - `web/`: interfaz y módulos JavaScript (`map.js` dibuja el mapa de paradas sobre `assets/basemap.json`, geometría © colaboradores de OpenStreetMap tomada de la maqueta).
 - `web/roles.js`: roles del selector "Ver como" y textos de lectura derivados de la selección.

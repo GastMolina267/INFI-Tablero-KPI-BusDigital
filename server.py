@@ -13,6 +13,34 @@ from dashboard_service import DashboardService
 from scripts.prepare_dashboard import ROOT,prepare
 
 
+def dashboard_csv(meta, data):
+    stream = io.StringIO(newline='')
+    writer = csv.writer(stream)
+    period = data['period']
+    writer.writerows([
+        ['fuente', meta['source']], ['zona_horaria', 'UTC-3'],
+        ['desde', period['start'], 'hasta', period['end']], ['anuncio', data['ad'] or 'Todos'],
+        ['corte_historico', meta['cutoff_at']], ['notas', ' '.join(data['notes'])],
+        ['alcance_filtro', 'Anuncio: solo publicidad. Audiencia y WiFi: todo el portal.'],
+        ['metrica', 'valor', 'unidad'],
+    ])
+    for key, label, unit in [
+        ('active', 'Cuentas con acceso', 'cuentas'), ('retention', 'Retencion de acceso', '%'),
+        ('reach', 'Alcance identificado', 'cuentas'), ('ctr', 'CTR', '%'),
+        ('wifi_users', 'Usuarios WiFi a bordo', 'usuarios'), ('wifi_retention', 'Retencion WiFi', '%'),
+        ('penetration', 'Penetracion del portal', '%'), ('wifi_new', 'Usuarios WiFi nuevos', 'usuarios'),
+        ('wifi_sessions', 'Sesiones WiFi', 'sesiones'), ('wifi_gb', 'Datos consumidos', 'GB'),
+    ]:
+        writer.writerow([label, data['current'][key], unit])
+    writer.writerow([])
+    writer.writerow(['fecha', 'acceso_unico_diario', 'alcance_unico_diario', 'impresiones', 'clics',
+                     'CTR_porcentaje', 'usuarios_wifi_diarios', 'sesiones_wifi'])
+    for row in data['daily']:
+        writer.writerow([row.get(key) for key in ('day', 'active', 'reach', 'views', 'clicks', 'ctr',
+                                                 'wifi_users', 'wifi_sessions')])
+    return '\ufeff' + stream.getvalue()
+
+
 def run(port=8080,source_cache=None,import_only=False,reimport=False,dev=False):
     database=prepare(source_cache,reimport)
     if import_only:return
@@ -50,20 +78,7 @@ def run(port=8080,source_cache=None,import_only=False,reimport=False,dev=False):
                     ad=qs.get('ad',[None])[0] or None
                     data=service.dashboard(start,end,ad)
                     if url.path.endswith('.csv'):
-                        stream=io.StringIO(newline='');writer=csv.writer(stream)
-                        writer.writerow(['fuente',service.meta['source']]);writer.writerow(['zona_horaria','UTC-3'])
-                        writer.writerow(['desde',start,'hasta',end]);writer.writerow(['anuncio',ad or 'Todos'])
-                        writer.writerow(['corte_historico',service.meta['cutoff_at']])
-                        writer.writerow(['notas',' '.join(data['notes'])])
-                        writer.writerow(['alcance_filtro','Anuncio: solo publicidad. Audiencia y WiFi: todo el portal.'])
-                        writer.writerow(['metrica','valor','unidad'])
-                        for key,label,unit in [('active','Cuentas con acceso','cuentas'),('retention','Retencion de acceso','%'),('reach','Alcance identificado','cuentas'),('ctr','CTR','%'),
-                                               ('wifi_users','Usuarios WiFi a bordo','usuarios'),('wifi_retention','Retencion WiFi','%'),('penetration','Penetracion del portal','%'),
-                                               ('wifi_new','Usuarios WiFi nuevos','usuarios'),('wifi_sessions','Sesiones WiFi','sesiones'),('wifi_gb','Datos consumidos','GB')]:
-                            writer.writerow([label,data['current'][key],unit])
-                        writer.writerow([]);writer.writerow(['fecha','acceso_unico_diario','alcance_unico_diario','impresiones','clics','CTR_porcentaje','usuarios_wifi_diarios','sesiones_wifi'])
-                        for row in data['daily']:writer.writerow([row.get(k) for k in ['day','active','reach','views','clicks','ctr','wifi_users','wifi_sessions']])
-                        self.send(200,'\ufeff'+stream.getvalue(),'text/csv; charset=utf-8',f'busdigital-{start}-{end}.csv');return
+                        self.send(200,dashboard_csv(service.meta,data),'text/csv; charset=utf-8',f'busdigital-{start}-{end}.csv');return
                     self.send(200,json.dumps(data,ensure_ascii=False,allow_nan=False));return
                 if url.path.startswith('/api/'):
                     self.send(404,json.dumps({'error':'Recurso no encontrado.'}));return
