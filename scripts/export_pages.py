@@ -38,7 +38,7 @@ def main():
 
     service = DashboardService(prepare())
     metadata = service.metadata()
-    allowed = ('source', 'sha256', 'cutoff_at', 'default_start', 'default_end',
+    allowed = ('source', 'sha256', 'cutoff', 'cutoff_at', 'stable_from', 'default_start', 'default_end',
                'inventory', 'validation', 'wifi_base', 'target_base', 'ads')
     public_data = destination / 'data'
     public_data.mkdir(exist_ok=True)

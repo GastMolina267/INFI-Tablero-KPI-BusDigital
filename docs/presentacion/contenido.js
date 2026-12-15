@@ -596,8 +596,8 @@
             </ul>
           </div>
           <div class="tests" ${rv(7)}>
-            <p class="dato-big">${cifra(34)} <small>pruebas automatizadas</small></p>
-            <p>20 en Python y 14 en JavaScript, con regresión contra las cifras verificadas. <b>En verde</b> (<code>npm test</code>, 14/12/2026).</p>
+            <p class="dato-big">${cifra(40)} <small>pruebas automatizadas</small></p>
+            <p>20 en Python y 20 en JavaScript, con regresión contra las cifras verificadas. <b>En verde</b> (<code>npm test</code>, 14/12/2026).</p>
           </div>
         </div>
         <div class="cifras" ${rv(8)}>
@@ -610,7 +610,7 @@
         contar(root, api, 400);
         api.later(() => root.querySelector('.pipe').classList.add('go'), api.ms(200));
       },
-      notas: 'El dump se lee sin ejecutar su SQL; las identidades se anonimizan en la lectura (el candado). El navegador solo recibe agregados. Las 34 pruebas fijan las cifras verificadas: si un cambio altera un KPI, la prueba falla. Correr npm test la noche anterior.'
+      notas: 'El dump se lee sin ejecutar su SQL; las identidades se anonimizan en la lectura (el candado). El navegador solo recibe agregados. Las 40 pruebas fijan las cifras verificadas: si un cambio altera un KPI, la prueba falla. Correr npm test la noche anterior.'
     },
     /* ----------------------------------------------------------- 10 */
     {

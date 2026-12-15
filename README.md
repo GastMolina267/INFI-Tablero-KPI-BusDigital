@@ -31,6 +31,9 @@ npm run dev -- --port 8081
 ## Qué se puede hacer
 
 - Ver el Resumen según el interesado (**Ver como**: Dirección, Marketing y producto, Comercial u Operaciones), con su pregunta, sus KPI destacados, la lectura del período y la decisión que habilita. Los roles son propuestos y no cambian los cálculos.
+- Ver el embudo a bordo (de los usuarios WiFi al clic) y las alertas del período, calculadas con reglas fijas.
+- Seguir la evolución semanal de los 7 KPI contra su meta en las semanas comparables.
+- Mantener un plan de acción con iniciativas, responsable, fecha y estado, guardado en el navegador.
 - Consultar acceso semanal, retención de acceso, alcance identificado y CTR.
 - Medir la audiencia WiFi a bordo: usuarios semanales, retención WiFi y penetración del portal; cuándo se conectan (día × hora), dónde suben (mapa de paradas), por qué líneas, con qué frecuencia y con qué límites de servicio.
 - Elegir una semana completa, cuatro semanas o un intervalo personalizado.
@@ -87,6 +90,7 @@ No se incorporaron datos de noviembre de la maqueta al dump de octubre. Tampoco 
 La versión pública se genera localmente con `npm run build:pages`. Usa la misma base analítica que el servidor local y escribe `dist-pages/`. GitHub Pages sirve esos archivos desde la raíz de la rama `gh-pages`. Para actualizar el sitio, reemplazá los archivos de esa rama con el contenido generado y subí el commit. El dump y la base SQLite quedan en el entorno local.
 
 - `web/`: interfaz y módulos JavaScript (`map.js` dibuja el mapa de paradas sobre `assets/basemap.json`, geometría © colaboradores de OpenStreetMap tomada de la maqueta).
+- `web/insights.js`: embudo, reglas de alertas, semanas comparables y plan de acción propuesto.
 - `web/roles.js`: roles del selector "Ver como" y textos de lectura derivados de la selección.
 - `dashboard_service.py`: consultas de KPI y agregados.
 - `server.py`: servidor HTTP local y exportación CSV.

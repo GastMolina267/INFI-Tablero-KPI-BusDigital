@@ -194,7 +194,7 @@ En todas las maniobras: el tribunal (o el orador) interactúa con el mouse, **En
 ### Parada 09: La herramienta, de dónde sale cada número (F · 0:45)
 - **Contenido:** el pipeline `dump PostgreSQL (custom 1.16, zlib)` → lector sin ejecutar SQL (`scripts/prepare_dashboard.py`) → SQLite derivada (`.data/`) → API local Python (`server.py`, 127.0.0.1) → tablero web (HTML/CSS/JS + Chart.js local) → exportes (CSV e informe HTML autónomo).
 - **Privacidad:** usuarios y emails pasan a una clave SHA-256 truncada al leer el dump. Al navegador solo llegan agregados. El servidor responde 404 al dump, a la base y a los scripts.
-- **Calidad de software:** **34 pruebas automatizadas** (20 Python + 14 JavaScript), con regresión contra las cifras verificadas. Confirmado con `npm test` el 14/12/2026: 34 de 34 en verde. Repetir la noche anterior.
+- **Calidad de software:** **40 pruebas automatizadas** (20 Python + 20 JavaScript), con regresión contra las cifras verificadas. Confirmado con `npm test` el 14/12/2026: 40 de 40 en verde. Repetir la noche anterior.
 - **Visual:** paquetes que viajan por el pipeline y un candado que se cierra en el paso del hash.
 - **Evidencia:** `README.md` · `docs/REQUERIMIENTOS.md` (Requerimientos técnicos) · `tests/`.
 

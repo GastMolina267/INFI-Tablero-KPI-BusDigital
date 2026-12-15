@@ -96,7 +96,7 @@ code { font-family: Consolas, monospace; font-size: 8.4pt; background: #eef2f6; 
 <h2>2. Antes de empezar</h2>
 <div class="dos">
 <ul class="check">
-  <li>La noche anterior: <code>npm test</code> pasa (34 pruebas).</li>
+  <li>La noche anterior: <code>npm test</code> pasa (40 pruebas).</li>
   <li>Dashboard corriendo con <code>npm run dev</code> en <code>127.0.0.1:8080</code>, en tema claro y con zoom al 100 %.</li>
   <li>La presentación abierta: <code>docs/presentacion/index.html</code>, en pantalla completa con <kbd>F</kbd>.</li>
 </ul>
@@ -228,9 +228,9 @@ code { font-family: Consolas, monospace; font-size: 8.4pt; background: #eef2f6; 
 <p class="hacer"><b>Hacer:</b> arranca en la ficha del CTR. <kbd>↑</kbd> <kbd>↓</kbd> o las teclas <kbd>1</kbd>–<kbd>7</kbd> imprimen cada ficha. <span class="pase">Pase: «Facundo muestra de dónde sale cada número.»</span></p></div>
 
 <div class="bloque"><div class="bh"><span class="tag F">F</span><h3>P09 · La herramienta</h3><span class="t">0:45 · desde 9:05</span></div>
-<p class="guion">«Así se construye cada número. Partimos del dump de PostgreSQL. Un lector propio lo recorre sin ejecutar su SQL, solo lee los datos, y en ese mismo paso convierte usuarios y emails en una clave anónima generada con SHA-256: ese es el candado. Con eso armamos una base SQLite derivada, de solo lectura. Una API local, que corre en la propia computadora, calcula los KPI y le entrega al navegador solamente agregados, nunca datos personales. El tablero es una página web con gráficos, y permite exportar un CSV o un informe que funciona sin servidor. Todo esto está cubierto por 34 pruebas automáticas: si un cambio altera un KPI verificado, la prueba falla.»</p>
+<p class="guion">«Así se construye cada número. Partimos del dump de PostgreSQL. Un lector propio lo recorre sin ejecutar su SQL, solo lee los datos, y en ese mismo paso convierte usuarios y emails en una clave anónima generada con SHA-256: ese es el candado. Con eso armamos una base SQLite derivada, de solo lectura. Una API local, que corre en la propia computadora, calcula los KPI y le entrega al navegador solamente agregados, nunca datos personales. El tablero es una página web con gráficos, y permite exportar un CSV o un informe que funciona sin servidor. Todo esto está cubierto por 40 pruebas automáticas: si un cambio altera un KPI verificado, la prueba falla.»</p>
 <div class="tres">
-<div><div class="lbl">En pantalla</div><ul><li>Dump → lector seguro → SQLite → API → tablero → exportes.</li><li>34 pruebas: 20 en Python y 14 en JavaScript.</li><li>0 identificadores personales en el navegador · zona horaria 29/29.</li></ul></div>
+<div><div class="lbl">En pantalla</div><ul><li>Dump → lector seguro → SQLite → API → tablero → exportes.</li><li>40 pruebas: 20 en Python y 20 en JavaScript.</li><li>0 identificadores personales en el navegador · zona horaria 29/29.</li></ul></div>
 <div><div class="lbl">Saber</div><ul><li><b>SHA-256:</b> función hash de un solo sentido: del email sale una clave, pero de la clave no se puede volver al email.</li><li><b>API:</b> el servicio que responde consultas (<code>/api/dashboard</code>, <code>/api/onboard</code>, <code>/api/export.csv</code>).</li><li><b>Agregado:</b> un total o un promedio, no una fila por persona.</li></ul></div>
 <div><div class="lbl">Si preguntan</div><ul><li><b>¿Por qué no ejecutar el dump?</b> Un dump puede traer instrucciones; leer solo los datos es más seguro y no requiere instalar PostgreSQL.</li><li><b>¿Por qué SQLite?</b> Es un único archivo, sin servidor, y rápido para estas consultas.</li></ul></div>
 </div>
@@ -265,11 +265,11 @@ code { font-family: Consolas, monospace; font-size: 8.4pt; background: #eef2f6; 
 <h2 class="salto">4. Demo del dashboard <span class="tag G">G</span> · 2:30</h2>
 <table>
   <tr><th style="width:17%">Vista</th><th style="width:40%">Qué hacer</th><th>Qué decir</th><th class="n">Seg.</th></tr>
-  <tr><td><b>Resumen</b> <kbd>1</kbd></td><td>Mostrar las tarjetas de los 7 KPI con su estado. Abrir el botón ⓘ de un KPI.</td><td>«Cada KPI con su base, su meta y su variación. La ficha tiene la pregunta, la fórmula, la unidad, la frecuencia y la herramienta: el punto D dentro del sistema.»</td><td class="n">20</td></tr>
+  <tr><td><b>Resumen</b> <kbd>1</kbd></td><td>Mostrar las tarjetas de los 7 KPI, las alertas y el embudo. Abrir el botón ⓘ de un KPI.</td><td>«Las alertas dicen qué mirar primero: retención y penetración están por debajo del 85 % de la meta. El embudo muestra el hallazgo: de 13.215 conectados, 2.114 llegan al portal.»</td><td class="n">30</td></tr>
   <tr><td><b>Ver como</b></td><td>En el Resumen, pasar de «Dirección» a «Comercial» y volver a «Dirección».</td><td>«El mismo dato sirve a decisiones distintas. Dirección mira qué meta está más lejos; Comercial, qué creativo recibe la pauta. Cambia el énfasis, no los cálculos.»</td><td class="n">20</td></tr>
-  <tr><td><b>Objetivos y metas</b> <kbd>2</kbd></td><td>«Editar metas», cambiar una (por ejemplo CTR), guardar y ver el cambio. Después «Restablecer propuesta» y guardar.</td><td>«Las metas son editables y se guardan en el navegador; las fórmulas y los datos históricos no cambian. El plazo es al 27/12/2026.»</td><td class="n">25</td></tr>
-  <tr><td><b>Publicidad</b> <kbd>3</kbd></td><td>Filtrar el anuncio 15f898e1 y ordenar la tabla por CTR.</td><td>«El acceso sigue en 2.114 porque no depende del anuncio. El alcance baja a 2.047 y el CTR sube a 0,58 %. El filtro afecta solo a la publicidad.»</td><td class="n">25</td></tr>
-  <tr><td><b>Audiencia a bordo</b> <kbd>4</kbd></td><td>Mostrar el mapa de paradas, el mapa de calor día × hora y el ranking de líneas.</td><td>«Los indicadores de apoyo del objetivo 3 dicen dónde y cuándo pautar. Cada atribución declara su cobertura.»</td><td class="n">25</td></tr>
+  <tr><td><b>Objetivos y metas</b> <kbd>2</kbd></td><td>Bajar a «Evolución semanal» y al «Plan de acción». Pasar una iniciativa a «En curso».</td><td>«Cada meta se sigue semana a semana: la penetración quedó en 16 % las cuatro semanas. El plan completa el Balanced Scorecard: objetivo, KPI, meta e iniciativa, con responsable y fecha.»</td><td class="n">30</td></tr>
+  <tr><td><b>Publicidad</b> <kbd>3</kbd></td><td>Filtrar el anuncio 15f898e1 y ordenar la tabla por CTR.</td><td>«El acceso sigue en 2.114 porque no depende del anuncio. El alcance baja a 2.047 y el CTR sube a 0,58 %. El filtro afecta solo a la publicidad.»</td><td class="n">20</td></tr>
+  <tr><td><b>Audiencia a bordo</b> <kbd>4</kbd></td><td>Mostrar el mapa de paradas, el mapa de calor día × hora y el ranking de líneas.</td><td>«Los indicadores de apoyo del objetivo 3 dicen dónde y cuándo pautar. Cada atribución declara su cobertura.»</td><td class="n">15</td></tr>
   <tr><td><b>Calidad de datos</b> <kbd>5</kbd></td><td>Recorrer la cobertura y la procedencia del dump.</td><td>«Sabemos qué no sabemos: el cambio de registro del 24–25/09 y las impresiones sin cuenta.»</td><td class="n">15</td></tr>
   <tr><td><b>Guardar informe</b></td><td>Descargar el informe HTML (y, si sobra tiempo, el CSV).</td><td>«Es un informe autónomo con los filtros actuales: funciona sin servidor.»</td><td class="n">20</td></tr>
 </table>
@@ -331,12 +331,14 @@ code { font-family: Consolas, monospace; font-size: 8.4pt; background: #eef2f6; 
 <div class="qa"><b>¿Por qué no miden ROI o ventas?</b>El dump no trae ventas ni ingresos. Medimos lo que hoy se puede gestionar: audiencia y respuesta. El ROI necesitaría datos del anunciante.</div>
 </div>
 <div>
-<div class="qa"><b>¿Cómo saben que los números son correctos?</b>Hay 34 pruebas automáticas y criterios de aceptación con las cifras exactas. La zona horaria se cotejó contra la referencia: coinciden 29 de 29 días.</div>
+<div class="qa"><b>¿Cómo saben que los números son correctos?</b>Hay 40 pruebas automáticas y criterios de aceptación con las cifras exactas. La zona horaria se cotejó contra la referencia: coinciden 29 de 29 días.</div>
 <div class="qa"><b>¿Y los datos personales?</b>Usuarios y emails se convierten en una clave SHA-256 al leer el dump. El navegador recibe solo agregados, y el servidor responde 404 si alguien pide el dump o la base.</div>
 <div class="qa"><b>¿Por qué no suman el alcance de las semanas?</b>Porque las mismas cuentas se repiten. En 4 semanas son 6.856 cuentas distintas, no 7.628.</div>
 <div class="qa"><b>¿Por qué la retención del portal es tan baja?</b>Es el hallazgo: el 69,5 % vuelve al WiFi, pero solo el 8,9 % vuelve al portal. Por eso las recomendaciones de los KPI 2 y 7.</div>
 <div class="qa"><b>¿Qué pasó el 24–25/09?</b>Cambió el registro de sesiones: se quintuplicaron y el consumo medio cayó de unos 100 a 30 MB. Por eso no comparamos antes del 25/09.</div>
 <div class="qa"><b>¿Es un tablero estratégico?</b>Sí: mide objetivos con KPI, metas y plazo. Tiene vistas tácticas (Publicidad) y operativas (A bordo, Calidad) que explican a los KPI.</div>
+<div class="qa"><b>¿Cómo se generan las alertas?</b>Con reglas fijas, no con inteligencia artificial: por ejemplo, un KPI por debajo del 85 % de su meta o una caída mayor al 5 % contra un período comparable. Las reglas se ven con el botón «Reglas». Señalan dónde mirar, no la causa.</div>
+<div class="qa"><b>¿El plan de acción es real?</b>Es una propuesta nuestra: las cinco recomendaciones, con responsables y fechas a confirmar con el negocio. Se edita y se guarda en el navegador, como las metas.</div>
 <div class="qa"><b>¿Quiénes son los interesados (stakeholders)?</b>Dirección, Marketing y producto, Comercial y Operaciones: cada uno tiene su vista en el Resumen, con su pregunta y su decisión. Son roles propuestos, a confirmar, porque el dump no trae organigrama. El anunciante es un interesado externo: no tiene rol porque el tablero muestra metas y datos internos.</div>
 </div>
 </div>
