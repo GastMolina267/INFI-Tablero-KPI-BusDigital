@@ -395,3 +395,47 @@ body{background:radial-gradient(900px 520px at 105% -10%,color-mix(in srgb,var(-
 @media(max-width:820px){.role-brief{grid-template-columns:1fr}.role-note{margin-left:0}}
 @media(max-width:640px){.role-head,.role-brief{padding-left:16px;padding-right:16px}.role-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.role-tabs button{padding:7px 8px;font-size:12px;text-align:left}.role-brief h2{font-size:19px}.other-kpis ul{grid-template-columns:1fr 1fr}.other-kpis li{padding:12px 16px 14px}}
 @media print{.role-head{display:none}}
+
+/* ============ Embudo, alertas, evolución semanal y plan de acción ============ */
+#view-root>.funnel-panel,#view-root>.alerts-panel{margin-bottom:24px}
+.funnel{list-style:none;margin:18px 0 0;padding:0 22px 18px;display:flex;flex-direction:column;gap:14px}
+.funnel li{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;align-items:center}
+.funnel-text{grid-row:span 2;display:flex;flex-direction:column}
+.funnel-text span{font-size:12px;color:var(--secondary)}.funnel-text strong{font-size:24px;font-weight:650;letter-spacing:-.04em;color:var(--accent-ink);font-variant-numeric:tabular-nums}.funnel-text small{font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.funnel-bar{height:14px;border-radius:999px;background:var(--accent-soft);overflow:hidden}
+.funnel-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,transparent),var(--accent));transform-origin:left}
+.funnel li p{font-size:12px;color:var(--muted);margin-top:4px}.funnel li p b{color:var(--ink);font-weight:600}
+#view-root.is-entering .funnel-bar i{animation:grow 1s var(--ease) both;animation-delay:calc(var(--i)*120ms + .2s)}
+.funnel-panel .panel-footer span{line-height:1.5}
+.alert-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.alert-item{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 14px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);margin:0 -1px -1px 0}
+.alert-item>div{flex:1;min-width:0}.alert-item h3{font-size:13px;font-weight:600;line-height:1.4}.alert-item p{font-size:12px;color:var(--secondary);margin-top:2px;line-height:1.5}
+.alert-icon{width:28px;height:28px;border-radius:8px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}.alert-icon svg{width:15px;height:15px}
+.alert-tone{font-size:10px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.alert-item.atencion .alert-icon{background:var(--amber-soft);color:var(--amber)}.alert-item.atencion .alert-tone{color:var(--amber)}
+.alert-item.oportunidad .alert-icon{background:var(--c-pen-soft);color:var(--c-pen-ink)}.alert-item.oportunidad .alert-tone{color:var(--c-pen-ink)}
+.alert-item.logro .alert-icon{background:var(--green-soft);color:var(--green)}.alert-item.logro .alert-tone{color:var(--green)}
+.alert-item.dato .alert-icon{background:var(--input);color:var(--secondary)}.alert-item.dato .alert-tone{color:var(--muted)}
+.alert-item .icon-button{width:30px;height:30px;flex-shrink:0}
+.alerts-empty{padding:18px 22px;font-size:13px;color:var(--secondary)}
+.section-title{margin-top:8px}.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:32px}
+.week-card{padding:16px 0 12px;position:relative}.week-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent)}
+.week-head{display:flex;align-items:center;gap:10px;padding:0 18px}.week-head h3{font-size:13px;font-weight:600;flex:1}.week-head .kpi-icon{width:28px;height:28px}
+.week-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px;padding:10px 18px 0}.week-value strong{font-size:22px;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.week-value small{font-size:11px;color:var(--muted);flex-basis:100%}
+.chart-container.week-chart{height:120px;margin:8px 10px 4px}
+.week-note{font-size:11px;color:var(--muted);padding:0 18px;line-height:1.5}
+/* Screen-reader text is absolutely positioned: keep it inside the scroll box so it cannot widen the page. */
+.table-wrapper,.heatmap-wrap{position:relative}
+.plan-actions{display:flex;flex-wrap:wrap;gap:8px}
+.plan-summary{display:flex;flex-wrap:wrap;gap:8px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.plan-count{font-size:12px;color:var(--secondary);background:var(--input);border:1px solid var(--line);border-radius:999px;padding:3px 12px}.plan-count strong{color:var(--ink);font-weight:650}
+.plan-panel td{vertical-align:middle}.plan-title{white-space:normal;min-width:280px;max-width:480px;color:var(--ink);font-size:13px;line-height:1.45}
+.plan-kpi{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft,var(--input));color:var(--accent-ink,var(--secondary))}
+.plan-status{min-width:124px;font-size:12px;padding:5px 8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);border-radius:7px}
+.plan-status.status-en-curso{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));color:var(--blue-strong)}.plan-status.status-completada{border-color:color-mix(in srgb,var(--green) 55%,var(--line));color:var(--green)}
+.plan-row-actions{white-space:nowrap;text-align:right}.plan-row-actions .icon-button{width:32px;height:32px}.plan-row-actions svg{width:15px;height:15px}
+.plan-empty{padding:24px;text-align:center;color:var(--secondary);white-space:normal}
+.plan-fields{grid-template-columns:1fr 1fr}.plan-fields .wide{grid-column:1/-1}.plan-fields select{width:100%}
+@media(max-width:820px){.funnel li{grid-template-columns:1fr;row-gap:6px}.funnel-text{grid-row:auto;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}.plan-fields{grid-template-columns:1fr}}
+@media(max-width:640px){.funnel{padding:0 16px 16px}.funnel-text strong{font-size:20px}.week-grid{grid-template-columns:1fr}.plan-actions{width:100%}.plan-actions .button{flex:1;justify-content:center}}
+@media print{.plan-actions,.plan-row-actions,.alert-item .icon-button{display:none!important}}

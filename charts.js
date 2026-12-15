@@ -4,7 +4,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 export function destroyCharts() { for (const chart of instances.values()) chart.destroy(); instances.clear(); }
 function palette() {
   const style = getComputedStyle(document.documentElement);
-  return Object.fromEntries(['ink','secondary','muted','blue','blue-fill','grid','chart-alt','paper','line','line-strong','c-active','c-reach','c-ctr','c-wifi','c-wret','c-pen','amber-bar','red'].map(key => [key,style.getPropertyValue(`--${key}`).trim()]));
+  return Object.fromEntries(['ink','secondary','muted','blue','blue-fill','grid','chart-alt','paper','line','line-strong','c-active','c-retention','c-reach','c-ctr','c-wifi','c-wret','c-pen','amber-bar','red'].map(key => [key,style.getPropertyValue(`--${key}`).trim()]));
 }
 function alpha(hex, a) {
   const value = hex.replace('#','');
@@ -118,6 +118,27 @@ export function onboardDailyChart(data) {
       pointBackgroundColor: c.paper, pointBorderColor: c['c-wifi'], pointBorderWidth: 2, order: 1 },
     { type: 'bar', label: 'Sesiones', data: rows.map(r => r.wifi_sessions), yAxisID: 'y2', backgroundColor: alpha(c['c-pen'], .22),
       hoverBackgroundColor: alpha(c['c-pen'], .45), borderRadius: 6, borderSkipped: false, maxBarThickness: 28, order: 2 },
+  ] }, options: opts });
+}
+// Weekly tracking: one KPI over the comparable weeks, with its goal as a dashed reference line.
+export function weeklyChart(id, labels, values, goal, { tone = 'c-active', rate = false, digits = 2 } = {}) {
+  const c = palette();
+  const format = value => rate ? percent(value, digits) : integer(value);
+  const opts = options('', rate);
+  opts.plugins.legend = { display: false };
+  opts.plugins.tooltip.callbacks = { label: context => ` ${context.dataset.label}: ${context.parsed.y == null ? 'no comparable' : format(context.parsed.y)}` };
+  opts.scales.x.title.display = false;
+  opts.scales.y.title.display = false;
+  opts.scales.y.beginAtZero = false;
+  opts.scales.y.ticks.maxTicksLimit = 3;
+  opts.scales.y.ticks.callback = value => rate ? percent(value, digits === 3 ? 2 : 0) : integer(value);
+  const known = values.filter(v => v != null);
+  const low = Math.min(goal, ...known), high = Math.max(goal, ...known), pad = (high - low || high || 1) * .25;
+  opts.scales.y.suggestedMin = Math.max(0, low - pad); opts.scales.y.suggestedMax = high + pad;
+  create(id, { type: 'line', data: { labels, datasets: [
+    { label: 'Semana', data: values, borderColor: c[tone], backgroundColor: gradient(c[tone], .22), fill: true, borderWidth: 2.25, tension: .3, spanGaps: false,
+      pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: c.paper, pointBorderColor: c[tone], pointBorderWidth: 2 },
+    { label: 'Meta', data: labels.map(() => goal), borderColor: c.muted, borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0, fill: false },
   ] }, options: opts });
 }
 // Generic bar chart for rankings and distributions. `tone` picks a palette variable.
