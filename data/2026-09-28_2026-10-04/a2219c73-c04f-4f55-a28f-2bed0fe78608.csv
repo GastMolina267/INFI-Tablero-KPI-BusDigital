@@ -1,0 +1,27 @@
+﻿fuente,PRD_BUSDIGITAL_2026-10-27.dump
+zona_horaria,UTC-3
+desde,2026-09-28,hasta,2026-10-04
+anuncio,a2219c73-c04f-4f55-a28f-2bed0fe78608
+corte_historico,2026-10-27T15:36:55-03:00
+notas,"El período anterior atraviesa el cambio de registro del 25/09; la publicidad no se compara y la cohorte de retención requiere cautela. El filtro de anuncio afecta publicidad. Acceso, retención y audiencia WiFi conservan todo el portal."
+alcance_filtro,Anuncio: solo publicidad. Audiencia y WiFi: todo el portal.
+metrica,valor,unidad
+Cuentas con acceso,1684,cuentas
+Retencion de acceso,4.183452122714596,%
+Alcance identificado,1678,cuentas
+CTR,0.08584059401691059,%
+Usuarios WiFi a bordo,10230,usuarios
+Retencion WiFi,,%
+Penetracion del portal,16.4613880742913,%
+Usuarios WiFi nuevos,5106,usuarios
+Sesiones WiFi,51530,sesiones
+Datos consumidos,1619.756226730533,GB
+
+fecha,acceso_unico_diario,alcance_unico_diario,impresiones,clics,CTR_porcentaje,usuarios_wifi_diarios,sesiones_wifi
+2026-09-28,248,250,3516,11,0.31285551763367464,3088,7364
+2026-09-29,313,313,4405,0,0.0,4087,9402
+2026-09-30,216,219,2827,2,0.07074637424831977,2296,5553
+2026-10-01,385,383,4823,2,0.04146796599626788,4740,11218
+2026-10-02,342,343,4093,1,0.02443195699975568,4571,10766
+2026-10-03,194,194,2571,4,0.15558148580318942,2238,4767
+2026-10-04,84,84,1064,0,0.0,1043,2460
